@@ -1,7 +1,7 @@
 <header class="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
   <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
-    <a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-foreground">
-      <span>{{ site.Title }}</span>
+    <a href="/" class="flex items-center text-foreground transition-opacity hover:opacity-80" aria-label="{{ site.Title }} home">
+      {{ partial "logo.html" . }}
     </a>
     <nav class="flex items-center gap-6 text-sm text-muted-foreground">
       <a href="#features" class="transition-colors hover:text-foreground">Features</a>
