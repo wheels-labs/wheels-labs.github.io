@@ -1,0 +1,21 @@
+baseURL = "https://wheels-labs.github.io/"
+locale = "en-us"
+title = "Wheels"
+
+[params]
+  description = "Landing page for Wheels."
+
+[build]
+  [build.buildStats]
+    enable = true
+  [[build.cachebusters]]
+    source = "assets/notwatching/hugo_stats\\.json"
+    target = "css"
+  [[build.cachebusters]]
+    source = "(postcss|tailwind)\\.config\\.js"
+    target = "css"
+
+[security]
+  [security.exec]
+    allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
+

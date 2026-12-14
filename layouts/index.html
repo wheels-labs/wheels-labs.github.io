@@ -1,0 +1,29 @@
+{{ define "main" }}
+<section class="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
+  <div class="mx-auto max-w-2xl text-center">
+    <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-6xl">
+      {{ .Title | default site.Title }}
+    </h1>
+    <p class="mt-6 text-lg leading-8 text-muted-foreground">
+      {{ .Params.subtitle | default site.Params.description }}
+    </p>
+    <div class="mt-10 flex items-center justify-center gap-4">
+      <a href="#features" class="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90">
+        Get Started
+      </a>
+      <a href="https://github.com/wheels-labs" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-6 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground">
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <div class="rounded-xl border border-border bg-card p-8 text-card-foreground shadow-sm">
+    <h2 class="text-xl font-semibold">Repository Ready</h2>
+    <p class="mt-2 text-sm text-muted-foreground">
+      Hugo + Tailwind CSS v4 + shadcn/ui design tokens are configured. Ready to build out your landing page style.
+    </p>
+  </div>
+</section>
+{{ end }}
