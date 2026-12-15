@@ -3,7 +3,7 @@ locale = "en-us"
 title = "Wheels"
 
 [params]
-  description = "Spin up isolated environments for testing, learning, and running real workloads, without the setup overhead."
+  description = "Spin up isolated environments from a recipe, for testing, learning and running things for a while, without the setup."
 
 [build]
   [build.buildStats]
