@@ -41,8 +41,9 @@
         isOpen = next;
         toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
         toggle.setAttribute('aria-label', next ? 'Close navigation menu' : 'Open navigation menu');
-        drawer.classList.toggle('hidden', !next);
-        backdrop.classList.toggle('hidden', !next);
+        drawer.setAttribute('data-open', next ? 'true' : 'false');
+        backdrop.setAttribute('data-open', next ? 'true' : 'false');
+        drawer.inert = !next;
         if (iconOpen && iconClose) {
           iconOpen.classList.toggle('hidden', next);
           iconClose.classList.toggle('hidden', !next);

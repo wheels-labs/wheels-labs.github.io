@@ -35,6 +35,7 @@
 :root {
   --radius: 0.625rem;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --background: oklch(0.99 0 0);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
@@ -147,44 +148,71 @@
   }
 }
 
-@keyframes drawer-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.mobile-drawer {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition:
+    transform 200ms var(--ease-drawer),
+    opacity 180ms var(--ease-out);
 }
 
-.drawer-enter {
-  animation: drawer-in 200ms var(--ease-out) both;
+.mobile-drawer[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .drawer-enter {
-    animation: none;
-  }
+.mobile-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease-out);
 }
 
-@keyframes check-in {
-  from {
-    opacity: 0;
-    transform: scale(0.85);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.check-enter {
-  animation: check-in 150ms var(--ease-out) both;
+.mobile-backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .check-enter {
-    animation: none;
+  .mobile-drawer {
+    transform: none;
+    transition: opacity 120ms ease;
+  }
+  .mobile-backdrop {
+    transition: opacity 120ms ease;
+  }
+}
+
+.copy-icon,
+.check-icon {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+.copy-icon,
+[data-copy-btn][data-copied="true"] .check-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.check-icon,
+[data-copy-btn][data-copied="true"] .copy-icon {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-icon,
+  .check-icon {
+    transform: none;
+    transition: opacity 120ms ease;
+  }
+  .check-icon,
+  [data-copy-btn][data-copied="true"] .copy-icon {
+    transform: none;
   }
 }
