@@ -84,11 +84,17 @@
 }
 
 @layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+  }
+  button, a, [role="button"], [role="tab"] {
+    touch-action: manipulation;
   }
   code, pre, kbd, samp {
     @apply font-mono;
@@ -104,6 +110,8 @@
 }
 
 .pressable {
+  user-select: none;
+  -webkit-user-select: none;
   transition:
     transform 150ms var(--ease-out),
     background-color 150ms ease,

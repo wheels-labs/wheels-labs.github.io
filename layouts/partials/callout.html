@@ -29,13 +29,13 @@
 {{- $title := .title | default $cfg.label -}}
 {{- $img := resources.Get $cfg.img -}}
 
-<aside class="my-6 flex items-center gap-4 rounded-r-xl border border-l-[3px] {{ $cfg.wrapper }} p-4">
+<aside class="my-6 flex items-start gap-4 rounded-r-xl border border-l-[3px] {{ $cfg.wrapper }} p-4">
   {{- with $img }}
     <img src="{{ .RelPermalink }}" alt="" class="sticker size-14 shrink-0 object-contain" loading="lazy" aria-hidden="true">
   {{- end }}
   <div class="min-w-0">
     <span class="font-mono text-xs font-semibold uppercase tracking-wider {{ $cfg.title }}">{{ $title }}</span>
-    <div class="mt-1 text-sm leading-relaxed text-foreground/90">
+    <div class="mt-1 break-words text-sm leading-relaxed text-foreground/90">
       {{ .content }}
     </div>
   </div>

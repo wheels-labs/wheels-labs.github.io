@@ -117,6 +117,8 @@
         <img
           src="/images/mascot-burning-wheel.png"
           alt="Wheels burning skate-wheel die-cut sticker"
+          width="851"
+          height="734"
           class="sticker h-24 w-auto object-contain sm:h-28"
           loading="lazy"
         >
@@ -132,8 +134,8 @@
           aria-selected="true"
           class="pressable flex w-full items-start gap-4 rounded-xl border border-brand/50 bg-card px-4 py-4 text-left shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <span class="mt-0.5 font-mono text-xs font-semibold tabular-nums text-brand">01</span>
-          <div>
+          <span class="mt-0.5 shrink-0 font-mono text-xs font-semibold tabular-nums text-brand">01</span>
+          <div class="min-w-0">
             <div class="text-sm font-semibold text-foreground">Start from a recipe</div>
             <div class="mt-1 text-xs leading-relaxed text-muted-foreground">
               One command starts real machines on a network of their own in about 20 seconds.
@@ -148,8 +150,8 @@
           aria-selected="false"
           class="pressable flex w-full items-start gap-4 rounded-xl border border-transparent px-4 py-4 text-left hover:border-border hover:bg-card/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <span class="mt-0.5 font-mono text-xs font-semibold tabular-nums text-muted-foreground">02</span>
-          <div>
+          <span class="mt-0.5 shrink-0 font-mono text-xs font-semibold tabular-nums text-muted-foreground">02</span>
+          <div class="min-w-0">
             <div class="text-sm font-semibold text-foreground">Work by name</div>
             <div class="mt-1 text-xs leading-relaxed text-muted-foreground">
               Connect with <code class="rounded bg-muted px-1 py-0.5 font-mono text-[11px]">ssh demo</code>, <code class="rounded bg-muted px-1 py-0.5 font-mono text-[11px]">scp</code>, or your editor. Pause to free memory and resume later.
@@ -164,8 +166,8 @@
           aria-selected="false"
           class="pressable flex w-full items-start gap-4 rounded-xl border border-transparent px-4 py-4 text-left hover:border-border hover:bg-card/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <span class="mt-0.5 font-mono text-xs font-semibold tabular-nums text-muted-foreground">03</span>
-          <div>
+          <span class="mt-0.5 shrink-0 font-mono text-xs font-semibold tabular-nums text-muted-foreground">03</span>
+          <div class="min-w-0">
             <div class="text-sm font-semibold text-foreground">Break on purpose</div>
             <div class="mt-1 text-xs leading-relaxed text-muted-foreground">
               Each machine is a real VM with its own kernel and disk, so the operating system can be broken too.
@@ -180,8 +182,8 @@
           aria-selected="false"
           class="pressable flex w-full items-start gap-4 rounded-xl border border-transparent px-4 py-4 text-left hover:border-border hover:bg-card/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <span class="mt-0.5 font-mono text-xs font-semibold tabular-nums text-muted-foreground">04</span>
-          <div>
+          <span class="mt-0.5 shrink-0 font-mono text-xs font-semibold tabular-nums text-muted-foreground">04</span>
+          <div class="min-w-0">
             <div class="text-sm font-semibold text-foreground">Throw it away</div>
             <div class="mt-1 text-xs leading-relaxed text-muted-foreground">
               Destroy deletes the machines, disks, network and names. Start again from the same recipe.
@@ -190,13 +192,13 @@
         </button>
       </div>
 
-      <div class="lg:col-span-7">
-        <div class="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-border bg-zinc-950 text-zinc-100 shadow-lg" role="tabpanel">
-          <div class="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/80 px-4 py-2.5">
-            <span class="font-mono text-xs tabular-nums text-zinc-400" data-loop-badge>01 / SPIN</span>
-            <span class="font-mono text-xs text-zinc-500" data-loop-meta>KVM VM · Ubuntu 26.04 · ~20s</span>
+      <div class="min-w-0 lg:col-span-7">
+        <div class="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-100 shadow-lg" role="tabpanel">
+          <div class="flex items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-900/80 px-4 py-2.5">
+            <span class="shrink-0 font-mono text-xs tabular-nums text-zinc-400" data-loop-badge>01 / SPIN</span>
+            <span class="truncate font-mono text-xs text-zinc-500" data-loop-meta>KVM VM · Ubuntu 26.04 · ~20s</span>
           </div>
-          <div class="p-6" data-loop-body>
+          <div class="min-h-[7.5rem] p-6" data-loop-body>
             <pre class="overflow-x-auto font-mono text-xs leading-relaxed sm:text-sm"><code><span class="text-red-400">$ wheels lab start sandbox --name demo</span>
 <span class="text-zinc-300">demo is ready
   main  10.30.0.10  demo.alice.wheels.example.com</span></code></pre>
@@ -227,26 +229,26 @@
 
     <div class="mt-8 grid gap-x-8 gap-y-4 rounded-xl border border-border bg-card p-6 sm:grid-cols-2">
       <div class="flex items-start gap-3">
-        <span class="mt-0.5 rounded bg-secondary px-1.5 py-0.5 font-mono text-[11px] font-medium text-brand">TRY</span>
-        <p class="text-sm leading-relaxed text-foreground">
+        <span class="mt-0.5 shrink-0 whitespace-nowrap rounded bg-secondary px-1.5 py-0.5 font-mono text-[11px] font-medium text-brand">TRY</span>
+        <p class="min-w-0 text-sm leading-relaxed text-foreground">
           Try a tool, a distribution or a config without touching anything you care about.
         </p>
       </div>
       <div class="flex items-start gap-3">
-        <span class="mt-0.5 rounded bg-secondary px-1.5 py-0.5 font-mono text-[11px] font-medium text-brand">TEST</span>
-        <p class="text-sm leading-relaxed text-foreground">
+        <span class="mt-0.5 shrink-0 whitespace-nowrap rounded bg-secondary px-1.5 py-0.5 font-mono text-[11px] font-medium text-brand">TEST</span>
+        <p class="min-w-0 text-sm leading-relaxed text-foreground">
           Test something on a clean machine, as often as needed.
         </p>
       </div>
       <div class="flex items-start gap-3">
-        <span class="mt-0.5 rounded bg-secondary px-1.5 py-0.5 font-mono text-[11px] font-medium text-brand">RUN</span>
-        <p class="text-sm leading-relaxed text-foreground">
+        <span class="mt-0.5 shrink-0 whitespace-nowrap rounded bg-secondary px-1.5 py-0.5 font-mono text-[11px] font-medium text-brand">RUN</span>
+        <p class="min-w-0 text-sm leading-relaxed text-foreground">
           Run a service or an experiment for days, and pause it when it's not needed.
         </p>
       </div>
       <div class="flex items-start gap-3">
-        <span class="mt-0.5 rounded bg-secondary px-1.5 py-0.5 font-mono text-[11px] font-medium text-brand">LEARN</span>
-        <p class="text-sm leading-relaxed text-foreground">
+        <span class="mt-0.5 shrink-0 whitespace-nowrap rounded bg-secondary px-1.5 py-0.5 font-mono text-[11px] font-medium text-brand">LEARN</span>
+        <p class="min-w-0 text-sm leading-relaxed text-foreground">
           Learn platform engineering by breaking things on purpose.
         </p>
       </div>
@@ -267,7 +269,7 @@
           A recipe describes an environment; starting it makes one. One recipe can run many times, side by side, and breaking one doesn't change the recipe or the others. Today there is one ready-made recipe, <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground">sandbox</code>: one Ubuntu 26.04 VM with 2 CPUs and 2 GiB of memory.
         </p>
 
-        <div class="mt-8 overflow-hidden rounded-xl border border-border bg-card">
+        <div class="mt-8 overflow-x-auto rounded-xl border border-border bg-card">
           <table class="w-full text-left text-sm">
             <thead class="border-b border-border bg-muted/50 text-xs uppercase text-muted-foreground">
               <tr>
@@ -303,7 +305,7 @@
       </div>
 
       <div class="min-w-0 lg:col-span-6">
-        <div class="overflow-hidden rounded-xl border border-border bg-zinc-950 text-zinc-100 shadow-lg">
+        <div class="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-100 shadow-lg">
           <div class="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/80 px-4 py-2.5">
             <span class="font-mono text-xs text-zinc-400">lab.yaml</span>
             <button
@@ -494,6 +496,8 @@
         <img
           src="/images/mascot-wheel.png"
           alt="Wheels spinning skate-wheel die-cut sticker"
+          width="822"
+          height="814"
           class="sticker h-28 w-auto object-contain sm:h-36"
           loading="lazy"
         >
@@ -544,7 +548,7 @@
     var body = widget.querySelector('[data-loop-body]');
     var caption = widget.querySelector('[data-loop-caption]');
 
-    function selectStep(idx) {
+    function selectStep(idx, shouldAnimate) {
       var s = steps[idx];
       if (!s) return;
       tabs.forEach(function (t, j) {
@@ -582,24 +586,26 @@
       code.appendChild(outSpan);
       pre.appendChild(code);
       body.replaceChildren(pre);
-      body.classList.add('panel-enter');
+      if (shouldAnimate) {
+        body.classList.add('panel-enter');
+      }
     }
 
     tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        selectStep(parseInt(tab.getAttribute('data-loop-step'), 10));
+      tab.addEventListener('click', function (e) {
+        selectStep(parseInt(tab.getAttribute('data-loop-step'), 10), e.detail !== 0);
       });
       tab.addEventListener('keydown', function (e) {
         var idx = parseInt(tab.getAttribute('data-loop-step'), 10);
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
           e.preventDefault();
           var next = (idx + 1) % tabs.length;
-          selectStep(next);
+          selectStep(next, false);
           tabs[next].focus();
         } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
           e.preventDefault();
           var prev = (idx - 1 + tabs.length) % tabs.length;
-          selectStep(prev);
+          selectStep(prev, false);
           tabs[prev].focus();
         }
       });
