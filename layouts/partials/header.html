@@ -17,7 +17,7 @@
           href="https://github.com/wheels-labs"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          class="pressable inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           GitHub
         </a>
@@ -25,7 +25,7 @@
         <button
           id="theme-toggle"
           type="button"
-          class="inline-flex size-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          class="pressable inline-flex size-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           aria-label="Toggle light and dark theme"
           title="Toggle light and dark theme"
         >
@@ -39,7 +39,53 @@
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
         </button>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="pressable inline-flex size-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:hidden"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu-drawer"
+        >
+          <svg id="mobile-menu-icon-open" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/>
+          </svg>
+          <svg id="mobile-menu-icon-close" class="hidden size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
       </div>
     </div>
+  </div>
+
+  <!-- Mobile Top Drawer -->
+  <div
+    id="mobile-menu-backdrop"
+    class="fixed inset-x-0 bottom-0 top-14 z-40 hidden bg-black/25 backdrop-blur-[1px] sm:hidden"
+    aria-hidden="true"
+  ></div>
+  <div
+    id="mobile-menu-drawer"
+    class="drawer-enter absolute inset-x-0 top-14 z-50 hidden border-b border-border bg-background px-4 py-3 shadow-md sm:hidden"
+  >
+    <nav aria-label="Mobile navigation" class="flex flex-col divide-y divide-border">
+      <a href="#how-it-works" data-mobile-nav-link class="flex h-11 items-center justify-between text-sm font-medium text-foreground">
+        <span>How it works</span>
+        <span class="font-mono text-xs text-muted-foreground" aria-hidden="true">→</span>
+      </a>
+      <a href="#recipe-and-environment" data-mobile-nav-link class="flex h-11 items-center justify-between text-sm font-medium text-foreground">
+        <span>Recipes</span>
+        <span class="font-mono text-xs text-muted-foreground" aria-hidden="true">→</span>
+      </a>
+      <a href="#what-you-get" data-mobile-nav-link class="flex h-11 items-center justify-between text-sm font-medium text-foreground">
+        <span>Features</span>
+        <span class="font-mono text-xs text-muted-foreground" aria-hidden="true">→</span>
+      </a>
+      <a href="#requirements" data-mobile-nav-link class="flex h-11 items-center justify-between text-sm font-medium text-foreground">
+        <span>Requirements</span>
+        <span class="font-mono text-xs text-muted-foreground" aria-hidden="true">→</span>
+      </a>
+    </nav>
   </div>
 </header>

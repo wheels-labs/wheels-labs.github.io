@@ -1,0 +1,42 @@
+{{- $type := lower (.type | default "note") -}}
+{{- $styles := dict
+  "note" (dict
+    "label" "Note"
+    "img" "mascots/mascot-wheel-blue.png"
+    "wrapper" "border-blue-500/30 bg-blue-500/[0.07] border-l-blue-500"
+    "title" "text-blue-700 dark:text-blue-400"
+  )
+  "tip" (dict
+    "label" "Tip"
+    "img" "mascots/mascot-wheel-green.png"
+    "wrapper" "border-emerald-500/30 bg-emerald-500/[0.07] border-l-emerald-500"
+    "title" "text-emerald-700 dark:text-emerald-400"
+  )
+  "warning" (dict
+    "label" "Warning"
+    "img" "mascots/mascot-wheel-yellow.png"
+    "wrapper" "border-amber-500/35 bg-amber-500/[0.08] border-l-amber-500"
+    "title" "text-amber-700 dark:text-amber-400"
+  )
+  "danger" (dict
+    "label" "Danger"
+    "img" "mascots/mascot-wheel-red.png"
+    "wrapper" "border-red-500/30 bg-red-500/[0.07] border-l-red-500"
+    "title" "text-red-700 dark:text-red-400"
+  )
+-}}
+{{- $cfg := index $styles $type | default (index $styles "note") -}}
+{{- $title := .title | default $cfg.label -}}
+{{- $img := resources.Get $cfg.img -}}
+
+<aside class="my-6 flex items-center gap-4 rounded-r-xl border border-l-[3px] {{ $cfg.wrapper }} p-4">
+  {{- with $img }}
+    <img src="{{ .RelPermalink }}" alt="" class="sticker size-14 shrink-0 object-contain" loading="lazy" aria-hidden="true">
+  {{- end }}
+  <div class="min-w-0">
+    <span class="font-mono text-xs font-semibold uppercase tracking-wider {{ $cfg.title }}">{{ $title }}</span>
+    <div class="mt-1 text-sm leading-relaxed text-foreground/90">
+      {{ .content }}
+    </div>
+  </div>
+</aside>

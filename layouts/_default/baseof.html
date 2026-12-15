@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.Locale | default "en" }}" class="scroll-smooth">
+<html lang="{{ site.Language.Locale | default "en" }}" class="motion-safe:scroll-smooth">
 <head>
   {{ partial "head.html" . }}
 </head>
@@ -25,6 +25,46 @@
           localStorage.setItem('theme', nextDark ? 'dark' : 'light');
         } catch (e) {}
         syncPressed();
+      });
+    })();
+
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-menu-drawer');
+      var backdrop = document.getElementById('mobile-menu-backdrop');
+      var iconOpen = document.getElementById('mobile-menu-icon-open');
+      var iconClose = document.getElementById('mobile-menu-icon-close');
+      if (!toggle || !drawer || !backdrop) return;
+
+      var isOpen = false;
+      function setOpen(next) {
+        isOpen = next;
+        toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+        toggle.setAttribute('aria-label', next ? 'Close navigation menu' : 'Open navigation menu');
+        drawer.classList.toggle('hidden', !next);
+        backdrop.classList.toggle('hidden', !next);
+        if (iconOpen && iconClose) {
+          iconOpen.classList.toggle('hidden', next);
+          iconClose.classList.toggle('hidden', !next);
+        }
+      }
+
+      toggle.addEventListener('click', function () {
+        setOpen(!isOpen);
+      });
+      backdrop.addEventListener('click', function () {
+        setOpen(false);
+      });
+      drawer.querySelectorAll('[data-mobile-nav-link]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setOpen(false);
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen) {
+          setOpen(false);
+          toggle.focus();
+        }
       });
     })();
   </script>

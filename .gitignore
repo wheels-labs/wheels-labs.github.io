@@ -13,3 +13,8 @@ Thumbs.db
 .vscode/
 .idea/
 
+# AI / Skills
+.agents/
+.claude/
+skills-lock.json
+
