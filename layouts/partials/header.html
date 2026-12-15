@@ -1,11 +1,45 @@
 <header class="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
-    <a href="/" class="flex items-center text-foreground transition-opacity hover:opacity-80" aria-label="{{ site.Title }} home">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <a href="/" class="flex items-center text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring rounded-sm" aria-label="{{ site.Title }} home">
       {{ partial "logo.html" . }}
     </a>
-    <nav class="flex items-center gap-6 text-sm text-muted-foreground">
-      <a href="#features" class="transition-colors hover:text-foreground">Features</a>
-      <a href="https://github.com/wheels-labs" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-foreground">GitHub</a>
-    </nav>
+
+    <div class="flex items-center gap-4 sm:gap-6">
+      <nav class="hidden items-center gap-6 text-sm text-muted-foreground sm:flex" aria-label="Primary">
+        <a href="#how-it-works" class="transition-colors hover:text-foreground">How it works</a>
+        <a href="#lab-and-session" class="transition-colors hover:text-foreground">Labs</a>
+        <a href="#what-you-get" class="transition-colors hover:text-foreground">Features</a>
+        <a href="#requirements" class="transition-colors hover:text-foreground">Requirements</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a
+          href="https://github.com/wheels-labs"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          GitHub
+        </a>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          class="inline-flex size-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          aria-label="Toggle light and dark theme"
+          title="Toggle light and dark theme"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="hidden size-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="block size-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
   </div>
 </header>

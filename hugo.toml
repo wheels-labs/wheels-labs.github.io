@@ -3,7 +3,7 @@ locale = "en-us"
 title = "Wheels"
 
 [params]
-  description = "Landing page for Wheels."
+  description = "Spin up isolated environments for testing, learning, and running real workloads, without the setup overhead."
 
 [build]
   [build.buildStats]
