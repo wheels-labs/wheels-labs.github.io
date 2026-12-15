@@ -18,7 +18,7 @@
 
       <div class="mt-8 flex flex-wrap items-center gap-3">
         <a
-          href="https://github.com/wheels-labs"
+          href="{{ site.Params.repoURL | default "https://github.com/wheels-labs" }}"
           target="_blank"
           rel="noopener noreferrer"
           class="pressable inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -32,6 +32,9 @@
           How it works
         </a>
       </div>
+      <p class="mt-3 text-xs text-muted-foreground">
+        Early work in progress — follow development on GitHub.
+      </p>
     </div>
 
     <!-- Terminal Preview -->
@@ -48,9 +51,9 @@
             type="button"
             data-copy-btn
             data-copied="false"
-            data-copy-text="wheels lab start sandbox --name demo&#10;wheels lab pause demo&#10;wheels lab destroy demo --yes"
-            aria-label="Copy commands"
-            title="Copy commands"
+            data-copy-text="wheels lab start sandbox --name demo"
+            aria-label="Copy start command"
+            title="Copy start command"
             class="pressable inline-flex size-7 items-center justify-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <span class="relative size-3.5" aria-hidden="true">
@@ -63,7 +66,7 @@
             </span>
           </button>
         </div>
-        <pre class="overflow-x-auto p-5 font-mono text-xs leading-relaxed sm:text-sm"><code><span class="text-red-400">$</span> wheels lab start sandbox --name demo
+        <pre class="overflow-x-auto px-5 pt-5 pb-16 font-mono text-xs leading-relaxed sm:pb-14 sm:text-sm"><code><span class="text-red-400">$</span> wheels lab start sandbox --name demo
 <span class="text-zinc-300">demo is ready</span>
 <span class="text-zinc-400">  main  10.30.0.10  demo.alice.wheels.example.com</span>
 <span class="text-zinc-300">To get in: wheels lab shell demo</span>
@@ -76,11 +79,16 @@
 <span class="text-red-400">$</span> wheels lab destroy demo --yes
 <span class="text-zinc-300">demo is deleted</span></code></pre>
       </div>
-      <img
-        src="/images/mascot-burning-wheel.png"
-        alt="Wheels burning skate-wheel die-cut sticker"
-        class="sticker pointer-events-none absolute -bottom-11 right-3 z-10 size-36 -rotate-[17deg] object-contain sm:-bottom-12 sm:right-6 sm:size-44"
-      >
+      {{- with resources.Get "mascots/mascot-burning-wheel.png" }}
+        {{- $sticker := .Resize "360x webp q85" }}
+        <img
+          src="{{ $sticker.RelPermalink }}"
+          alt="Wheels burning skate-wheel die-cut sticker"
+          width="{{ $sticker.Width }}"
+          height="{{ $sticker.Height }}"
+          class="sticker pointer-events-none absolute -bottom-11 right-3 z-10 h-28 w-auto -rotate-[17deg] object-contain sm:-bottom-12 sm:right-6 sm:h-36"
+        >
+      {{- end }}
     </div>
   </div>
 </section>
@@ -103,33 +111,24 @@
 <!-- How It Works (Interactive Loop) -->
 <section id="how-it-works" class="scroll-mt-20 border-t border-border py-16 sm:py-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-      <div class="max-w-2xl">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-brand">How it works</h2>
-        <p class="mt-3 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Spin, use, break, reset.
-        </p>
-        <p class="mt-3 text-base text-muted-foreground">
-          That loop is the wheel in the name. Step through the lifecycle—pause environments when you don't need them, and throw them away when you're done.
-        </p>
-      </div>
-      <div class="shrink-0">
-        <img
-          src="/images/mascot-burning-wheel.png"
-          alt="Wheels burning skate-wheel die-cut sticker"
-          width="851"
-          height="734"
-          class="sticker h-24 w-auto object-contain sm:h-28"
-          loading="lazy"
-        >
-      </div>
+    <div class="max-w-2xl">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-brand">How it works</h2>
+      <p class="mt-3 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        Spin, use, break, reset.
+      </p>
+      <p class="mt-3 text-base text-muted-foreground">
+        That loop is the wheel in the name. Step through the lifecycle—pause environments when you don't need them, and throw them away when you're done.
+      </p>
     </div>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-12" data-loop-widget>
       <div class="flex flex-col gap-2 lg:col-span-5" role="tablist" aria-label="Wheels lifecycle">
         <button
+          id="loop-tab-0"
           type="button"
           role="tab"
+          tabindex="0"
+          aria-controls="loop-panel"
           data-loop-step="0"
           aria-selected="true"
           class="pressable flex w-full items-start gap-4 rounded-xl border border-brand/50 bg-card px-4 py-4 text-left shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -144,8 +143,11 @@
         </button>
 
         <button
+          id="loop-tab-1"
           type="button"
           role="tab"
+          tabindex="-1"
+          aria-controls="loop-panel"
           data-loop-step="1"
           aria-selected="false"
           class="pressable flex w-full items-start gap-4 rounded-xl border border-transparent px-4 py-4 text-left hover:border-border hover:bg-card/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -160,8 +162,11 @@
         </button>
 
         <button
+          id="loop-tab-2"
           type="button"
           role="tab"
+          tabindex="-1"
+          aria-controls="loop-panel"
           data-loop-step="2"
           aria-selected="false"
           class="pressable flex w-full items-start gap-4 rounded-xl border border-transparent px-4 py-4 text-left hover:border-border hover:bg-card/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -176,8 +181,11 @@
         </button>
 
         <button
+          id="loop-tab-3"
           type="button"
           role="tab"
+          tabindex="-1"
+          aria-controls="loop-panel"
           data-loop-step="3"
           aria-selected="false"
           class="pressable flex w-full items-start gap-4 rounded-xl border border-transparent px-4 py-4 text-left hover:border-border hover:bg-card/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -193,15 +201,17 @@
       </div>
 
       <div class="min-w-0 lg:col-span-7">
-        <div class="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-100 shadow-lg" role="tabpanel">
+        <div id="loop-panel" aria-labelledby="loop-tab-0" tabindex="0" class="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-100 shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" role="tabpanel">
           <div class="flex items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-900/80 px-4 py-2.5">
             <span class="shrink-0 font-mono text-xs tabular-nums text-zinc-400" data-loop-badge>01 / SPIN</span>
             <span class="truncate font-mono text-xs text-zinc-500" data-loop-meta>KVM VM · Ubuntu 26.04 · ~20s</span>
           </div>
-          <div class="min-h-[7.5rem] p-6" data-loop-body>
+          <div class="min-h-[8.5rem] p-6" data-loop-body>
             <pre class="overflow-x-auto font-mono text-xs leading-relaxed sm:text-sm"><code><span class="text-red-400">$ wheels lab start sandbox --name demo</span>
 <span class="text-zinc-300">demo is ready
-  main  10.30.0.10  demo.alice.wheels.example.com</span></code></pre>
+  main  10.30.0.10  demo.alice.wheels.example.com
+To get in: wheels lab shell demo
+       or: ssh demo</span></code></pre>
           </div>
           <div class="border-t border-zinc-800/80 bg-zinc-900/40 px-6 py-3 font-mono text-xs text-zinc-400" data-loop-caption>
             One command starts real machines on a network of their own in about 20 seconds.
@@ -482,7 +492,7 @@
         </p>
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start">
           <a
-            href="https://github.com/wheels-labs"
+            href="{{ site.Params.repoURL | default "https://github.com/wheels-labs" }}"
             target="_blank"
             rel="noopener noreferrer"
             class="pressable inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -493,14 +503,17 @@
       </div>
 
       <div class="flex items-center gap-4 shrink-0">
-        <img
-          src="/images/mascot-wheel.png"
-          alt="Wheels spinning skate-wheel die-cut sticker"
-          width="822"
-          height="814"
-          class="sticker h-28 w-auto object-contain sm:h-36"
-          loading="lazy"
-        >
+        {{- with resources.Get "mascots/mascot-wheel.png" }}
+          {{- $sticker := .Resize "360x webp q85" }}
+          <img
+            src="{{ $sticker.RelPermalink }}"
+            alt="Wheels spinning skate-wheel die-cut sticker"
+            width="{{ $sticker.Width }}"
+            height="{{ $sticker.Height }}"
+            class="sticker h-28 w-auto object-contain sm:h-36"
+            loading="lazy"
+          >
+        {{- end }}
       </div>
     </div>
   </div>
@@ -516,33 +529,34 @@
         badge: '01 / SPIN',
         meta: 'KVM VM · Ubuntu 26.04 · ~20s',
         cmd: '$ wheels lab start sandbox --name demo',
-        out: 'demo is ready\n  main  10.30.0.10  demo.alice.wheels.example.com',
+        out: 'demo is ready\n  main  10.30.0.10  demo.alice.wheels.example.com\nTo get in: wheels lab shell demo\n       or: ssh demo',
         caption: 'One command starts real machines on a network of their own in about 20 seconds.'
       },
       {
         badge: '02 / USE',
-        meta: 'Direct SSH · Zero host clutter',
-        cmd: '$ ssh demo\n$ wheels lab pause demo',
-        out: 'demo is paused (2 GiB RAM freed, disk & DNS kept)',
-        caption: 'Connect with ssh demo, scp, or your editor. Pause to free memory and resume later.'
+        meta: 'Direct SSH · Pause frees memory',
+        cmd: '$ wheels lab pause demo',
+        out: 'demo is paused\nTo bring it back: wheels lab start sandbox --name demo',
+        caption: 'Connect with ssh demo, scp, or your editor. Pause shuts the VMs down to free memory while keeping disks, addresses, and names.'
       },
       {
         badge: '03 / BREAK',
-        meta: 'Own kernel · Isolated /24 network',
-        cmd: '$ ssh demo "sudo sysctl -w kernel.panic=1"',
-        out: 'isolated to demo · host and other environments untouched',
-        caption: 'Each machine is a real VM with its own kernel and disk, so the operating system can be broken too.'
+        meta: 'Own kernel & disk · Isolated network',
+        cmd: '$ ssh demo',
+        out: 'ubuntu@main:~$',
+        caption: 'Each machine is a real VM with its own kernel and disk, isolated from your private network and other environments.'
       },
       {
         badge: '04 / RESET',
         meta: 'Clean slate · Repeat anytime',
         cmd: '$ wheels lab destroy demo --yes',
-        out: 'demo is deleted (VMs, disks, network, DNS removed)',
+        out: 'demo is deleted',
         caption: 'Destroy deletes the machines, disks, network and names. Start again from the same recipe.'
       }
     ];
 
     var tabs = [].slice.call(widget.querySelectorAll('[data-loop-step]'));
+    var panel = widget.querySelector('#loop-panel');
     var badge = widget.querySelector('[data-loop-badge]');
     var meta = widget.querySelector('[data-loop-meta]');
     var body = widget.querySelector('[data-loop-body]');
@@ -554,6 +568,7 @@
       tabs.forEach(function (t, j) {
         var active = j === idx;
         t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.setAttribute('tabindex', active ? '0' : '-1');
         t.classList.toggle('border-brand/50', active);
         t.classList.toggle('bg-card', active);
         t.classList.toggle('shadow-xs', active);
@@ -566,6 +581,7 @@
           numEl.classList.toggle('text-muted-foreground', !active);
         }
       });
+      if (panel) panel.setAttribute('aria-labelledby', 'loop-tab-' + idx);
 
       badge.textContent = s.badge;
       meta.textContent = s.meta;

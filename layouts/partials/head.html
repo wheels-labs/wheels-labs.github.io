@@ -1,10 +1,27 @@
+{{- $title := cond .IsHome (printf "%s — %s" site.Title (.Params.slogan | default "Spin. Break. Reset.")) (printf "%s · %s" .Title site.Title) -}}
+{{- $desc := .Description | default site.Params.description -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }} — {{ .Params.slogan | default "Spin. Break. Reset." }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
-<meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="theme-color" id="theme-color-meta" content="#fcfcfc">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<!-- OpenGraph & Twitter -->
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with resources.Get "mascots/mascot-wheel.png" }}
+  {{- $og := .Resize "512x png" }}
+  <meta property="og:image" content="{{ $og.Permalink }}">
+  <meta name="twitter:image" content="{{ $og.Permalink }}">
+{{- end }}
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,6 +33,8 @@
       var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       var isDark = stored === 'dark' || (!stored && prefersDark);
       document.documentElement.classList.toggle('dark', isDark);
+      var meta = document.getElementById('theme-color-meta');
+      if (meta) meta.setAttribute('content', isDark ? '#09090b' : '#fcfcfc');
     } catch (e) {}
   })();
 </script>

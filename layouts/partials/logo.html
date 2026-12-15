@@ -1,11 +1,14 @@
 <span class="inline-flex items-center gap-2.5">
-  <img
-    src="/images/mascot-wheel-header.png"
-    alt=""
-    width="717"
-    height="716"
-    class="size-7 shrink-0 object-contain"
-    aria-hidden="true"
-  >
+  {{- with resources.Get "mascots/mascot-wheel-header.png" }}
+    {{- $icon := .Resize "80x webp q85" }}
+    <img
+      src="{{ $icon.RelPermalink }}"
+      alt=""
+      width="{{ $icon.Width }}"
+      height="{{ $icon.Height }}"
+      class="size-7 shrink-0 object-contain"
+      aria-hidden="true"
+    >
+  {{- end }}
   <span class="font-semibold tracking-tight text-foreground">wheels</span>
 </span>

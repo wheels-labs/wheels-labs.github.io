@@ -31,7 +31,8 @@
 
 <aside class="my-6 flex items-start gap-4 rounded-r-xl border border-l-[3px] {{ $cfg.wrapper }} p-4">
   {{- with $img }}
-    <img src="{{ .RelPermalink }}" alt="" class="sticker size-14 shrink-0 object-contain" loading="lazy" aria-hidden="true">
+    {{- $resized := .Resize "120x webp q85" }}
+    <img src="{{ $resized.RelPermalink }}" alt="" width="{{ $resized.Width }}" height="{{ $resized.Height }}" class="sticker size-14 shrink-0 object-contain" loading="lazy" aria-hidden="true">
   {{- end }}
   <div class="min-w-0">
     <span class="font-mono text-xs font-semibold uppercase tracking-wider {{ $cfg.title }}">{{ $title }}</span>

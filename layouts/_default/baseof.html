@@ -14,17 +14,20 @@
     (function () {
       var btn = document.getElementById('theme-toggle');
       if (!btn) return;
-      function syncPressed() {
-        btn.setAttribute('aria-pressed', document.documentElement.classList.contains('dark') ? 'true' : 'false');
+      function syncThemeUI() {
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', isDark ? '#09090b' : '#fcfcfc');
       }
-      syncPressed();
+      syncThemeUI();
       btn.addEventListener('click', function () {
         var nextDark = !document.documentElement.classList.contains('dark');
         document.documentElement.classList.toggle('dark', nextDark);
         try {
           localStorage.setItem('theme', nextDark ? 'dark' : 'light');
         } catch (e) {}
-        syncPressed();
+        syncThemeUI();
       });
     })();
 

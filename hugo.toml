@@ -4,6 +4,7 @@ title = "Wheels"
 
 [params]
   description = "Spin up isolated environments from a recipe, for testing, learning and running things for a while, without the setup."
+  repoURL = "https://github.com/wheels-labs"
 
 [build]
   [build.buildStats]
