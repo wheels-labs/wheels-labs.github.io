@@ -1,0 +1,50 @@
+# Builds the site and publishes it. The page /spots/ is made from the official hub's index,
+# so after a new index: gh workflow run site.yml. Once a day it runs by itself.
+name: site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO: 0.172.4
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/configure-pages@v6
+      - name: Install Hugo
+        run: |
+          file=hugo_extended_${HUGO}_linux-amd64.tar.gz
+          from=https://github.com/gohugoio/hugo/releases/download/v$HUGO
+          cd "$RUNNER_TEMP"
+          curl -sfLO "$from/$file"
+          curl -sfL "$from/hugo_${HUGO}_checksums.txt" | grep " $file\$" | sha256sum -c
+          mkdir bin && tar xzf "$file" -C bin hugo
+          echo "$PWD/bin" >>"$GITHUB_PATH"
+      - run: npm install --no-audit --no-fund
+      - run: hugo --minify
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5

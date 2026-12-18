@@ -15,6 +15,8 @@
       <p>&copy; {{ now.Year }} {{ site.Title }}.</p>
     </div>
     <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+      <a href="/spots/" class="transition-colors hover:text-foreground">Spots</a>
+      <a href="/docs/server/" class="transition-colors hover:text-foreground">Docs</a>
       <a href="/#how-it-works" class="transition-colors hover:text-foreground">Model</a>
       <a href="/#directions" class="transition-colors hover:text-foreground">Directions</a>
       <a href="{{ site.Params.repoURL | default "https://github.com/wheels-labs" }}" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-foreground">GitHub</a>

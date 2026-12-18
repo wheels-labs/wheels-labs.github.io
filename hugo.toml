@@ -5,6 +5,10 @@ title = "Wheels"
 [params]
   description = "A place to learn, test, and run anything around platform engineering—on infrastructure you own. No setup rituals, no fragile homelabs to babysit."
   repoURL = "https://github.com/wheels-labs"
+  hubIndex = "https://wheels-labs.github.io/hub/index.yaml"
+
+[caches.getresource]
+  maxAge = "10m"
 
 [build]
   [build.buildStats]
