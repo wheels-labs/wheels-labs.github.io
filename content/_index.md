@@ -1,5 +1,5 @@
 ---
 title: "Wheels"
 slogan: "Spin. Break. Reset."
-subtitle: "Spin up isolated environments from a recipe, for testing, learning and running things for a while, without the setup."
+subtitle: "A place to learn, test, and run anything around platform engineering—on infrastructure you own. No setup rituals, no fragile homelabs to babysit."
 ---
