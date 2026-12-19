@@ -170,31 +170,3 @@
     transition: opacity 120ms ease;
   }
 }
-
-/* Text written in Markdown */
-@layer components {
-  .doc {
-    @apply break-words leading-relaxed text-muted-foreground;
-  }
-  .doc > * + * {
-    @apply mt-4;
-  }
-  .doc h2 {
-    @apply mt-10 text-xl font-semibold tracking-tight text-foreground;
-  }
-  .doc strong {
-    @apply font-semibold text-foreground;
-  }
-  .doc a {
-    @apply text-foreground underline decoration-brand underline-offset-4;
-  }
-  .doc ul {
-    @apply list-disc space-y-2 pl-5;
-  }
-  .doc :not(pre) > code {
-    @apply break-all rounded bg-muted px-1 py-0.5 text-[0.85em] text-foreground;
-  }
-  .doc pre {
-    @apply overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-4 text-[13px] leading-relaxed text-zinc-100;
-  }
-}
