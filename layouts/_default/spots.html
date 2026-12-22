@@ -8,18 +8,21 @@
   {{- end -}}
 {{- end -}}
 {{- $entries := slice -}}
-{{- range $kind, $key := dict "spot" "spots" "image" "vms" -}}
+{{- range $kind, $key := dict "spot" "spots" "image" "vms" "container" "containers" -}}
   {{- range $name, $e := index $index $key -}}
     {{- /* Versions as numbers with leading zeros, so that v0.10.0 comes after v0.9.0. */ -}}
     {{- $versions := slice -}}
     {{- range $v, $at := $e.versions -}}
       {{- $sort := "" -}}
       {{- range findRE `\d+` $v -}}{{- $sort = printf "%s%06d" $sort (int (strings.TrimLeft "0" . | default "0")) -}}{{- end -}}
-      {{- $versions = $versions | append (dict "name" $v "sort" $sort "url" $at.url) -}}
+      {{- $versions = $versions | append (dict "name" $v "sort" $sort) -}}
     {{- end -}}
     {{- $versions = sort $versions "sort" "desc" -}}
-    {{- $repo := replaceRE `^https://codeload\.github\.com/([^/]+/[^/]+)/.*$` "https://github.com/$1" (index $versions 0).url -}}
-    {{- $entries = $entries | append (dict "kind" $kind "name" $name "title" ($e.title | default "") "description" ($e.description | default "") "tags" ($e.tags | default slice) "providers" ($e.providers | default (slice "kvm")) "versions" $versions "repo" $repo "order" (printf "%s %s" (cond (eq $kind "spot") "0" "1") $name)) -}}
+    {{- /* A name is owner/name; its repository is github.com/owner/<spot|vm|ctr>-name. */ -}}
+    {{- $owner_name := split $name "/" -}}
+    {{- $repo := printf "https://github.com/%s/%s-%s" (index $owner_name 0) (index (dict "spot" "spot" "image" "vm" "container" "ctr") $kind) (index $owner_name 1) -}}
+    {{- $short := cond (eq (index $owner_name 0) "wheels-labs") (index $owner_name 1) $name -}}
+    {{- $entries = $entries | append (dict "kind" $kind "name" $name "title" ($e.title | default "") "description" ($e.description | default "") "tags" ($e.tags | default slice) "providers" ($e.providers | default (slice (cond (eq $kind "container") "podman" "kvm"))) "versions" $versions "repo" $repo "short" $short "order" (printf "%s %s" (index (dict "spot" "0" "image" "1" "container" "2") $kind) $name)) -}}
   {{- end -}}
 {{- end -}}
 {{- $entries = sort $entries "order" -}}
@@ -31,7 +34,7 @@
   <p class="text-sm font-semibold uppercase tracking-wider text-brand">Official hub</p>
   <h1 class="mt-3 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Find a spot.</h1>
   <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-    A spot describes an environment; starting it gives you one of your own. Images are what their VMs are made from.
+    A spot describes an environment; starting it gives you one of your own. Images are what their VMs and containers are made from.
   </p>
 
   <form id="spot-filters" role="search" hidden class="mt-8 space-y-4">
@@ -41,7 +44,7 @@
     </div>
     <div class="flex flex-wrap gap-x-8 gap-y-4">
       {{- $groups := slice
-        (dict "name" "type" "label" "Type" "options" (slice (dict "v" "" "l" "All") (dict "v" "spot" "l" "Spots") (dict "v" "image" "l" "Images")))
+        (dict "name" "type" "label" "Type" "options" (slice (dict "v" "" "l" "All") (dict "v" "spot" "l" "Spots") (dict "v" "image" "l" "VM images") (dict "v" "container" "l" "Container images")))
         (dict "name" "runs" "label" "Runs as" "options" (slice (dict "v" "" "l" "Any") (dict "v" "kvm" "l" "VM") (dict "v" "podman" "l" "Container"))) -}}
       {{- range $g := $groups }}
       <fieldset class="flex flex-wrap items-center gap-2">
@@ -75,7 +78,7 @@
       class="flex min-w-0 flex-col rounded-xl border border-border bg-card p-6 shadow-xs"
     >
       <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-        <span class="text-brand">{{ cond (eq $e.kind "spot") "Spot" "Image" }}</span>
+        <span class="text-brand">{{ index (dict "spot" "Spot" "image" "VM image" "container" "Container image") $e.kind }}</span>
         {{- range $e.providers }}
         <span class="rounded border border-border bg-muted px-1.5 py-0.5 text-muted-foreground">{{ cond (eq . "kvm") "VM" (cond (eq . "podman") "Container" .) }}</span>
         {{- end }}
@@ -92,12 +95,15 @@
       <div class="mt-auto space-y-2 pt-5">
         {{- $lines := slice -}}
         {{- if eq $e.kind "image" -}}
-          {{- $lines = slice (printf "vm: %s@%s" $e.name $latest) -}}
+          {{- $lines = slice (printf "vm: %s:%s" $e.name $latest) -}}
+          <p class="text-xs text-muted-foreground">In a spot.yaml:</p>
+        {{- else if eq $e.kind "container" -}}
+          {{- $lines = slice (printf "ctr: %s:%s" $e.name $latest) -}}
           <p class="text-xs text-muted-foreground">In a spot.yaml:</p>
         {{- else if eq (len $e.providers) 1 -}}
-          {{- $lines = slice (printf "wheels spot start %s" $e.name) -}}
+          {{- $lines = slice (printf "wheels spot start %s" $e.short) -}}
         {{- else -}}
-          {{- range $e.providers -}}{{- $lines = $lines | append (printf "wheels spot start %s:%s" $e.name .) -}}{{- end -}}
+          {{- range $e.providers -}}{{- $lines = $lines | append (printf "wheels spot start %s --on %s" $e.short .) -}}{{- end -}}
         {{- end }}
         {{- range $lines }}
         <div class="flex items-center gap-2 rounded-md border border-zinc-800 bg-zinc-950 py-1 pl-3 pr-1 text-zinc-100">
