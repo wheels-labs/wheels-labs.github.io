@@ -4,9 +4,15 @@ https://wheels-labs.github.io, made with Hugo and Tailwind CSS.
 
 ```bash
 npm install
-npm run dev      # http://localhost:1313, without the docs' search
+npm run dev      # http://localhost:1313, with the docs' search
 npm run preview  # the published site with its search index, at http://localhost:1414
 ```
+
+`npm run dev` first makes the search index (`npm run search-index`: a build in `.cache/`, indexed
+into `static/pagefind/`, both ignored by git), then starts `hugo server`. The index is made once:
+pages you add or change while the server runs are found by the search after the next start, or
+after `npm run search-index` in another terminal. The server keeps its pages in memory, so
+`npm run build`, which writes `public/`, doesn't disturb it.
 
 - `/spots/` lists the official hub, from its `index.yaml`. After a new index, publish the site again: `gh workflow run site.yml`
 - `/docs/` holds a folder per release, such as `content/docs/0.4/`. `/docs/latest/` and `/docs/`
@@ -30,6 +36,12 @@ npm run preview  # the published site with its search index, at http://localhost
   `public/pagefind/` after `hugo`, and the visitor's browser searches it; no query leaves it. It
   searches the version you're reading. All of it is in `layouts/partials/docs/search.html` and
   `assets/js/docs-search.js`, so another search replaces those two files.
+- **Diagrams**: a ` ```mermaid ` block is drawn by Mermaid, self-hosted in
+  `static/vendor/mermaid-13.0.0/` (from npm, MIT, its notices beside it), and loaded only on pages
+  that have one (`layouts/docs/_markup/render-codeblock-mermaid.html`). It follows the light or dark
+  theme, and is drawn again when it switches. `{caption="…"}` after `mermaid` adds a caption.
+  Without JavaScript the block's source is shown as code. To update Mermaid, put the new version's
+  `dist/mermaid.min.js` in a folder of its own and change the path in `docs/page.html`.
 - Without JavaScript the pages read the same, with the sidebar and the drawer; only the search, the
   theme switch and the copy buttons need it.
 

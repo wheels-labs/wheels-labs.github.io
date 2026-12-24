@@ -1,5 +1,8 @@
 # Hugo
 public/
+# The search index for npm run dev, and the build it is made from (npm run search-index)
+static/pagefind/
+.cache/
 resources/
 .hugo_build.lock
 
