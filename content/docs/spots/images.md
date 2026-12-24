@@ -117,7 +117,7 @@ that users can download it without a login.
 
 A spot's container can use any outside image, pinned by its digest (`image:`). A **Wheels container
 image** (`ctr:`) is one built from a folder or repository called `ctr-<name>`, with a `ctr.yaml`
-beside its `Containerfile` (or `Dockerfile`):
+beside its `Containerfile` (for a `Dockerfile`, say `build: {file: ./Dockerfile}`):
 
 ```yaml
 apiVersion: wheels/draft

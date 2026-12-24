@@ -1,0 +1,28 @@
+---
+title: "Commands"
+description: "Every command of wheels and its options, as wheels prints them."
+weight: 10
+---
+
+<!-- Written by scripts/docs-cli in the wheels repository. Do not edit by hand. -->
+
+Commands are grouped: `wheels <group> <action>`. `wheels` alone lists the groups, and a
+group alone, or a command of it that is wrong, prints that group's actions. Options can stand
+anywhere after the action, and a value follows after a space or `=` (`--name demo` or
+`--name=demo`). `wheels --version` is `wheels version`.
+
+| Group | What it does |
+|---|---|
+| [`spot`](spot.md) | start and manage sessions of spots |
+| [`vm`](vm.md) | check and manage VM images |
+| [`ctr`](ctr.md) | check and manage container images |
+| [`hub`](hub.md) | register and check where spots and images come from |
+| [`doctor`](doctor.md) | check what wheels needs, and say how to fix it |
+| [`version`](version.md) | show the version of wheels |
+| [`serve`](serve.md) | serve the API and the web UI on this machine |
+| [`platform`](platform.md) | install and manage the platform box |
+| [`net`](net.md) | install and manage the server's network helper |
+| [`vpc`](vpc.md) | create and manage virtual networks (VPCs) |
+| [`expose`](expose.md) | list the ports of the server that lead to sessions |
+
+The exit codes are in [Exit codes](../exit-codes.md).

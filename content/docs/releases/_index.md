@@ -1,0 +1,13 @@
+---
+title: "Releases"
+description: "What changed in each version of Wheels."
+weight: 60
+---
+
+| Version | |
+|---|---|
+| [v0.4.0](v0.4.0.md) | Networks: VPCs, subnets, exposed ports, connections between sessions, and the web UI |
+
+Releases are on the [releases page](https://github.com/wheels-labs/wheels/releases) of the
+`wheels` repository. A fix (`v0.4.1`) changes no format. Going from one version to another is in
+[Upgrades](../servers/upgrades.md).
