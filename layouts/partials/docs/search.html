@@ -1,0 +1,30 @@
+{{- /*
+  The docs' search, all of it: the box in the top bar, its dialog, and its script. It's Pagefind: a
+  static index made after hugo (npm run build; site.yml), searched in the visitor's browser, so no
+  query leaves it. Ctrl-K or Cmd-K, or "/", opens it. Another search replaces this one partial.
+  Without JavaScript the box isn't shown.
+*/ -}}
+{{- $version := partial "docs/version.html" . -}}
+<button type="button" data-search-open class="pressable hidden h-9 items-center gap-2 rounded-md border border-border bg-muted/50 px-2.5 text-sm text-muted-foreground hover:border-foreground/20 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:w-56 sm:px-3 [.js_&]:inline-flex" aria-label="Search the docs" aria-keyshortcuts="Control+K Meta+K">
+  <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <span class="hidden sm:inline">Search</span>
+  <kbd class="ml-auto hidden rounded border border-border bg-background px-1.5 font-mono text-[11px] text-muted-foreground sm:inline" data-search-key>Ctrl K</kbd>
+</button>
+
+<dialog id="docs-search" aria-label="Search the docs" data-version="{{ $version }}" data-bundle="{{ "pagefind/" | relURL }}"
+  class="m-0 mx-auto mt-[8vh] w-[min(40rem,calc(100vw-1.5rem))] max-w-none rounded-xl border border-border bg-popover p-0 text-foreground shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]">
+  <div class="flex items-center gap-2 border-b border-border px-4">
+    <svg class="size-4 shrink-0 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label for="docs-search-input" class="sr-only">Search the docs of v{{ $version }}</label>
+    <input id="docs-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs of v{{ $version }}"
+      class="h-14 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+      aria-controls="docs-search-results" aria-describedby="docs-search-status">
+    <button type="button" data-search-close class="rounded border border-border px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring" aria-label="Close the search">Esc</button>
+  </div>
+  <div id="docs-search-results" class="max-h-[min(60vh,32rem)] overflow-y-auto p-2 empty:hidden"></div>
+  <p id="docs-search-status" class="border-t border-border px-4 py-2.5 text-xs text-muted-foreground" aria-live="polite">Type to search. Your search stays in your browser.</p>
+</dialog>
+
+{{- with resources.Get "js/docs-search.js" }}
+  {{- with . | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
+{{- end }}

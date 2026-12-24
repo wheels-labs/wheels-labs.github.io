@@ -1,0 +1,14 @@
+{{- /*
+  The sidebar: the version's pages from the folder tree, ordered by weight. Each section opens and
+  closes (a <details>), and the one holding this page is open; this page is marked.
+*/ -}}
+{{- $root := partial "docs/root.html" . -}}
+{{- $current := . -}}
+<nav aria-label="Docs" class="text-sm">
+  <a href="{{ $root.RelPermalink }}" class="mb-3 flex rounded-md px-2 py-1.5 {{ if eq $root $current }}bg-brand/10 font-semibold text-red-700 dark:text-red-300{{ else }}font-medium text-foreground hover:bg-accent{{ end }}"{{ if eq $root $current }} aria-current="page"{{ end }}>Introduction</a>
+  <ul class="space-y-1">
+    {{- range $root.Pages.ByWeight }}
+      <li>{{ partial "docs/sidebar-item.html" (dict "page" . "current" $current "depth" 0) }}</li>
+    {{- end }}
+  </ul>
+</nav>

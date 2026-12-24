@@ -1,0 +1,13 @@
+{{- /* A code block: its language and a copy button (with JavaScript) above it. For console, the copy is the commands without "$ ". */ -}}
+{{- $lang := .Type -}}
+{{- $names := dict "bash" "Bash" "sh" "Shell" "console" "Terminal" "yaml" "YAML" "json" "JSON" "ini" "INI" "text" "Text" "go" "Go" "toml" "TOML" "hcl" "HCL" -}}
+<div class="code-block my-5 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950 [&_pre]:overflow-x-auto [&_pre]:!bg-zinc-950 [&_pre]:px-4 [&_pre]:py-3.5 [&_pre]:text-[13px] [&_pre]:leading-relaxed [&_pre]:text-zinc-100" data-lang="{{ $lang }}">
+  <div class="flex h-9 items-center justify-between border-b border-zinc-800 bg-zinc-900 pl-4 pr-1.5" data-pagefind-ignore>
+    <span class="font-mono text-xs text-zinc-400">{{ index $names $lang | default $lang }}</span>
+    <button type="button" class="hidden h-7 items-center gap-1.5 rounded-md px-2 font-mono text-xs text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-zinc-400 [.js_&]:inline-flex" data-copy aria-label="Copy the code">
+      <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span data-copy-label>Copy</span>
+    </button>
+  </div>
+  {{- transform.Highlight .Inner ($lang | default "text") .Options -}}
+</div>
