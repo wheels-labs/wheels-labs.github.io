@@ -18,6 +18,7 @@ except `wheels serve` while you use the [web UI](../use/web-ui.md).
 | an SSH agent with your key | recommended: `wheels doctor` warns without one |
 
 Spots on `podman` alone don't use OpenTofu. Go and Node are only needed to build `wheels` from source.
+What the server needs is in [Requirements](../servers/requirements.md).
 
 ## From a release
 
@@ -88,7 +89,7 @@ The smallest one:
 ```yaml
 server:
   host: user@192.0.2.10        # the server, as ssh takes it, or a name from ~/.ssh/config
-  network: 10.30.0.0/16        # a private range that nothing on the server uses
+  network: 10.30.0.0/16        # required, but not used since v0.4.0
 domain: wheels.example.com     # the domain under which sessions get names
 user: alice                    # your name on the server, in lowercase letters and digits
 ```

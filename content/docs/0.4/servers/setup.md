@@ -5,7 +5,8 @@ weight: 20
 ---
 
 Three steps: make SSH work, run the setup script (or its steps by hand), and install `wheels-net`.
-Then `wheels doctor` says whether anything is missing.
+Then `wheels doctor` says whether anything is missing. [Requirements](requirements.md) lists what
+the server needs, and exactly what the script and `wheels net install` do.
 
 ## 1. SSH
 
