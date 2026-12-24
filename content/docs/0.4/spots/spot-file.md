@@ -27,6 +27,16 @@ spec:
 
 ## Its parts
 
+```mermaid
+flowchart TD
+  spot["spot.yaml: a title, a description, tags"] --> recipe["recipes: one or more ways to run it"]
+  recipe --> machines["machines: VMs and containers"]
+  recipe --> network["network: subnets and rules"]
+  recipe --> expose["expose: ports for your network"]
+  machines --> image["an image, from a hub or a registry"]
+  machines --> files["files, from the spot's own folder"]
+```
+
 | Field | |
 |---|---|
 | `apiVersion` | `wheels/draft`, the only format this `wheels` reads |

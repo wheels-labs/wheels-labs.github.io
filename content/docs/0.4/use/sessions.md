@@ -16,6 +16,22 @@ A session is a running copy of a spot's recipe, under a name of yours. All comma
 | `wheels spot pause <n>` | shuts its machines down, keeping their disks |
 | `wheels spot destroy <n> [--yes]` | deletes all of it, after asking |
 
+A session's life:
+
+```mermaid
+stateDiagram-v2
+  direction LR
+  [*] --> running: spot start
+  [*] --> halfmade: start cut off or failed
+  halfmade --> running: spot start --name
+  running --> paused: spot pause, or the server restarts
+  paused --> running: spot start --name
+  running --> [*]: spot destroy
+  paused --> [*]: spot destroy
+  halfmade --> [*]: spot destroy
+  halfmade: half made
+```
+
 ## Naming a spot
 
 On the command line, a spot can be written in several ways:
