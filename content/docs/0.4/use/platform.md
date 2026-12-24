@@ -11,6 +11,19 @@ The platform box is one optional VM on your server with:
 - **a secret store**: [OpenBao](https://openbao.org), which keeps your tokens and the SSH keys of
   your sessions.
 
+```mermaid
+flowchart LR
+  sess["Your sessions"] -- "HTTPS, port 443" --> caddy
+  browser["Your browser and git"] -- "HTTPS, through sshuttle and the server" --> caddy
+  w["wheels on your machine"] -- "SSH" --> bao
+  subgraph box["The platform box: one VM on the server"]
+    caddy["Caddy: HTTPS, with a Let's Encrypt certificate"]
+    gitea["Gitea: git.domain and registry.domain"]
+    bao["OpenBao: your secrets"]
+    caddy --> gitea
+  end
+```
+
 Your sessions reach it on port 443, and nothing else of it. Spots will use it for repositories and
 CI; today you use it yourself, from sessions and from your machine.
 

@@ -36,6 +36,9 @@ find their guide in the code repository, in `CONTRIBUTING.md`.
 
 ## Where to start
 
+The fastest way: [Quick start](get-started/quick-start.md), a first session in under 10 minutes,
+on one Linux machine. Or step by step:
+
 1. [Install `wheels`](get-started/install.md) on your machine.
 2. [Prepare a server](servers/setup.md), if you don't have one yet. It takes one script.
 3. [Start your first session](get-started/first-session.md), of the official spot `sandbox`.

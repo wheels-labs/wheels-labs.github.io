@@ -18,11 +18,14 @@ except `wheels serve` while you use the [web UI](../use/web-ui.md).
 | an SSH agent with your key | recommended: `wheels doctor` warns without one |
 
 Spots on `podman` alone don't use OpenTofu. Go and Node are only needed to build `wheels` from source.
+What the server needs is in [Requirements](../servers/requirements.md).
 
 ## From a release
 
-Each release has an archive for each platform (`linux` or `darwin`, `amd64` or `arm64`) and a file
-`SHA256SUMS`, on the [releases page](https://github.com/wheels-labs/wheels/releases). Download the
+From v0.4.0 on, each release has an archive for each platform (`linux` or `darwin`, `amd64` or
+`arm64`) and a file `SHA256SUMS`, on the [releases page](https://github.com/wheels-labs/wheels/releases).
+The `wheels` repository is private for now, so only those with access to it can see that page.
+Download the
 archive for your machine and `SHA256SUMS`, check, unpack, and put `wheels` in your `PATH`:
 
 ```bash
@@ -38,8 +41,7 @@ A release's `wheels` carries the matching `wheels-net` for Linux (`amd64` and `a
 [`wheels net install`](../servers/wheels-net.md) copies to the server. The release also has
 standalone `wheels-net_v<version>_linux_<arch>` binaries, for an operator who installs it by hand.
 
-> **Note:** v0.4.0 is the first release with these archives. Earlier releases have none: build
-> them from source.
+> **Note:** earlier releases have no archives: build them from source.
 
 ## From source
 
@@ -47,7 +49,7 @@ You need Go (the version in the repository's `go.mod`) and, for the web UI, Node
 `web/.node-version`) with npm.
 
 ```bash
-git clone https://github.com/wheels-labs/wheels.git
+git clone https://github.com/wheels-labs/wheels.git     # needs access to the repository, for now
 cd wheels
 go generate ./...          # builds the wheels-net binaries that wheels carries
 make build                 # the web UI, then ./wheels
@@ -87,7 +89,7 @@ The smallest one:
 ```yaml
 server:
   host: user@192.0.2.10        # the server, as ssh takes it, or a name from ~/.ssh/config
-  network: 10.30.0.0/16        # a private range that nothing on the server uses
+  network: 10.30.0.0/16        # required, but not used since v0.4.0
 domain: wheels.example.com     # the domain under which sessions get names
 user: alice                    # your name on the server, in lowercase letters and digits
 ```
@@ -100,4 +102,5 @@ wheels doctor
 ```
 
 It looks at the file, the server, the DNS and your SSH agent, and says how to fix what's missing.
-It changes nothing. Next: [your first session](first-session.md).
+It changes nothing. Next: [your first session](first-session.md). For all of it on one page, see
+[Quick start](quick-start.md).

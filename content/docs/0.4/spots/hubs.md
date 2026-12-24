@@ -7,6 +7,17 @@ weight: 80
 Spots and their images come from hubs. Each user keeps their own list, in
 `~/.config/wheels/hubs.yaml`.
 
+```mermaid
+flowchart LR
+  idx["Index hub: an index.yaml over HTTPS"] --> w["wheels on your machine"]
+  gh["GitHub organization: spot-, vm- and ctr- repositories"] --> w
+  dir["Folder: the spots you write"] --> w
+  w --> search["wheels spot search"]
+  w --> cat["The catalogue, in the web UI"]
+  w --> start["wheels spot start"]
+  reg["A registry, such as ghcr.io: published images"] --> start
+```
+
 ## The kinds of hubs
 
 | Kind | Such as | Read |

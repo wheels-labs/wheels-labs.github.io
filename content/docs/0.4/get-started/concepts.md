@@ -6,18 +6,34 @@ weight: 30
 
 Wheels has few parts. This page says what each one is and how they fit together.
 
+```mermaid
+flowchart LR
+  subgraph mine["Your machine"]
+    w["wheels"]
+  end
+  hubs["Hubs: spots and images"]
+  subgraph server["The server"]
+    kvm["kvm: VMs, with libvirt"]
+    pod["podman: containers"]
+    net["wheels-net, with OVN"]
+    subgraph v1["VPC demo"]
+      s1["session demo: VM main"]
+    end
+    subgraph v2["VPC box"]
+      s2["session box: container main"]
+    end
+  end
+  w -- "reads, over HTTPS" --> hubs
+  w -- "drives, over SSH" --> server
+  kvm --> s1
+  pod --> s2
+  net -- "makes" --> v1
+  net -- "makes" --> v2
 ```
- your machine                              the server (Linux with KVM)
- ┌──────────────────────┐   SSH    ┌───────────────────────────────────────────┐
- │ wheels               │ ───────▶ │ libvirt (kvm)    Podman (podman)          │
- │ ~/.config/wheels/    │          │   ├─ session demo:  VM main               │
- │   config.yaml        │          │   └─ session box:   container main        │
- │ wheels serve (web UI)│          │ wheels-net + OVN: a VPC per session       │
- └──────────────────────┘          │ the platform box (optional): git, registry│
-          │ HTTPS                  └───────────────────────────────────────────┘
-          ▼
- hubs: where spots and images come from
-```
+
+`wheels` runs on your machine and does everything over SSH: nothing of Wheels runs there between
+commands. On the server, a provider runs each session's machines, and `wheels-net` puts each session
+in a VPC of its own.
 
 ## Spot
 

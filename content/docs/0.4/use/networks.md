@@ -19,6 +19,28 @@ Each session lives in a **VPC**, a private network made by `wheels-net` with OVN
 There's nothing to set up: `spot start` makes a VPC for each session, with the session's name, and
 `spot destroy` deletes it.
 
+```mermaid
+flowchart LR
+  home["Your network"] -- "my-server:20001, an exposed port" --> web
+  subgraph a["VPC of session app"]
+    subgraph aw["subnet web"]
+      web["machine web, port 80"]
+    end
+  end
+  subgraph d["VPC of session data"]
+    subgraph dd["subnet db"]
+      db["machine db, port 5432"]
+    end
+  end
+  web -- "vpc connect, port 5432: one way" --> db
+  a -- "out to" --> inet["The internet"]
+  d -- "out to" --> inet
+```
+
+Two sessions, each in its own VPC. The exposed port lets your network reach `web`; the connection
+lets `web` reach `db` and nothing else; both reach the internet, unless a subnet says
+`internet: false`.
+
 ## VPCs
 
 To put several sessions in one network, make a VPC and start them in it with `--vpc`:
