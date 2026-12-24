@@ -4,10 +4,11 @@ description: "wheels ctr: check and manage container images."
 weight: 30
 ---
 
-<!-- Written by scripts/docs-cli in the wheels repository. Do not edit by hand. -->
+> **Note:** `scripts/docs-cli` in the `wheels` repository writes this page from `wheels` itself. Change the command's usage there, not this page.
 
 `wheels ctr`: check and manage container images.
 How and when to use it: [this guide](../../spots/images.md#container-images).
+Each option is explained in [Options](../options.md#wheels-ctr).
 
 ## wheels ctr check
 

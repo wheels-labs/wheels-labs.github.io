@@ -4,7 +4,7 @@ description: "Every command of wheels and its options, as wheels prints them."
 weight: 10
 ---
 
-<!-- Written by scripts/docs-cli in the wheels repository. Do not edit by hand. -->
+> **Note:** `scripts/docs-cli` in the `wheels` repository writes this page from `wheels` itself. Change the command's usage there, not this page.
 
 Commands are grouped: `wheels <group> <action>`. `wheels` alone lists the groups, and a
 group alone, or a command of it that is wrong, prints that group's actions. Options can stand

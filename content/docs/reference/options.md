@@ -25,11 +25,17 @@ without its value prints the group's usage and ends with 2.
 | `spot expose` | `--name <service>` | what the port serves, for the lists; `<machine>-<port>` otherwise |
 | `spot destroy` | `--yes` | don't ask; needed without a terminal |
 
-## wheels vm, wheels ctr
+## wheels vm
 
 | Command | Option | Does |
 |---|---|---|
-| `vm build`, `ctr build` | `--push` | after building, push the version to its registry with your login; only a tagged version, never a folder |
+| `vm build` | `--push` | after building, push the version to `ghcr.io/<owner>/vm-<name>` with your login; only a tagged version, never a folder |
+
+## wheels ctr
+
+| Command | Option | Does |
+|---|---|---|
+| `ctr build` | `--push` | after building, push the version to `ghcr.io/<owner>/ctr-<name>` with your login; only a tagged version, never a folder |
 
 ## wheels hub
 
@@ -37,6 +43,14 @@ without its value prints the group's usage and ends with 2.
 |---|---|---|
 | `hub index` | `--out <file>` | where to write; `index.yaml` otherwise |
 | `hub index` | `--merge <file>` | start from that index, keeping its entries, of other owners too |
+
+## wheels doctor
+
+No options.
+
+## wheels version
+
+No options. `wheels --version` is the same.
 
 ## wheels serve
 

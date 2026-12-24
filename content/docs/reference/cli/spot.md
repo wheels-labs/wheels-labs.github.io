@@ -4,10 +4,11 @@ description: "wheels spot: start and manage sessions of spots."
 weight: 10
 ---
 
-<!-- Written by scripts/docs-cli in the wheels repository. Do not edit by hand. -->
+> **Note:** `scripts/docs-cli` in the `wheels` repository writes this page from `wheels` itself. Change the command's usage there, not this page.
 
 `wheels spot`: start and manage sessions of spots.
 How and when to use it: [this guide](../../use/sessions.md).
+Each option is explained in [Options](../options.md#wheels-spot).
 
 ## wheels spot check
 
