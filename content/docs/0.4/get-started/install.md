@@ -21,8 +21,10 @@ Spots on `podman` alone don't use OpenTofu. Go and Node are only needed to build
 
 ## From a release
 
-Each release has an archive for each platform (`linux` or `darwin`, `amd64` or `arm64`) and a file
-`SHA256SUMS`, on the [releases page](https://github.com/wheels-labs/wheels/releases). Download the
+From v0.4.0 on, each release has an archive for each platform (`linux` or `darwin`, `amd64` or
+`arm64`) and a file `SHA256SUMS`, on the [releases page](https://github.com/wheels-labs/wheels/releases).
+The `wheels` repository is private for now, so only those with access to it can see that page.
+Download the
 archive for your machine and `SHA256SUMS`, check, unpack, and put `wheels` in your `PATH`:
 
 ```bash
@@ -38,8 +40,7 @@ A release's `wheels` carries the matching `wheels-net` for Linux (`amd64` and `a
 [`wheels net install`](../servers/wheels-net.md) copies to the server. The release also has
 standalone `wheels-net_v<version>_linux_<arch>` binaries, for an operator who installs it by hand.
 
-> **Note:** v0.4.0 is the first release with these archives. Earlier releases have none: build
-> them from source.
+> **Note:** earlier releases have no archives: build them from source.
 
 ## From source
 
@@ -47,7 +48,7 @@ You need Go (the version in the repository's `go.mod`) and, for the web UI, Node
 `web/.node-version`) with npm.
 
 ```bash
-git clone https://github.com/wheels-labs/wheels.git
+git clone https://github.com/wheels-labs/wheels.git     # needs access to the repository, for now
 cd wheels
 go generate ./...          # builds the wheels-net binaries that wheels carries
 make build                 # the web UI, then ./wheels
