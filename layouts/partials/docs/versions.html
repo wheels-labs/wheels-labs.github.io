@@ -1,0 +1,25 @@
+{{- /*
+  The versions of the docs: one folder per release under content/docs/, such as 0.4.
+  Returns a dict: "all", newest first, each a dict of name, page and released; and "latest",
+  the name of the newest released one. A version is unreleased while it's listed in
+  params.docs.unreleased in hugo.toml; production builds also leave its pages out (see the
+  cascade there), so it's only seen with hugo server.
+*/ -}}
+{{- $unreleased := site.Params.docs.unreleased | default slice -}}
+{{- $all := slice -}}
+{{- with site.GetPage "/docs" -}}
+  {{- range .Sections -}}
+    {{- $name := path.Base .Path -}}
+    {{- if findRE `^[0-9]+\.[0-9]+$` $name -}}
+      {{- $parts := split $name "." -}}
+      {{- $key := printf "%06d.%06d" (int (index $parts 0)) (int (index $parts 1)) -}}
+      {{- $all = $all | append (dict "name" $name "key" $key "page" . "released" (not (in $unreleased $name))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $all = sort $all "key" "desc" -}}
+{{- $latest := "" -}}
+{{- range $all -}}
+  {{- if and .released (not $latest) -}}{{- $latest = .name -}}{{- end -}}
+{{- end -}}
+{{- return (dict "all" $all "latest" $latest) -}}

@@ -7,6 +7,31 @@ title = "Wheels"
   repoURL = "https://github.com/wheels-labs"
   hubIndex = "https://wheels-labs.github.io/hub/index.yaml"
 
+# The docs: a folder per release under content/docs/, such as 0.4. A version listed here isn't
+# released yet: hugo server shows it, marked so, and the published site leaves it out (the cascade
+# below). /docs/ and /docs/latest/ lead to the newest version that isn't listed. README.md says
+# how a release freezes its docs.
+[params.docs]
+  unreleased = ["0.5"]
+
+# /docs/ only leads on, and writes /docs/latest/ (layouts/docs/redirect.html).
+[[cascade]]
+  layout = "redirect"
+  [cascade.sitemap]
+    disable = true
+  [cascade.target]
+    path = "/docs"
+
+# The folders of unreleased versions are left out of the published site, but not out of hugo
+# server. One entry per version in params.docs.unreleased.
+[[cascade]]
+  [cascade.build]
+    list = "never"
+    render = "never"
+  [cascade.target]
+    path = "{/docs/0.5,/docs/0.5/**}"
+    environment = "production"
+
 [caches.getresource]
   maxAge = "10m"
 
