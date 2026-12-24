@@ -102,4 +102,5 @@ wheels doctor
 ```
 
 It looks at the file, the server, the DNS and your SSH agent, and says how to fix what's missing.
-It changes nothing. Next: [your first session](first-session.md).
+It changes nothing. Next: [your first session](first-session.md). For all of it on one page, see
+[Quick start](quick-start.md).

@@ -4,7 +4,10 @@ description: "Install wheels, start your first session, and learn the words that
 weight: 10
 ---
 
-Four pages, in this order:
+In a hurry? [Quick start](quick-start.md) goes from nothing to a first session in under 10
+minutes, on one Linux machine, on a server and your laptop, or from a Mac.
+
+Or four pages, in this order:
 
 1. [Install](install.md): `wheels` on your machine, and what it needs next to it.
 2. [Your first session](first-session.md): a session of the official spot `sandbox`, from start
