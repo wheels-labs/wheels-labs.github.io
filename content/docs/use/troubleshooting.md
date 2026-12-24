@@ -1,0 +1,113 @@
+---
+title: "Troubleshooting"
+description: "wheels doctor, what each of its checks means, and the messages you're most likely to meet, with what to do."
+weight: 90
+---
+
+## Start with wheels doctor
+
+```console
+$ wheels doctor
+config file       ok
+SSH               ok
+libvirt           ok
+storage pool      ok
+nested KVM        ok
+Podman            ok
+nft               ok
+catatonit         ok
+lingering         ok
+user IDs          ok
+limits            ok
+OVN               ok
+wheels-net        ok
+wheels-net unit   ok
+wheels-net group  ok
+DNS server        ok
+DNS token         ok
+SSH agent         warning: no SSH agent runs here; start one with eval "$(ssh-agent)", then add your key with ssh-add
+```
+
+It looks at everything `wheels` needs, from the config file on, says how to fix what's missing,
+and **changes nothing**. It ends with 1 when a check failed; warnings don't count. Without SSH to
+the server it can't look at the rest of the server, so fix that first.
+
+| Check | Looks at | When it fails |
+|---|---|---|
+| config file | `~/.config/wheels/config.yaml` | the problems in it, with their lines; see [The config file](../reference/config.md) |
+| SSH | `ssh` to the server, without a question | log in once by hand, keep your key in an agent |
+| libvirt | access to libvirt on the server | add your user to the group `libvirt` there, and log in again |
+| storage pool | libvirt's pool `default` | make it; see [Setting up a server](../servers/setup.md) |
+| nested KVM | a warning only | only image builds inside a VM can use it |
+| Podman, nft, catatonit, lingering, user IDs, limits | what spots on `podman` need | each line says the command; spots on `kvm` don't need them |
+| OVN | OVN and Open vSwitch, installed and running | install `ovn-central`, `ovn-host` and `openvswitch-switch` there |
+| wheels-net | installed, and the same version as this `wheels` | `wheels net install` |
+| wheels-net unit | `wheels-net.service` has run | `wheels net install`, or `sudo systemctl start wheels-net.service` there |
+| wheels-net group | your user may call `wheels-net` | `sudo usermod -aG wheels-net <user>` there, and log in again |
+| DNS server, DNS token | only with `dns`: the DNS answers for the domain, and the token may change its zone | see [DNS](../servers/dns.md) |
+| SSH agent | a warning only | plain `ssh` to sessions may need one |
+
+The web UI's **Doctor** page shows the same.
+
+## Messages, and what to do
+
+**The config file**
+
+| Message | Do |
+|---|---|
+| `~/.config/wheels/config.yaml: no such file; see config.example.yaml in the wheels repository` | write it; see [Install](../get-started/install.md#the-settings-file) |
+| `~/.config/wheels/config.yaml: others can read it; run chmod 600 ~/.config/wheels/config.yaml` | run that |
+| `config.yaml:7: folders: replaced by hubs; …` | a file of v0.1.0: run `wheels hub add <name> <folder>` for each folder, then remove the line |
+
+**Your machine**
+
+| Message | Do |
+|---|---|
+| `OpenTofu isn't installed: there's no tofu in the PATH; …` | [install OpenTofu](https://opentofu.org/docs/intro/install/); VMs need it |
+| `this wheels carries no wheels-net; build it with go generate ./... first` | a `wheels` built from source without `go generate ./...`; build it again |
+| `nothing is deleted, because there's nobody to ask; add --yes` | `destroy` ran without a terminal; add `--yes` if you mean it |
+
+**Starting a session**
+
+| Message | Do |
+|---|---|
+| `… must be built first: wheels vm build …` | the image isn't in the server's store, and isn't prebuilt; run the command it names, once |
+| `not enough memory on the server: …` or `not enough disk space …` | see [Capacity messages](capacity.md) |
+| `demo: no such session; to make it, give its spot too` | `start --name` continues a session; to make one, give the spot: `wheels spot start sandbox --name demo` |
+| `demo: is already in the VPC dev` | a session that's there stays in its VPC; leave out `--vpc`, or use another name |
+| `… needs git and registry, which wheels can't provide yet` | the spot asks for a service that this `wheels` doesn't give spots yet |
+| `made before v0.4.0: destroy it and start it again` | an old session; see [Upgrades](../servers/upgrades.md) |
+| `wheels-net isn't installed on the server; run wheels net install` | the server has no VPCs yet; see [wheels-net](../servers/wheels-net.md) |
+
+**After a failure**, the message ends with the command that continues, such as
+`To continue: wheels spot start --name demo`. Run it: every command can be repeated.
+
+**Secrets**
+
+| Message | Do |
+|---|---|
+| `the platform holds your secrets: run wheels platform start` | the box is paused or the server restarted; start it, or move the secrets home with `wheels platform secrets move --to local` while it runs |
+
+## Problems in a spot
+
+`start` and `wheels spot check` print each problem of a spot with its file and line, and end with 1:
+
+```text
+spot.yaml:5: spec.title: must be text
+spot.yaml:8: spec.recipes.kvm.vms: must be a list
+2 problems
+```
+
+Fix the spot, or tell its author. See [`wheels spot check`](../spots/check.md).
+
+## Exit codes
+
+`0` is fine, `1` means a file has problems or something failed, `2` that nothing could be begun
+(wrong arguments, something missing). See [Exit codes](../reference/exit-codes.md).
+
+## Still stuck
+
+- `wheels spot status <name>` says what isn't ready in a session.
+- `wheels spot start --name <name>` repairs what it can: it makes what's missing and starts what's
+  off.
+- A session that is beyond repair is thrown away: `wheels spot destroy <name>`, and start a new one.
