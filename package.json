@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "hugo server -D",
-    "build": "hugo --minify"
+    "build": "hugo --minify && pagefind --site public",
+    "preview": "hugo --minify && pagefind --site public --serve"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.0",
-    "tailwindcss": "^4.1.0"
+    "tailwindcss": "^4.1.0",
+    "pagefind": "1.6.0"
   },
   "allowScripts": {
     "@parcel/watcher": false

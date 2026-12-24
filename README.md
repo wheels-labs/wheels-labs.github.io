@@ -4,13 +4,34 @@ https://wheels-labs.github.io, made with Hugo and Tailwind CSS.
 
 ```bash
 npm install
-npm run dev      # http://localhost:1313
+npm run dev      # http://localhost:1313, without the docs' search
+npm run preview  # the published site with its search index, at http://localhost:1414
 ```
 
 - `/spots/` lists the official hub, from its `index.yaml`. After a new index, publish the site again: `gh workflow run site.yml`
 - `/docs/` holds a folder per release, such as `content/docs/0.4/`. `/docs/latest/` and `/docs/`
   are made at build time and only lead on, to the same page in the newest released version
   (`layouts/docs/redirect.html`). Pages link to each other relatively, so a folder works as it is.
+
+## The docs' layout
+
+`layouts/docs/` and `layouts/partials/docs/` hold it; `content/docs/` holds only Markdown.
+
+- **The sidebar** is the folder tree, ordered by `weight` (`docs/sidebar.html`); Previous and Next
+  follow the same order (`docs/order.html`). A folder's `_index.md` is its section's Overview.
+- **"On this page"** lists a page's `##` and `###` headings.
+- **Notes**: a quote that starts with `**Note:**`, `**Tip:**`, `**Warning:**`, `**Important:**` or
+  `**Caution:**` becomes a callout (`layouts/docs/_markup/render-blockquote.html`), and so does
+  GitHub's `> [!NOTE]`. Code blocks show their language, from the fence (`` ```bash ``), and a copy
+  button; a `console` block copies only its `$ ` commands.
+- **Last updated** comes from git (`enableGitInfo`), and **Edit this page** leads to the file on
+  `main` (`params.siteRepo`).
+- **Search** is [Pagefind](https://pagefind.app): `npm run build` makes a static index in
+  `public/pagefind/` after `hugo`, and the visitor's browser searches it; no query leaves it. It
+  searches the version you're reading. All of it is in `layouts/partials/docs/search.html` and
+  `assets/js/docs-search.js`, so another search replaces those two files.
+- Without JavaScript the pages read the same, with the sidebar and the drawer; only the search, the
+  theme switch and the copy buttons need it.
 
 ## How a release freezes its docs
 
