@@ -1,9 +1,6 @@
 {{ define "main" }}
-{{- /* The release, from params.release in hugo.toml, and its docs' Install page (v0.4.0: /docs/0.4/). */ -}}
+{{- /* The release, from params.release in hugo.toml. */ -}}
 {{- $release := site.Params.release -}}
-{{- $docsVersion := replaceRE `^v(\d+\.\d+)\..*$` "$1" $release -}}
-{{- $install := site.GetPage (printf "/docs/%s/get-started/install" $docsVersion) -}}
-{{- if not $install }}{{ errorf "index.html: no Install page for release %s at content/docs/%s/get-started/install.md" $release $docsVersion }}{{ end -}}
 <!-- Hero (Split Layout) -->
 <section class="mx-auto max-w-6xl px-4 pt-16 pb-32 sm:px-6 lg:pt-24 lg:pb-40">
   <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -29,12 +26,6 @@
           Read the docs
         </a>
         <a
-          href="{{ $install.RelPermalink }}"
-          class="pressable inline-flex h-10 items-center justify-center rounded-md border border-border bg-background px-5 text-sm font-medium text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          Install
-        </a>
-        <a
           href="{{ site.Params.repoURL | default "https://github.com/wheels-labs" }}"
           target="_blank"
           rel="noopener noreferrer"
@@ -45,8 +36,6 @@
       </div>
       <p class="mt-4 text-sm text-muted-foreground">
         <a href="#directions" class="underline underline-offset-4 transition-colors hover:text-foreground">Where it's going</a>
-        <span aria-hidden="true">·</span>
-        <a href="/spots/" class="underline underline-offset-4 transition-colors hover:text-foreground">Browse spots</a>
       </p>
     </div>
 
@@ -66,8 +55,8 @@
             <li class="flex items-start gap-3">
               <span class="mt-0.5 shrink-0 font-mono text-xs font-semibold tabular-nums text-red-400">01</span>
               <div class="min-w-0">
-                <div class="text-sm font-medium text-zinc-100">Spin up from a recipe</div>
-                <p class="text-xs text-zinc-400">Clean, isolated environments—built the same way every time.</p>
+                <div class="text-sm font-medium text-zinc-100">Start a spot</div>
+                <p class="text-xs text-zinc-400">VMs and containers in a network of their own—built the same way every time.</p>
               </div>
             </li>
             <li class="flex items-start gap-3">
@@ -90,7 +79,7 @@
             <span class="shrink-0 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5">Sandboxes</span>
             <span class="shrink-0 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5">Homelabs</span>
             <span class="shrink-0 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5">Learning Labs</span>
-            <span class="shrink-0 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5">Workshops</span>
+            <span class="shrink-0 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5">Networks</span>
           </div>
         </div>
       </div>
@@ -131,7 +120,7 @@
           <div class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">Core principle</div>
           <h3 class="mt-2 text-lg font-semibold text-foreground">Replace, don't repair.</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Wheels makes the setup once—as a versioned recipe in git—and lets you spin it up identically every time. When something breaks, you don't patch it by hand. You throw it away and start a fresh one.
+            Wheels makes the setup once—as code: a spot, versioned in git—and lets you spin it up identically every time. When something breaks, you don't patch it by hand. You throw it away and start a fresh one.
           </p>
         </div>
       </div>
@@ -145,19 +134,19 @@
     <div class="max-w-3xl">
       <h2 class="text-sm font-semibold uppercase tracking-wider text-brand">Mental model</h2>
       <p class="mt-3 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-        One recipe, many environments.
+        One spot, many sessions.
       </p>
       <p class="mt-4 text-base leading-relaxed text-muted-foreground">
-        A recipe describes an environment; starting it makes one. Like a cake recipe, one recipe makes many cakes—and breaking or throwing away one never changes the recipe or any other environment running beside it.
+        A spot describes an environment; starting it makes a session. Like a cake recipe, one recipe makes many cakes—and breaking or throwing away one never changes the spot or any other session running beside it.
       </p>
     </div>
 
     <div class="mt-10 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
       <div class="bg-card p-6">
         <div class="font-mono text-xs text-brand">Isolation</div>
-        <h3 class="mt-2 font-semibold text-foreground">Own network &amp; kernel</h3>
+        <h3 class="mt-2 font-semibold text-foreground">Own VPC &amp; kernel</h3>
         <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-          Environments can't reach each other or your private network, while still reaching the internet. You can break the OS itself safely.
+          Sessions can't reach each other or your private network unless you connect them, while still reaching the internet. You can break the OS itself safely.
         </p>
       </div>
       <div class="bg-card p-6">
@@ -184,7 +173,7 @@
     </div>
 
     <p class="mt-6 text-sm text-muted-foreground">
-      Wheels is not a hosted service and not a production platform: there are no backups and no high availability. Nothing in a lab is meant to be kept.
+      Wheels is not a hosted service and not a production platform: there are no backups and no high availability. Nothing in a session is meant to be kept.
     </p>
   </div>
 </section>
@@ -195,10 +184,10 @@
     <div class="max-w-2xl">
       <h2 class="text-sm font-semibold uppercase tracking-wider text-brand">Today &amp; what's next</h2>
       <p class="mt-3 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-        Small today. Still taking shape.
+        Useful today. Still taking shape.
       </p>
       <p class="mt-3 text-base leading-relaxed text-muted-foreground">
-        Wheels is being designed in the open, one small step at a time. Here is what works right now and the directions currently being explored.
+        Wheels is being designed in the open, one release at a time. Here is what works right now, what comes next, and the directions being explored.
       </p>
     </div>
 
@@ -243,10 +232,6 @@
         <li class="min-w-0">
           <div class="text-sm font-medium text-foreground">Files into VMs and containers</div>
           <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Files and folders from the spot: copied once into VMs, mounted fresh into containers at every start.</p>
-        </li>
-        <li class="min-w-0">
-          <div class="text-sm font-medium text-foreground">Tested on real servers</div>
-          <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Checks on every change, and the live suite on real servers every night and before each release.</p>
         </li>
       </ul>
     </div>
@@ -325,25 +310,25 @@
     <div class="flex flex-col items-center justify-between gap-8 rounded-2xl border border-border bg-card p-8 sm:p-12 md:flex-row">
       <div class="min-w-0 max-w-xl text-center md:text-left">
         <h2 class="text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Follow the build.
+          Try it, or follow the build.
         </h2>
         <p class="mt-3 text-base text-muted-foreground">
           Wheels is still taking shape. Follow the organization on GitHub to see experiments, design decisions, and releases as it evolves.
         </p>
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start">
           <a
+            href="/docs/"
+            class="pressable inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            Read the docs
+          </a>
+          <a
             href="{{ site.Params.repoURL | default "https://github.com/wheels-labs" }}"
             target="_blank"
             rel="noopener noreferrer"
-            class="pressable inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            Follow on GitHub
-          </a>
-          <a
-            href="/docs/"
             class="pressable inline-flex h-10 items-center justify-center rounded-md border border-border bg-background px-5 text-sm font-medium text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
-            Read the docs
+            Follow on GitHub
           </a>
         </div>
       </div>
