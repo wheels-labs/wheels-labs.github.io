@@ -3,6 +3,9 @@ locale = "en-us"
 title = "Wheels"
 
 [params]
+  # The release the landing page describes, everywhere it names one; its docs' Install page
+  # follows from it (v0.4.0: /docs/0.4/get-started/install/). A release changes this line.
+  release = "v0.4.0"
   description = "A place to learn, test, and run anything around platform engineering—on infrastructure you own. No setup rituals, no fragile homelabs to babysit."
   repoURL = "https://github.com/wheels-labs"
   hubIndex = "https://wheels-labs.github.io/hub/index.yaml"

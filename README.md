@@ -24,6 +24,10 @@ On the day of the release:
 1. Take `0.5` out of `params.docs.unreleased`, and its cascade entry out of `hugo.toml`.
 2. Start the folder of the release after it (`content/docs/0.6/`, a copy of `0.5`), and add it to
    both, if work on it begins.
-3. Publish. `/docs/latest/` now leads to 0.5, and the 0.4 pages say they're for an older version.
+3. Set `params.release` in `hugo.toml` to the new release (`"v0.5.0"`). It's the one place for
+   the version: every mention on the landing page reads it, and its Install button leads to that
+   release's docs (`/docs/0.5/get-started/install/`); the build stops if that page is missing.
+   What the landing page says is built and next is written by hand in `layouts/index.html`.
+4. Publish. `/docs/latest/` now leads to 0.5, and the 0.4 pages say they're for an older version.
 
 From then on, `content/docs/0.5/` changes only for fixes of what 0.5 does, never for what's next.
