@@ -11,8 +11,8 @@ browser, **expose** its port: the server then gives it a port of its own.
 $ wheels spot expose demo web 80 --name shop
 my-server:20001 → web:80 as shop-demo.wheels.example.com
 $ wheels expose list
-SERVICE  SERVER           SESSION  MACHINE  PORT  NAME                          HTTPS
-shop     my-server:20001  demo     web      80    shop-demo.wheels.example.com  -
+SERVICE  SERVER           SESSION  MACHINE  PORT  NAME                          HTTPS  INTERNET
+shop     my-server:20001  demo     web      80    shop-demo.wheels.example.com  -      -
 $ wheels spot unexpose demo web 80
 demo: port 80 of web isn't exposed any more
 ```

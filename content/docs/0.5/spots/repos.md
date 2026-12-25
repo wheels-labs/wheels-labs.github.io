@@ -41,7 +41,8 @@ flowchart LR
   commit. A start that continues makes only what's missing.
 - **Each repo has `files` or `app`**, not both. `app` must be a public git address at a tag or
   commit, such as `https://git.example.com/acme/app@v1.2.0`.
-- **`spot status`** shows the repos, with their addresses.
+- **`spot status`** and `start` show the repos, a line for each:
+  `repo go: https://git.wheels.example.com/demo-00/go.git`.
 
 ## The VMs' token
 

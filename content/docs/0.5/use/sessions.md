@@ -111,7 +111,13 @@ To get in: wheels spot shell demo
 
 `status` looks at every part of the session once: each machine on the server, whether a VM
 answers over SSH and has finished its first boot, and its name in the DNS. A session of
-containers shows `CONTAINER STATE EXEC`, and one with both shows `MACHINE KIND STATE READY`.
+containers shows `CONTAINER STATE EXEC`, and one with both shows `MACHINE KIND STATE READY`. Under
+the table come its [exposed ports](ports.md) and its [repos](../spots/repos.md), a line for each:
+
+```text
+  my-server:20001 → web:80 as shop-demo.wheels.example.com
+  repo go: https://git.wheels.example.com/demo/go.git
+```
 
 It ends with **0 only when all of it is ready**. Otherwise it ends with 1 and says the one command
 that helps: `wheels spot start --name demo`, or that the session is paused. A machine whose name

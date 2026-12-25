@@ -29,7 +29,7 @@ Open the address it prints. `--listen 127.0.0.1:8080` takes another port. Ctrl-C
 | **Hubs** | add, update, check and remove hubs; write a hub's `index.yaml` |
 | **Platform** | the platform box: status, start, pause, destroy, its credentials, and where your secrets are, with moving them |
 | **Jobs** | what's running and what ran, with its output |
-| **Doctor** | what `wheels doctor` says |
+| **Doctor** | what `wheels doctor` says, with the checks of names together: your DNS or the name service, and the tunnel |
 
 On a session's page you can connect one of its subnets to another session's (one way, a port or a
 range, TCP or UDP), disconnect, expose a machine's port and unexpose it. An exposed web port (80,
@@ -39,10 +39,23 @@ With [`dns`](../servers/dns.md) in your settings, each exposed port also shows
 [its name](ports.md#their-names), next to `server:port → machine:port`:
 
 - **a web port's name is a link**: to its `https://` address when the platform serves it
-  [over HTTPS](ports.md#over-https), else to `http://<name>:<port>`;
+  [over HTTPS](ports.md#over-https), else to `http://<name>:<port>`. A port marked `--web` is a link
+  at any port; one marked `--web=grpc` isn't, as a browser can't open it;
 - **another port's name** is `<name>:<port>`, to copy;
+- **a port marked web** says so (`http` or `grpc`);
+- **a port [on the internet](internet.md)** shows its public address and who reaches it: the e-mails
+  that log in, `public`, or a quick tunnel's address, for trying only;
 - **a name that's refused** (too long, or taken) is said in the CLI's words, in the expose form and
   in the job of a start.
+
+Marking a port web or putting it on the internet stays in the terminal (`spot expose --web`,
+`--internet`). The page refuses to expose a marked port again, which would take its marks away, and
+gives the command that keeps them:
+
+```text
+web:80 of demo is already exposed, and is web (http) and on the internet. Exposing it again from this page would take that away. To change it and keep that, run in a terminal:
+wheels spot expose demo web 80 --name shop --web --internet --allow ana@example.net
+```
 
 The **Platform** page links to `git.<domain>`, and has `registry.<domain>` to copy for
 `podman login`, as the registry has no web page of its own. Links to a new tab tell the page
