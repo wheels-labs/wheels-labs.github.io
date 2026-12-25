@@ -110,7 +110,8 @@ flowchart LR
 - **Your home network reaches the box at the server's port 443.** When something on the server
   listens there already, `wheels platform start` says so, and whoever runs the server can choose
   another port (`edge.https_port`; see [wheels-net](../servers/wheels-net.md#the-platforms-https)).
-  Then the address is `https://<name>:<port>`. A session that runs keeps the port it was given; after
+  Then the address is `https://<name>:<port>`. While no port of the server leads to the box
+  (`edge.https_port` is `0`, or taken), web ports show no URL. A session that runs keeps the port it was given; after
   a change, its URLs show the new one once it starts again.
 - **Without the platform box, `--web` and `web` are refused.** Run `wheels platform start`, or leave
   them out.

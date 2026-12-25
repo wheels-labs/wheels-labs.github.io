@@ -90,13 +90,25 @@ spec:
     kubernetes: [argo-cd]                 # add-ons installed in the session
 ```
 
-These say what a spot will expect from Wheels. Known services are `git`, `registry`, `s3`,
-`email`, `database` and `secrets`; known add-ons, for `kubernetes`, are `argo-cd`,
-`argo-rollouts`, `cloudnative-pg` and `observability`.
+These say what a spot expects from Wheels. Known services (capabilities) are `git`, `registry`,
+`s3`, `email`, `database` and `secrets`; known add-ons, for `kubernetes`, are `argo-cd`,
+`argo-rollouts`, `cloudnative-pg` and `observability`. A spot that names one is checked and
+listed, with a column `NEEDS` in `spot search` and `--needs` to filter.
 
-> **Note:** this `wheels` provides none of them yet. A spot that names one is checked and listed,
-> with a column `NEEDS` in `spot search` and `--needs` to filter, but `start` refuses it:
-> `shop needs git, which wheels can't provide yet`.
+**`git` is provided**: the platform box's Gitea, at `git.<domain>`. A session that needs it gets
+an organization of its own there, with the [repos](repos.md) its spot lists, and its VMs a token
+to push. It needs the platform box, and VMs only:
+
+- without the box (or another provider under `capabilities:` in the user's settings), `start`
+  stops with exit code 2 before it makes anything: `shop needs git: no provider; set up the
+  platform (wheels platform start), or name one under capabilities: in the config`;
+- a spot with containers that needs `git` is refused: `shop needs git and has containers: only VMs
+  get git, for now`;
+- a session that needs `git` reaches the platform box on port 443, and nothing else of it; a
+  session without `needs` doesn't reach the box at all.
+
+> **Note:** the other services and all add-ons aren't provided yet: `start` refuses a spot that
+> names one, with exit code 1: `shop needs registry, which wheels can't provide yet`.
 
 ## The format
 

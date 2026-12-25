@@ -75,7 +75,10 @@ The web UI's **Doctor** page shows the same.
 | `not enough memory on the server: …` or `not enough disk space …` | see [Capacity messages](capacity.md) |
 | `demo: no such session; to make it, give its spot too` | `start --name` continues a session; to make one, give the spot: `wheels spot start sandbox --name demo` |
 | `demo: is already in the VPC dev` | a session that's there stays in its VPC; leave out `--vpc`, or use another name |
-| `… needs git and registry, which wheels can't provide yet` | the spot asks for a service that this `wheels` doesn't give spots yet |
+| `… needs registry, which wheels can't provide yet` | the spot asks for a service that this `wheels` doesn't give spots yet; only `git` is given |
+| `… needs git: no provider; set up the platform (wheels platform start), or name one under capabilities: in the config` | `git` is the platform box's Gitea: start the box |
+| `… needs git and has containers: only VMs get git, for now` | the spot can't run with this `wheels`; its author can drop the containers or `git` |
+| `Delete demo-00, with all work in its VM and the repo go, which has commits since it was made? [y/N]` | keep the work first: `wheels spot repos export demo-00 ~/work`; see [Repos](../spots/repos.md) |
 | `made before v0.4.0: destroy it and start it again` | an old session; see [Upgrades](../servers/upgrades.md) |
 | `wheels-net isn't installed on the server; run wheels net install` | the server has no VPCs yet; see [wheels-net](../servers/wheels-net.md) |
 

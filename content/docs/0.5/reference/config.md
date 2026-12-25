@@ -40,6 +40,10 @@ certificates:
   email: you@example.com
   cloudflare_token: "..."
 
+# Optional. Who provides each capability that a spot can need. Only git for now.
+capabilities:
+  git: {provider: builtin}
+
 # Optional. The size of the platform box; these are the defaults.
 platform:
   cpu: 2
@@ -55,7 +59,7 @@ Hubs aren't in this file: see `wheels hub add` and [the hub files](hub-files.md)
 |---|---|---|
 | `server.host` | yes | the server as `ssh` takes it: `user@address`, `address`, or a `Host` from `~/.ssh/config` |
 | `server.network` | no | ignored since v0.4.1, and `wheels doctor` says so: each VPC has its own range. v0.4.0 asked for it |
-| `server.address` | no | the server's IPv4 address in your home network, where the names of exposed ports point; not loopback or unspecified. By default, what `server.host` is on this machine. Needed through a jump host |
+| `server.address` | no | the server's IPv4 address in your home network, where the names of exposed ports point; not loopback, link-local, multicast, broadcast or unspecified. By default, what `server.host` is on this machine. Needed through a jump host |
 | `domain` | yes | a domain such as `wheels.example.com`, in lowercase. With `dns`, in the provider's zone |
 | `user` | yes | your name among the server's users: lowercase letters and digits, starting with a letter. Not `lab`, nor a name of the platform's services (`git`, `registry`, `argo`, `openbao`) |
 | `dns.provider` | with `dns` | `poweradmin` or `cloudflare`; see [DNS](../servers/dns.md). `wheels`, the name service, is refused by release builds |
@@ -69,6 +73,7 @@ Hubs aren't in this file: see `wheels hub add` and [the hub files](hub-files.md)
 | `dns.tunnel.token` | no | a Cloudflare API token for the tunnel, Access and that zone; see [On the internet](../use/internet.md#your-own-tunnel). Can be moved into the platform box |
 | `certificates.email` | with `certificates` | an email address, for Let's Encrypt |
 | `certificates.cloudflare_token` | with `certificates` and `poweradmin` | a Cloudflare API token that may edit the DNS of the domain's zone, and nothing else. Can be moved into the platform box. Refused with `dns.provider: cloudflare` |
+| `capabilities.git.provider` | no | `builtin`, the platform box's Gitea, which needs `certificates`. Without `capabilities`, `git` is `builtin` when there's `certificates`; `capabilities: {}` gives none |
 | `platform.cpu` | no | the box's CPUs, a whole number; `2` |
 | `platform.memory` | no | the box's memory, such as `4Gi`; `4Gi` |
 | `platform.data` | no | the most that the box's data disk can take, such as `40Gi`; counts only when that disk is made |

@@ -29,7 +29,7 @@ without its value prints the group's usage and ends with 2.
 | `spot expose` | `--allow <e-mails>` | with `--internet`: who may log in, split by commas; needs your own tunnel |
 | `spot expose` | `--public` | with `--internet`: anyone, with no login; a quick tunnel without your own |
 | `spot expose` | `--yes` | don't ask before putting it on the internet; without a terminal, needed for that |
-| `spot destroy` | `--yes` | don't ask; needed without a terminal |
+| `spot destroy` | `--yes` | don't ask, also about repos with commits; needed without a terminal |
 
 ## wheels vm
 

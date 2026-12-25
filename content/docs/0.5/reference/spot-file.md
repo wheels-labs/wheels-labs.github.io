@@ -21,7 +21,8 @@ digit. **Sizes** are `<number>Mi` or `<number>Gi`. **Versions** are `vMAJOR.MINO
 | `spec.title` | text | yes | one line |
 | `spec.description` | text | no | any length |
 | `spec.tags` | list of names | no | each once |
-| `spec.needs` | list | no | services: `git`, `registry`, `s3`, `email`, `database`, `secrets`. None is provided yet |
+| `spec.needs` | list | no | services: `git`, `registry`, `s3`, `email`, `database`, `secrets`. Only `git` is provided: the platform box's Gitea, for VMs |
+| `spec.repos` | list of repos | no | repos made in the session's organization at its first start; needs `git` in `needs`. See [Repos](../spots/repos.md) |
 | `spec.requires` | map | no | add-ons by where they go: `kubernetes: [argo-cd, argo-rollouts, cloudnative-pg, observability]`. None is provided yet |
 | `spec.recipes` | map of recipes | yes | at least one, by name; the first is the default |
 
@@ -91,6 +92,16 @@ A subnet is `{}` (or empty), or `{internet: false}`. `internet` is `true` by def
 | `to` | subnet name | required | another one than `from` |
 | `port` | number or text | required | `1` to `65535`, or a range `"8000-8100"` |
 | `protocol` | text | `tcp` | `tcp` or `udp` |
+
+## A repo
+
+| Field | Type | Default | |
+|---|---|---|---|
+| `name` | name | required | the repo's name in the session's organization: lowercase letters, digits and dashes |
+| `files` | path | | a folder of the spot, which becomes the first commit on `main` |
+| `app` | address | | a public git address at a tag or commit, such as `https://github.com/wheels-labs/app-go@v1.2.0`, copied once |
+
+Each repo has `files` or `app`, not both.
 
 ## An exposed port
 

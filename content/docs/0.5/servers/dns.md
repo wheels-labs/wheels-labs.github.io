@@ -47,7 +47,8 @@ server:
   address: 192.168.1.20      # optional; needed when the server is reached through a jump host
 ```
 
-It must be an address that your home network reaches: not loopback, not unspecified. It's a
+It must be an IPv4 address that your home network reaches: not loopback, link-local, multicast,
+broadcast or unspecified. It's a
 private address, in a public zone too: **some home routers refuse private addresses in public
 answers** (DNS rebinding protection). `wheels doctor` looks up one exposed port's name here and says
 so; allow your domain in the router, or use another DNS server.

@@ -16,7 +16,7 @@ especially in a container.
 | its own machines | yes, by name; inside, only what its spot's [rules](../spots/subnets.md) allow between subnets |
 | the internet | yes, unless its subnet has `internet: false` |
 | your DNS servers, port 53 | yes |
-| the platform box, port 443 | yes, if it's yours, from any of your VPCs, whichever was made first |
+| the platform box, port 443 | yes, if it's yours and the spot needs `git`, from any of your VPCs, whichever was made first |
 | another session | no, unless you [connect](../use/networks.md#connecting-sessions) a subnet of yours to it, one way, on a port |
 | another user's sessions or their box | no |
 | the server | no, but DNS on port 53 when your DNS server is the server |
@@ -51,7 +51,7 @@ Each of these is opened by someone, for one thing, and is listed by a command:
 | a connection | `wheels vpc connect` | one subnet of yours to one subnet of yours, one way, on a port or range | `wheels vpc rules` |
 | a web port | `--web`, or `web` in the spot's `expose` | anyone who reaches the server's port 443, by the port's name, through the platform box's Caddy | `wheels expose list` (`HTTPS`) |
 | a port on the internet | `--internet`, or `internet` in the spot's `expose`, after a question | **anyone on the internet** with `--public`; with `--allow`, those who log in with one of its e-mails | `wheels expose list` (`INTERNET`) |
-| the platform box | `wheels platform start` | your sessions and your home network, to its port 443 | `wheels platform status` |
+| the platform box | `wheels platform start` | your sessions that need `git`, and your home network, to its port 443 | `wheels platform status` |
 | DNS | always | sessions, to your DNS servers on port 53 | your config file |
 
 An exposed port is the one that matters most: expose only what everybody in your home network may

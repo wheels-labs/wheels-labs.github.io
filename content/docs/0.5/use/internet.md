@@ -46,7 +46,8 @@ my-server:20001 → web:80 as shop-demo.wheels.example.com, internet: https://sh
 - **`wheels` asks first, every time.** `--yes` doesn't ask; without a terminal to ask in and without
   `--yes`, nothing is put on the internet.
 - **`--internet` needs `--allow` or `--public`**, not both. `--allow` is a list of e-mails split by
-  commas.
+  commas; anything else is refused with exit code 2 before anything is done, and so is a public
+  name that Cloudflare has already for something else.
 - **A login needs your own tunnel.** Without `dns.tunnel` in your settings, only `--public` works,
   through a quick tunnel.
 - **`spot expose` again without `--internet`** takes the port off the internet and leaves it exposed

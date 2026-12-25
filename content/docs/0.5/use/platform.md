@@ -13,7 +13,7 @@ The platform box is one optional VM on your server with:
 
 ```mermaid
 flowchart LR
-  sess["Your sessions"] -- "HTTPS, port 443" --> caddy
+  sess["Your sessions that need git"] -- "HTTPS, port 443" --> caddy
   browser["Your browser and git"] -- "HTTPS, through sshuttle and the server" --> caddy
   w["wheels on your machine"] -- "SSH" --> bao
   subgraph box["The platform box: one VM on the server"]
@@ -24,8 +24,9 @@ flowchart LR
   end
 ```
 
-Your sessions reach it on port 443, and nothing else of it. Spots will use it for repositories and
-CI; today you use it yourself, from sessions and from your machine.
+Your sessions whose spot needs `git` reach it on port 443, and nothing else of it; they get an
+organization of their own in Gitea, with [the spot's repos](../spots/repos.md). You use it yourself
+too, from your machine.
 
 It needs `dns` and `certificates` in your settings, and `wheels-net` on the server. Whoever runs
 the server sets that up; see [The platform box's operations](../servers/platform.md).
@@ -47,9 +48,12 @@ on the server when none fits, in 10 to 15 minutes.
 
 ## Reaching it
 
-**From a session**, use its names: `git clone https://git.wheels.example.com/alice/app.git`, or
-`podman login registry.wheels.example.com`. Every session of yours reaches it, in any of your
-VPCs, also a subnet with `internet: false`. Sessions of other users of the server don't.
+**From a session** whose spot has `needs: [git]`, use its names:
+`git clone https://git.wheels.example.com/demo-00/go.git`. Such a session reaches it in any of your
+VPCs, also from a subnet with `internet: false`, and its VMs have a token for the session's
+organization. Sessions without `needs`, and sessions of other users of the server, don't reach it.
+After updating from v0.4, run `wheels net install`; sessions made by v0.4 lose the box at the
+next `platform start`.
 
 **From your machine**, the box isn't in your home network. `platform status` prints an
 `sshuttle` command that lets your machine reach its network through the server, for your browser

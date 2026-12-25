@@ -27,7 +27,8 @@ start it by name.
 | [Recipes](recipes.md) | several ways to run one spot |
 | [Machines](machines.md) | VMs and containers: images, sizes, commands, keys |
 | [Files](files.md) | putting the spot's files in its machines |
-| [Exposed ports](expose.md) | ports that `start` exposes |
+| [Exposed ports](expose.md) | ports that `start` exposes, by name, over HTTPS or on the internet |
+| [Repos](repos.md) | `needs: [git]` and `repos`: code in a session, in the platform's Gitea |
 | [Subnets and rules](subnets.md) | dividing a session's network |
 | [Images](images.md) | VM images and container images: writing, building, publishing |
 | [Hubs and the catalogue](hubs.md) | where spots come from, and how they're found |

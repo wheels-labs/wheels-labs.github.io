@@ -94,6 +94,14 @@ wheels spot unexpose <name> <machine> <port>
 
 - `wheels spot unexpose <name> <machine> <port>`: Take an exposed port back.
 
+## wheels spot repos export
+
+```
+wheels spot repos export <name> <folder>
+```
+
+- `wheels spot repos export <name> <folder>`: Clone a session's repos into a folder, to keep them.
+
 ## wheels spot destroy
 
 ```

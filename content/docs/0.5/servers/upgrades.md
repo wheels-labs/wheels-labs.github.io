@@ -30,6 +30,8 @@ the platform box's image (`vm-platform:v0.5.1`) is used by new boxes; a box keep
 - **The platform box** has a new contract: `platform status` says `old`, and `platform start`
   replaces the VM and keeps its data disk. The new box has Caddy's routes for web ports, and
   `cloudflared` for the internet.
+- **Only sessions that need `git` reach the platform box** now. Sessions made by v0.4 lose it at
+  the next `platform start`.
 - **Exposed ports get names** when `dns` is in your settings: a running session's ports get
   theirs at its next start, or when you expose them again.
 - **`dns.provider: cloudflare`** is new. With it, `certificates.cloudflare_token`, `dns.token`,

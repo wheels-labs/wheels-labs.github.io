@@ -8,7 +8,7 @@ weight: 40
 |---|---|
 | **add-on** | Something a spot `requires` inside its session, such as `argo-cd`; none is provided yet, so `start` refuses a spot that requires one. |
 | **builder** | The VM image `wheels-labs/builder`, in which Ansible builds and container builds run. |
-| **capability** | A service a spot `needs` over the network, such as `git` or `registry`; none is provided to spots yet, so `start` refuses a spot that needs one. |
+| **capability** | A service a spot `needs` over the network, such as `git` or `registry`. Only `git` is provided, by the platform box; `start` refuses the others. |
 | **catalogue** | The web UI's page of spot cards, from all your hubs. |
 | **cloudflared** | Cloudflare's tunnel program, in the platform box: your own tunnel, and quick tunnels. |
 | **config file** | `~/.config/wheels/config.yaml`: your server, domain, user, and optional DNS, certificates and platform size. |
@@ -38,6 +38,7 @@ weight: 40
 | **provider** | What runs machines: `kvm` for VMs, `podman` for containers. |
 | **quick tunnel** | A tunnel with no account, at a `trycloudflare.com` address that changes at each start; for trying. |
 | **recipe** | One way to run a spot: its machines, network and exposed ports. |
+| **repo** | A git repository in a session's organization in the platform box's Gitea, made from the spot's `repos`. |
 | **rule** | In a spot, what one subnet may reach of another: a port and a protocol. |
 | **server address** | `server.address`: the server's address in your home network, where port names point. |
 | **services range** | The edge range where the platform box lives, `172.31.253.0/24` by default. |

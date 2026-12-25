@@ -11,7 +11,7 @@ weight: 50
 | itself: all its machines, by name | yes, unless its spot has [rules](../spots/subnets.md) between subnets |
 | the internet | yes, unless its subnet says `internet: false` |
 | your DNS server, on port 53 | yes |
-| the [platform box](platform.md), on port 443 | yes, when it's yours |
+| the [platform box](platform.md), on port 443 | yes, when it's yours and the spot needs `git` |
 | other sessions | no, until you [connect](#connecting-sessions) them |
 | the server, your home network | no |
 
