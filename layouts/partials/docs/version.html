@@ -1,0 +1,5 @@
+{{- /* The version of a docs page: the first folder under /docs/, such as 0.4; "" for /docs/ itself. */ -}}
+{{- $rest := strings.TrimPrefix "/docs/" .Path -}}
+{{- $name := index (split $rest "/") 0 -}}
+{{- if eq .Path "/docs" -}}{{- $name = "" -}}{{- end -}}
+{{- return $name -}}

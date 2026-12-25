@@ -1,0 +1,12 @@
+{{- /* Above a page of an older or unreleased version: a line that says so, with the same page in the latest. */ -}}
+{{- $versions := partial "docs/versions.html" . -}}
+{{- $current := partial "docs/version.html" . -}}
+{{- if and $versions.latest (ne $current $versions.latest) }}
+  {{- $rest := strings.TrimPrefix (printf "/docs/%s" $current) .Path }}
+  {{- $newest := site.GetPage (printf "/docs/%s%s" $versions.latest $rest) | default (site.GetPage (printf "/docs/%s" $versions.latest)) }}
+  {{- $released := true }}{{ range $versions.all }}{{ if and (eq .name $current) (not .released) }}{{ $released = false }}{{ end }}{{ end }}
+  <p class="mb-6 rounded-lg border border-amber-500/35 bg-amber-500/[0.08] px-4 py-2.5 text-sm text-foreground">
+    {{- if $released }}These pages are for an older version.{{ else }}These pages are for a version that isn't released yet.{{ end }}
+    <a href="{{ $newest.RelPermalink }}" class="font-medium underline decoration-brand underline-offset-4">Read v{{ $versions.latest }}, the latest</a>.
+  </p>
+{{- end }}

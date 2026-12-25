@@ -18,6 +18,8 @@ jobs:
       HUGO: 0.172.4
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the whole history: each docs page's "Last updated" comes from git
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -33,6 +35,8 @@ jobs:
           echo "$PWD/bin" >>"$GITHUB_PATH"
       - run: npm install --no-audit --no-fund
       - run: hugo --minify
+      # The docs' search index, static, in public/pagefind/; searched in the visitor's browser.
+      - run: npx pagefind --site public
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public

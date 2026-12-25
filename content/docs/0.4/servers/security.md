@@ -1,0 +1,95 @@
+---
+title: "The security model"
+description: "What keeps sessions apart, the filters and the few holes in them, what containers share, and what Wheels doesn't protect against."
+weight: 100
+---
+
+Wheels keeps sessions apart to **prevent accidents**: a lab that floods its network, a playbook
+run against the wrong machine, a test that deletes what it finds. It's built for one person or a
+few on their own server. It doesn't promise to stop an attacker who is already inside a session,
+especially in a container.
+
+## What a session reaches
+
+| From a session to | |
+|---|---|
+| its own machines | yes, by name; inside, only what its spot's [rules](../spots/subnets.md) allow between subnets |
+| the internet | yes, unless its subnet has `internet: false` |
+| your DNS servers, port 53 | yes |
+| the platform box, port 443 | yes, if it's yours, from any of your VPCs, whichever was made first |
+| another session | no, unless you [connect](../use/networks.md#connecting-sessions) a subnet of yours to it, one way, on a port |
+| another user's sessions or their box | no |
+| the server | no, but DNS on port 53 when your DNS server is the server |
+| your home network, any private range | no |
+
+## The filters
+
+Three layers decide it, all made by `wheels-net`:
+
+1. **VPCs, in OVN.** Each session has its own logical network. VPCs aren't joined to each other,
+   only to the edge, so there's no path between them at all.
+2. **OVN's ACLs**, on each VPC: the spot's rules between subnets, `internet: false`, the platform
+   box's one port, connections made with `vpc connect`, and exposed ports. They're made from what
+   `wheels-net` finds in OVN for the calling user, never from an address in a request.
+3. **nftables on the server**, the table `inet wheels`: what comes from the edge may reach the
+   DNS servers on port 53 and the internet, and nothing private or local: not the server itself,
+   not `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10`, link-local or loopback.
+   No IPv6.
+
+The platform box reaches the internet and nothing private: not the server, your home network or a
+session. The server reaches it on 22 and 443, for `wheels`.
+
+## The holes, on purpose
+
+Each of these is opened by someone, for one thing, and is listed by a command:
+
+| Hole | Opened by | Who reaches what | Listed by |
+|---|---|---|---|
+| an exposed port | `wheels spot expose`, or the spot's `expose` | **anyone who reaches the server**, with no login, to one TCP port of one machine | `wheels expose list` |
+| a connection | `wheels vpc connect` | one subnet of yours to one subnet of yours, one way, on a port or range | `wheels vpc rules` |
+| the platform box | `wheels platform start` | your sessions, to its port 443 | `wheels platform status` |
+| DNS | always | sessions, to your DNS servers on port 53 | your config file |
+
+An exposed port is the one that matters most: expose only what everybody in your home network may
+see. The machine sees the server's address, not the visitor's, so it can't filter by address.
+
+## What's kept from whom
+
+- **Users of one server** don't see each other's sessions, VPCs or box. `wheels-net` takes the
+  caller from `sudo`, and acts only on that user's things.
+- **Sessions of one user** are apart from each other in the network, but they're all yours: your
+  user on the server can control all of them.
+- **The VMs of one session** trust each other: whoever gets into one gets into all, with the
+  session's key. A spot can leave a VM out with `ssh_key: false`.
+- **Secrets** stay on your machine (`~/.config/wheels/config.yaml`, mode `600`, and
+  `~/.local/share/wheels/`), or in the platform box's OpenBao. Never in a spot, an image or a
+  session. Agent forwarding into sessions is off.
+
+## Containers are kept apart less than VMs
+
+- **Root in a container is your own user on the server**, and all your sessions share one range of
+  user IDs. Someone who breaks out of a container has your user's account there, and that account
+  can also control your VMs.
+- **A VM has a kernel of its own.** Breaking out of it is a bug of KVM or QEMU.
+
+**Run what you don't trust on `kvm`.**
+
+## Images
+
+Before an image is kept, `wheels` removes the SSH host keys, the machine ID, cloud-init's state,
+the logs, and the user, key and files of the build. A VM of it starts as one of a cloud image.
+What's in the image itself is up to its author; prefer images from hubs you trust, and pinned
+versions.
+
+## The root helper
+
+`wheels-net` runs as root, through `sudo`, for a fixed list of actions named one by one in
+`/etc/sudoers.d/wheels-net`. Requests are JSON on its standard input, with a version; it checks
+names and ranges itself. `install`, `uninstall`, `setup` and `teardown` can't be run through the
+group's rule. See [wheels-net](wheels-net.md).
+
+## The web UI
+
+`wheels serve` listens on loopback only, refuses other `Host` and `Origin` headers, wants a token
+that's new for each run, and loads nothing from the network. It has no users: whoever has the
+token is you. See [The web UI](../use/web-ui.md#how-its-kept-safe).

@@ -1,0 +1,13 @@
+{{- /* A table that scrolls sideways on its own when it's wider than the page. */ -}}
+<div class="my-6 overflow-x-auto rounded-lg border border-border" role="region" aria-label="Table" tabindex="0">
+<table class="w-full border-collapse text-left text-sm leading-6">
+  {{- with .THead }}
+  <thead class="bg-muted/60">
+    {{- range . }}<tr>{{ range . }}{{ if not .Text }}<td class="border-b border-border"></td>{{ else }}<th scope="col" class="whitespace-nowrap border-b border-border px-3 py-2 font-semibold text-foreground"{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</th>{{ end }}{{ end }}</tr>{{ end }}
+  </thead>
+  {{- end }}
+  <tbody class="[&>tr:last-child>td]:border-b-0">
+    {{- range .TBody }}<tr class="hover:bg-muted/30">{{ range . }}<td class="border-b border-border px-3 py-2 align-top"{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</td>{{ end }}</tr>{{ end }}
+  </tbody>
+</table>
+</div>

@@ -1,0 +1,15 @@
+{{- /* A page that sends the browser on to .to, keeping the #fragment. */ -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ .title }}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ .to | absURL }}">
+<meta http-equiv="refresh" content="0; url={{ .to }}">
+<script>location.replace({{ .to }} + location.hash);</script>
+</head>
+<body>
+<p><a href="{{ .to }}">{{ .title }}</a></p>
+</body>
+</html>

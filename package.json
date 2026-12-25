@@ -3,11 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "hugo server -D",
-    "build": "hugo --minify"
+    "dev": "npm run search-index && hugo server -D --renderToMemory",
+    "search-index": "hugo -e development -D --quiet -d .cache/search-site && pagefind --site .cache/search-site --output-path static/pagefind --quiet && rm -rf .cache/search-site",
+    "build": "hugo --minify && rm -rf public/pagefind && pagefind --site public",
+    "preview": "npm run build && pagefind --site public --serve"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.0",
-    "tailwindcss": "^4.1.0"
+    "tailwindcss": "^4.1.0",
+    "pagefind": "1.6.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false
   }
 }

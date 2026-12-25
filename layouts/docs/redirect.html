@@ -1,0 +1,20 @@
+{{- /*
+  /docs/ itself. It leads to /docs/latest/, and writes /docs/latest/: for each page of the newest
+  released version, a small page that leads to it, so /docs/latest/<page>/ is /docs/<version>/<page>/.
+  Nothing is copied; the version is found by partial docs/versions.html.
+*/ -}}
+{{- $versions := partial "docs/versions.html" . -}}
+{{- with $versions.latest -}}
+  {{- $latest := site.GetPage (printf "/docs/%s" .) -}}
+  {{- range site.Pages -}}
+    {{- if or (eq .Path $latest.Path) (hasPrefix .Path (printf "%s/" $latest.Path)) -}}
+      {{- $rest := strings.TrimPrefix $latest.RelPermalink .RelPermalink -}}
+      {{- $html := partial "docs/redirect.html" (dict "to" .RelPermalink "title" (printf "%s · %s" .Title site.Title)) -}}
+      {{- $file := printf "docs/latest/%sindex.html" $rest -}}
+      {{- $published := (resources.FromString $file $html).RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- errorf "docs: no released version under content/docs/; see params.docs.unreleased in hugo.toml" -}}
+{{- end -}}
+{{- partial "docs/redirect.html" (dict "to" "/docs/latest/" "title" (printf "Documentation · %s" site.Title)) -}}

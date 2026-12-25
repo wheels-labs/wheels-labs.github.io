@@ -1,0 +1,14 @@
+{{- /*
+  The pages of one docs version in the sidebar's order: the version's first page, then each child by
+  weight, a section followed by its own pages. Previous and Next follow it. Call it with the version's
+  page, cached by its path: partialCached "docs/order.html" $root $root.Path.
+*/ -}}
+{{- $out := slice . -}}
+{{- range .Pages.ByWeight -}}
+  {{- if .IsSection -}}
+    {{- range partialCached "docs/order.html" . .Path -}}{{- $out = $out | append . -}}{{- end -}}
+  {{- else -}}
+    {{- $out = $out | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

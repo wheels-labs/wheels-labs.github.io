@@ -170,3 +170,31 @@
     transition: opacity 120ms ease;
   }
 }
+
+/* Docs: the search's results, made by assets/js/docs-search.js. */
+.search-group + .search-group {
+  @apply mt-1 border-t border-border pt-1;
+}
+.search-hit {
+  @apply block rounded-md px-3 py-2 outline-none hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring;
+}
+.search-hit-sub {
+  @apply ml-4 border-l border-border pl-3 rounded-l-none;
+}
+.search-hit-title {
+  @apply block text-sm font-medium text-foreground;
+}
+.search-hit-sub .search-hit-title {
+  @apply font-normal;
+}
+.search-hit-excerpt {
+  @apply mt-0.5 block text-[13px] leading-snug text-muted-foreground;
+}
+.search-hit-excerpt mark {
+  @apply rounded-sm bg-brand/15 px-0.5 text-foreground;
+}
+
+/* Docs: code blocks keep Monokai, with its comments lighter, for contrast on zinc-950. */
+.code-block pre span[style*="color:#75715e"] {
+  color: #a1a1aa !important;
+}
