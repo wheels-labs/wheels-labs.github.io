@@ -17,6 +17,7 @@ weight: 90
 | `~/.local/share/wheels/builds/` | a folder for each image build that's running | no |
 | `~/.local/share/wheels/ssh/` | an SSH config file for each session, for `Include` | no: it's made again |
 | `~/.local/share/wheels/platform/` | the platform box: its SSH key, `openbao.json` that opens OpenBao, and the certificates saved by `destroy` | **yes**: without `openbao.json`, nobody can read the box's secrets. `wheels` refuses `openbao.json` when others may read it |
+| `~/.local/share/wheels/cloudflare/token` | the Cloudflare token of `dns.provider: cloudflare`, while the platform box doesn't hold it | yes |
 | `~/.local/share/wheels/names/token` | the name service's token, while the platform box doesn't hold it (source builds only); refused when others may read it | yes |
 | `~/.local/state/wheels/names-refresh` | when `wheels` last refreshed your names at the name service | no |
 | `~/.local/share/wheels/lock` | the lock that commands take while they change what sessions share | no |

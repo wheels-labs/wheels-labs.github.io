@@ -99,9 +99,21 @@ for `*.<domain>` through the same zone, with the same token.
    With `cloudflare`, `dns.token`, `dns.url`, `dns.server` and `certificates.cloudflare_token` are
    refused.
 3. Run `wheels dns token` and paste the token. It isn't shown, and it's never written in the config
-   file: it goes with your other secrets, into the platform's OpenBao when there's a platform
-   (`wheels platform secrets list` shows where). Before keeping it, `wheels` writes in the zone, a
-   TXT record `_wheels-check.<domain>` made and deleted at once. For a new token, run it again.
+   file. Before keeping it, `wheels` reads the zone and writes in it, a TXT record
+   `_wheels-check.<domain>` made and deleted at once; a line that doesn't look like a Cloudflare
+   token isn't sent at all. For a new token, run it again.
+
+   It goes with your other secrets: into the platform's OpenBao when the platform holds them,
+   otherwise in `~/.local/share/wheels/cloudflare/token` (mode 600) until `platform start` moves it
+   in. When the platform holds your secrets but can't take the token now (its box is off, sealed or
+   broken), the token is kept in that file, so that a broken platform can still be destroyed, its
+   names first; the next `platform start` moves it in. It says where it went:
+
+   ```text
+   the token can read and write the zone example.net at Cloudflare, and it is in ~/.local/share/wheels/cloudflare/token, as the platform can't take it now (…); wheels platform start moves it there
+   ```
+
+   `wheels platform secrets list` shows where it is later.
 
 `wheels doctor` checks that the token sees the domain's zone and can list it (`Cloudflare token`);
 it changes nothing.
