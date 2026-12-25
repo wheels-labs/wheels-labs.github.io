@@ -105,7 +105,8 @@ for `*.<domain>` through the same zone, with the same token.
 
    It goes with your other secrets: into the platform's OpenBao when the platform holds them,
    otherwise in `~/.local/share/wheels/cloudflare/token` (mode 600) until `platform start` moves it
-   in. When the platform holds your secrets but can't take the token now (its box is off, sealed or
+   in. `wheels` refuses that file when others may read it: `… can be read by others, and it holds
+   secrets: chmod 600 …`. When the platform holds your secrets but can't take the token now (its box is off, sealed or
    broken), the token is kept in that file, so that a broken platform can still be destroyed, its
    names first; the next `platform start` moves it in. It says where it went:
 
