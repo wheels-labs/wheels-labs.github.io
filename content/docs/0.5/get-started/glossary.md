@@ -1,0 +1,55 @@
+---
+title: "Glossary"
+description: "Every word that Wheels uses, in one line each."
+weight: 40
+---
+
+| Word | Means |
+|---|---|
+| **add-on** | Something a spot `requires` inside its session, such as `argo-cd`; none is provided yet, so `start` refuses a spot that requires one. |
+| **builder** | The VM image `wheels-labs/builder`, in which Ansible builds and container builds run. |
+| **capability** | A service a spot `needs` over the network, such as `git` or `registry`; none is provided to spots yet, so `start` refuses a spot that needs one. |
+| **catalogue** | The web UI's page of spot cards, from all your hubs. |
+| **cloudflared** | Cloudflare's tunnel program, in the platform box: your own tunnel, and quick tunnels. |
+| **config file** | `~/.config/wheels/config.yaml`: your server, domain, user, and optional DNS, certificates and platform size. |
+| **container** | A machine on Podman, in a session. |
+| **container image** | An image for a container: an outside image pinned by digest (`image`), or a Wheels one from a `ctr-*` folder (`ctr`). |
+| **contract** | The number that says what `wheels` and the platform box's image expect of each other. |
+| **DNS provider** | Where `wheels` writes names: `poweradmin` or `cloudflare`, as `dns.provider` says. |
+| **edge** | The part of `wheels-net`'s network that joins VPCs to the server: the uplink, join and services ranges. |
+| **exposed port** | A port of the server that leads to a port of a machine in a session, for the home network. |
+| **folder hub** | A hub that is a folder on your machine. |
+| **GitHub hub** | A hub that is a GitHub organization or user. |
+| **hub** | Where spots and images come from: an index, a GitHub organization, or a folder. |
+| **index hub** | A hub served as an `index.yaml` over HTTPS. |
+| **login** | On the internet, Cloudflare Access in front of a port: only the e-mails of `--allow` get in. |
+| **machine** | A VM or a container of a session. |
+| **main machine** | A session's first VM, or its first container when it has no VMs. |
+| **name service** | `wheels-names`, one domain that a group shares; not used by release builds of `wheels` yet. |
+| **official hub** | `official`, `https://wheels-labs.github.io/hub`, registered on a fresh install. |
+| **OpenBao** | The secret store in the platform box. |
+| **operator** | Who prepares and runs a server. |
+| **OVN** | Open Virtual Network, with which `wheels-net` makes VPCs. |
+| **pause** | Shutting a session's machines down, keeping their disks, to start them again later. |
+| **persona** | A kind of reader: user, operator, or author. |
+| **platform box** | The optional VM with Gitea (git and a registry), Caddy and OpenBao. |
+| **port name** | An exposed port's name in the DNS, `<service>-<session>.<domain>`, pointing at the server. |
+| **prebuilt** | An image whose versions are published ready in a registry, so they're downloaded and not built. |
+| **provider** | What runs machines: `kvm` for VMs, `podman` for containers. |
+| **quick tunnel** | A tunnel with no account, at a `trycloudflare.com` address that changes at each start; for trying. |
+| **recipe** | One way to run a spot: its machines, network and exposed ports. |
+| **rule** | In a spot, what one subnet may reach of another: a port and a protocol. |
+| **server address** | `server.address`: the server's address in your home network, where port names point. |
+| **services range** | The edge range where the platform box lives, `172.31.253.0/24` by default. |
+| **session** | A running copy of a spot's recipe, with a name. |
+| **spot** | Something to learn or try, described by a `spot.yaml`. |
+| **spot file** | `spot.yaml`. |
+| **storage pool** | libvirt's pool `default` on the server, where VM images and disks are kept. |
+| **subnet** | A part of a session's network, a `/24`, with or without the internet. |
+| **tunnel** | Your own Cloudflare Tunnel, `wheels-<domain>`, run by the platform box, for ports on the internet. |
+| **VM** | A virtual machine on KVM, in a session. |
+| **VM image** | An image for a VM, from a `vm-*` folder with a `vm.yaml`. |
+| **VPC** | A private network on the server; each session has its own, unless started in one with `--vpc`. |
+| **web port** | An exposed port marked `--web`, which the platform box serves by its name over HTTPS. |
+| **wheels-net** | The root helper on the server that makes networks. |
+| **`wheels/draft`** | The only format that this `wheels` reads, for `spot.yaml`, `vm.yaml`, `ctr.yaml` and `index.yaml`. |
