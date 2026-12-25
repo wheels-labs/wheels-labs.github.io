@@ -6,7 +6,7 @@ enableGitInfo = true
 
 [params]
   # The release the landing page describes, everywhere it names one. A release changes this line.
-  release = "v0.4.0"
+  release = "v0.4.1"
   description = "A place to learn, test, and run anything around platform engineering—on infrastructure you own. No setup rituals, no fragile homelabs to babysit."
   repoURL = "https://github.com/wheels-labs"
   # The site's own repository: a docs page's "Edit this page on GitHub" leads to its file on main.

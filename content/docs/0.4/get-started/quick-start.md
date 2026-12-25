@@ -62,17 +62,17 @@ plain terminal, the `eval` line starts one for that terminal.
 
 ### 4. Install wheels
 
-Download `wheels_v0.4.0_linux_amd64.tar.gz` and `SHA256SUMS` from the
+Download `wheels_v0.4.1_linux_amd64.tar.gz` and `SHA256SUMS` from the
 [releases page](https://github.com/wheels-labs/wheels/releases), then:
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS
-tar -xzf wheels_v0.4.0_linux_amd64.tar.gz
+tar -xzf wheels_v0.4.1_linux_amd64.tar.gz
 mkdir -p ~/.local/bin && install -m 0755 wheels ~/.local/bin/wheels
 wheels version
 ```
 
-The first line is `wheels v0.4.0, a release`. If the shell says `wheels: command not found`, log
+The first line is `wheels v0.4.1, a release`. If the shell says `wheels: command not found`, log
 in again: Ubuntu adds `~/.local/bin` to the `PATH` when it exists at login.
 
 ### 5. Write the config file
@@ -192,7 +192,7 @@ The server runs Ubuntu 26.04 (Debian wasn't tried); your laptop runs Linux. Belo
 `wheels` is built for macOS (`darwin`, `amd64` and `arm64`), but it **wasn't tried** there. The
 server is still Linux: do the path above, with these changes on the Mac.
 
-- Download `wheels_v0.4.0_darwin_arm64.tar.gz` (Apple silicon) or `…_darwin_amd64.tar.gz`
+- Download `wheels_v0.4.1_darwin_arm64.tar.gz` (Apple silicon) or `…_darwin_amd64.tar.gz`
   (Intel), and check it with `shasum -a 256 --ignore-missing -c SHA256SUMS`.
 - macOS may refuse to run a downloaded program. If it does, run
   `xattr -d com.apple.quarantine wheels` before `install`.
