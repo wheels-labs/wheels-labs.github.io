@@ -99,7 +99,7 @@ A subnet is `{}` (or empty), or `{internet: false}`. `internet` is `true` by def
 |---|---|---|---|
 | `name` | name | required | the repo's name in the session's organization: lowercase letters, digits and dashes |
 | `files` | path | | a folder of the spot, which becomes the first commit on `main` |
-| `app` | address | | a public git address at a tag or commit, such as `https://github.com/wheels-labs/app-go@v1.2.0`, copied once |
+| `app` | address | | a public git address at a tag or commit, such as `https://git.example.com/acme/app@v1.2.0`, copied once |
 
 Each repo has `files` or `app`, not both.
 

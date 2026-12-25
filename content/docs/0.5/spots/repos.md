@@ -13,7 +13,7 @@ spec:
   needs: [git]
   repos:
     - {name: config, files: ./repos/config}                            # a folder of the spot
-    - {name: go, app: https://github.com/wheels-labs/app-go@v1.2.0}    # another repo, at a tag or commit
+    - {name: go, app: https://git.example.com/acme/app@v1.2.0}    # another repo, at a tag or commit
 ```
 
 ```mermaid
@@ -40,7 +40,7 @@ flowchart LR
   `main`; `app` is copied once into the organization (no mirror is kept), with `main` at the tag or
   commit. A start that continues makes only what's missing.
 - **Each repo has `files` or `app`**, not both. `app` must be a public git address at a tag or
-  commit, such as `https://github.com/wheels-labs/app-go@v1.2.0`.
+  commit, such as `https://git.example.com/acme/app@v1.2.0`.
 - **`spot status`** shows the repos, with their addresses.
 
 ## The VMs' token
