@@ -24,21 +24,25 @@ wheels net install --group wheels-ops
 3. runs `sudo <it> install` in a terminal (`ssh -t`), so that `sudo` asks you for your password
    itself: `wheels` never handles it. The temporary copy is always removed.
 
-The same command updates it. `wheels doctor` says when the server's `wheels-net` isn't the
-version of your `wheels`. `--edge-ranges` changes the edge; without it, the ranges in
+The same command updates it, but never to an older build: when the server's `wheels-net` comes
+from a later build and speaks the same protocol, it's kept (exit 0), and `wheels doctor` accepts
+it. One of another protocol is kept too, and `wheels` says to update itself. `--force` replaces
+either (since v0.4.1). `--edge-ranges` changes the edge; without it, the ranges in
 `/etc/wheels-net.conf` are kept, or the defaults are used.
 
 It needs the packages `ovn-central`, `ovn-host`, `openvswitch-switch`, `nftables`, `iproute2`,
 `sudo` and `systemd`, and says which are missing.
 
-Afterwards, **add your user to the group** and log in again:
+It also **adds your user to the group** `wheels-net` (since v0.4.1). If it can't, it says the
+command that does:
 
 ```bash
 sudo usermod -aG wheels-net <user>      # on the server
 ```
 
-`wheels doctor` says so too, as `wheels-net group`. Each user of the server who starts sessions
-needs it.
+The group counts from your next login: if you share SSH connections (`ControlMaster`), close the
+open one. `wheels doctor` names the fix, as `wheels-net group`. Each user of the server who starts
+sessions needs it; add the others with the same command.
 
 ## What it installs
 

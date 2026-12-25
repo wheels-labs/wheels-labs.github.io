@@ -44,7 +44,6 @@ settings, or `wheels` takes the address that `server.host` is on your machine (t
 ```yaml
 server:
   host: user@192.0.2.10
-  network: 10.30.0.0/16
   address: 192.168.1.20      # optional; needed when the server is reached through a jump host
 ```
 

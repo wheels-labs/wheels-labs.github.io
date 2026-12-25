@@ -6,7 +6,8 @@ weight: 60
 
 | Version | |
 |---|---|
-| [v0.5.0](v0.5.0.md) | Names and HTTPS: names for exposed ports, web ports over HTTPS, your own zone at Cloudflare, ports on the internet |
+| [v0.5.0](v0.5.0.md) | Names and HTTPS: names for exposed ports, web ports over HTTPS, your own zone at Cloudflare, ports on the internet; git for sessions |
+| [v0.4.1](v0.4.1.md) | Fixes of `wheels net install` and `server.network` |
 | [v0.4.0](v0.4.0.md) | Networks: VPCs, subnets, exposed ports, connections between sessions, and the web UI |
 
 Releases are on the [releases page](https://github.com/wheels-labs/wheels/releases) of the

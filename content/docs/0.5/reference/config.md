@@ -15,7 +15,7 @@ weight: 30
 ```yaml
 server:
   host: user@192.0.2.10          # the server, or a name from your SSH config
-  network: 10.30.0.0/16          # required, but not used since v0.4.0
+  network: 10.30.0.0/16          # optional, and ignored since v0.4.1
   address: 192.168.1.20          # optional: where the names of exposed ports point
 
 domain: wheels.example.com       # sessions are <session>.<user>.<domain>
@@ -54,7 +54,7 @@ Hubs aren't in this file: see `wheels hub add` and [the hub files](hub-files.md)
 | Field | Required | |
 |---|---|---|
 | `server.host` | yes | the server as `ssh` takes it: `user@address`, `address`, or a `Host` from `~/.ssh/config` |
-| `server.network` | yes | a private range of `/24` or larger, such as `10.30.0.0/16`. Checked, but not used since v0.4.0: each VPC has its own range |
+| `server.network` | no | ignored since v0.4.1, and `wheels doctor` says so: each VPC has its own range. v0.4.0 asked for it |
 | `server.address` | no | the server's IPv4 address in your home network, where the names of exposed ports point; not loopback or unspecified. By default, what `server.host` is on this machine. Needed through a jump host |
 | `domain` | yes | a domain such as `wheels.example.com`, in lowercase. With `dns`, in the provider's zone |
 | `user` | yes | your name among the server's users: lowercase letters and digits, starting with a letter. Not `lab`, nor a name of the platform's services (`git`, `registry`, `argo`, `openbao`) |

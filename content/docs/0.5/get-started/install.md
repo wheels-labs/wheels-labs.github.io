@@ -89,7 +89,6 @@ The smallest one:
 ```yaml
 server:
   host: user@192.0.2.10        # the server, as ssh takes it, or a name from ~/.ssh/config
-  network: 10.30.0.0/16        # required, but not used since v0.4.0
 domain: wheels.example.com     # the domain under which sessions get names
 user: alice                    # your name on the server, in lowercase letters and digits
 ```

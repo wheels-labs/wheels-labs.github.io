@@ -85,7 +85,6 @@ mkdir -p ~/.config/wheels
 cat > ~/.config/wheels/config.yaml <<'EOF'
 server:
   host: localhost
-  network: 10.30.0.0/16
 domain: wheels.example.com
 user: alice
 EOF
@@ -96,8 +95,9 @@ chmod 600 ~/.config/wheels/config.yaml
 
 ```bash
 wheels net install                    # asks for your password, for sudo
-sudo usermod -aG wheels-net "$USER"
 ```
+
+It also adds you to the group `wheels-net`.
 
 `wheels` logs in afresh over SSH for each command, so the groups `libvirt` and `wheels-net` count
 for it at once; your open terminal only sees them after you log in again.
@@ -177,11 +177,10 @@ The server runs Ubuntu 26.04 (Debian wasn't tried); your laptop runs Linux. Belo
 
 3. **On your laptop**, install `wheels` as in [step 4](#4-install-wheels), and write the config
    file as in [step 5](#5-write-the-config-file), with `host: user@192.0.2.10`.
-4. **Install wheels-net** from your laptop, and add the user to its group on the server:
+4. **Install wheels-net** from your laptop; it also adds the user to its group on the server:
 
    ```bash
    wheels net install
-   ssh -t user@192.0.2.10 'sudo usermod -aG wheels-net "$USER"'
    ```
 
 5. **Check and start**, as in steps [7](#7-check) and [8](#8-your-first-session): `wheels doctor`,

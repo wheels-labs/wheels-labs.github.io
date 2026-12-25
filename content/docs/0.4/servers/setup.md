@@ -106,12 +106,9 @@ wheels net install
 ```
 
 It copies `wheels-net` to the server and runs its installer with `sudo`, in a terminal, so `sudo`
-asks you for your password there; `wheels` never sees it. Then add your user to the group that
-may call it, and log in again:
-
-```bash
-ssh -t user@192.0.2.10 'sudo usermod -aG wheels-net "$USER"'
-```
+asks you for your password there; `wheels` never sees it. It also adds your user to the group
+`wheels-net`, which may call it; if it can't, it prints the `usermod` command that does. The group
+counts from your next login.
 
 [wheels-net](wheels-net.md) says what it installs and changes.
 

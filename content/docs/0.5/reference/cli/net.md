@@ -13,10 +13,10 @@ Each option is explained in [Options](../options.md#wheels-net).
 ## wheels net install
 
 ```
-wheels net install [--group <name>] [--edge-ranges <uplink,join[,services]>]
+wheels net install [--group <name>] [--edge-ranges <uplink,join[,services]>] [--force]
 ```
 
-- `wheels net install [--group <name>] [--edge-ranges <uplink,join[,services]>]`: Install or update wheels-net on the server.
+- `wheels net install [--group <name>] [--edge-ranges <uplink,join[,services]>] [--force]`: install or update wheels-net on the server; `--force`: also over a newer one.
 
 ## wheels net uninstall
 
