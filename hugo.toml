@@ -1,10 +1,16 @@
 baseURL = "https://wheels-labs.github.io/"
 locale = "en-us"
 title = "Wheels"
+# Each page's "Last updated" comes from git (site.yml checks out the whole history for it).
+enableGitInfo = true
 
 [params]
+  # The release the landing page describes, everywhere it names one. A release changes this line.
+  release = "v0.4.1"
   description = "A place to learn, test, and run anything around platform engineering—on infrastructure you own. No setup rituals, no fragile homelabs to babysit."
   repoURL = "https://github.com/wheels-labs"
+  # The site's own repository: a docs page's "Edit this page on GitHub" leads to its file on main.
+  siteRepo = "https://github.com/wheels-labs/wheels-labs.github.io"
   hubIndex = "https://wheels-labs.github.io/hub/index.yaml"
 
 # The docs: a folder per release under content/docs/, such as 0.4. A version listed here isn't

@@ -1,11 +1,17 @@
-{{- /* The way up from a docs page to its version's first page. */ -}}
+{{- /* The way up from a docs page to its version's first page, ending at the page itself. */ -}}
 {{- $version := partial "docs/version.html" . -}}
+{{- $root := partial "docs/root.html" . -}}
 {{- $up := slice -}}
 {{- range .Ancestors.Reverse -}}
-  {{- if and (hasPrefix .Path (printf "/docs/%s" $version)) (ne .Path "/docs") -}}{{- $up = $up | append . -}}{{- end -}}
+  {{- if or (eq . $root) ($root.IsAncestor .) -}}{{- $up = $up | append . -}}{{- end -}}
 {{- end -}}
 {{- with $up }}
-<nav aria-label="Breadcrumb" class="mt-6 text-sm text-muted-foreground">
-  {{- range $i, $p := . }}{{ if $i }} <span aria-hidden="true">/</span> {{ end }}<a href="{{ $p.RelPermalink }}" class="hover:text-foreground hover:underline">{{ if eq $i 0 }}Docs {{ $version }}{{ else }}{{ $p.Title }}{{ end }}</a>{{ end }}
+<nav aria-label="Breadcrumb" class="mb-3 text-sm text-muted-foreground">
+  <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+    {{- range $i, $p := . }}
+    <li class="flex items-center gap-1.5">{{ if $i }}<span aria-hidden="true" class="text-border">/</span>{{ end }}<a href="{{ $p.RelPermalink }}" class="hover:text-foreground">{{ if eq $i 0 }}Docs v{{ $version }}{{ else }}{{ $p.LinkTitle }}{{ end }}</a></li>
+    {{- end }}
+    <li class="flex items-center gap-1.5"><span aria-hidden="true" class="text-border">/</span><span aria-current="page" class="text-foreground">{{ $.LinkTitle }}</span></li>
+  </ol>
 </nav>
 {{- end }}

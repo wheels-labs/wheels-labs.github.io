@@ -30,7 +30,7 @@ archive for your machine and `SHA256SUMS`, check, unpack, and put `wheels` in yo
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS
-tar -xzf wheels_v0.4.0_linux_amd64.tar.gz
+tar -xzf wheels_v0.4.1_linux_amd64.tar.gz
 install -m 0755 wheels ~/.local/bin/wheels
 wheels version
 ```
@@ -65,7 +65,7 @@ to build the UI.
 
 ```console
 $ wheels version
-wheels v0.4.0, a release
+wheels v0.4.1, a release
 commit 0123456789ab, 2026-12-24 20:34 UTC
 go1.27.5 linux/amd64
 ```
@@ -89,7 +89,6 @@ The smallest one:
 ```yaml
 server:
   host: user@192.0.2.10        # the server, as ssh takes it, or a name from ~/.ssh/config
-  network: 10.30.0.0/16        # required, but not used since v0.4.0
 domain: wheels.example.com     # the domain under which sessions get names
 user: alice                    # your name on the server, in lowercase letters and digits
 ```

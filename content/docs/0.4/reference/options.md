@@ -73,6 +73,7 @@ No options. `wheels --version` is the same.
 |---|---|---|
 | `net install` | `--group <name>` | the Unix group allowed to call `wheels-net`; `wheels-net` otherwise |
 | `net install` | `--edge-ranges <uplink>,<join>[,<services>]` | the edge's ranges; those in `/etc/wheels-net.conf`, or the defaults, otherwise |
+| `net install` | `--force` | replace the server's `wheels-net` even when it's newer, or speaks another protocol; kept otherwise (since v0.4.1) |
 
 ## wheels vpc
 

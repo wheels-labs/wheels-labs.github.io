@@ -1,0 +1,21 @@
+{{- /* The version menu in the top bar: each version, leading to the same page in it when it has one. */ -}}
+{{- $versions := partial "docs/versions.html" . -}}
+{{- $current := partial "docs/version.html" . -}}
+{{- $rest := strings.TrimPrefix (printf "/docs/%s" $current) .Path -}}
+<details class="group relative" data-docs-popover>
+  <summary class="inline-flex h-8 cursor-pointer list-none items-center gap-1.5 rounded-md border border-border bg-background px-2.5 font-mono text-xs font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden" aria-label="v{{ $current }}{{ if eq $current $versions.latest }} (latest){{ end }}, choose a version">
+    v{{ $current }}
+    <svg class="size-3 text-muted-foreground transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </summary>
+  <ul class="absolute left-0 z-50 mt-1.5 min-w-52 rounded-lg border border-border bg-popover p-1 text-sm shadow-lg">
+    {{- range $versions.all }}
+      {{- $there := site.GetPage (printf "/docs/%s%s" .name $rest) | default .page }}
+      <li>
+        <a href="{{ $there.RelPermalink }}" class="flex items-center justify-between gap-4 rounded-md px-3 py-1.5 hover:bg-accent {{ if eq .name $current }}font-semibold text-foreground{{ else }}text-muted-foreground{{ end }}"{{ if eq .name $current }} aria-current="true"{{ end }}>
+          <span class="font-mono">v{{ .name }}</span>
+          <span class="text-xs text-muted-foreground">{{ if eq .name $versions.latest }}latest{{ else if not .released }}unreleased{{ end }}</span>
+        </a>
+      </li>
+    {{- end }}
+  </ul>
+</details>

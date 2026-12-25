@@ -1,0 +1,24 @@
+{{- /* One entry of the sidebar: a page, or a section with its pages under it. Used by docs/sidebar.html. */ -}}
+{{- $p := .page -}}
+{{- $current := .current -}}
+{{- $here := eq $p $current -}}
+{{- $link := "flex rounded-md px-2 py-1.5 leading-snug transition-colors" -}}
+{{- $on := "bg-brand/10 font-medium text-red-700 dark:text-red-300" -}}
+{{- $off := "text-muted-foreground hover:bg-accent hover:text-foreground" -}}
+{{- if $p.IsSection }}
+  {{- $open := or $here ($p.IsAncestor $current) }}
+  <details class="group/s"{{ if $open }} open{{ end }}>
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-2 rounded-md px-2 py-1.5 {{ if eq .depth 0 }}font-semibold text-foreground{{ else }}font-medium text-foreground/90{{ end }} hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+      <span>{{ $p.LinkTitle }}</span>
+      <svg class="size-3.5 shrink-0 text-muted-foreground transition-transform group-open/s:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </summary>
+    <ul class="mb-2 ml-2 mt-0.5 space-y-0.5 border-l border-border pl-2">
+      <li><a href="{{ $p.RelPermalink }}" class="{{ $link }} {{ if $here }}{{ $on }}{{ else }}{{ $off }}{{ end }}"{{ if $here }} aria-current="page"{{ end }}>Overview</a></li>
+      {{- range $p.Pages.ByWeight }}
+        <li>{{ partial "docs/sidebar-item.html" (dict "page" . "current" $current "depth" 1) }}</li>
+      {{- end }}
+    </ul>
+  </details>
+{{- else }}
+  <a href="{{ $p.RelPermalink }}" class="{{ $link }} {{ if $here }}{{ $on }}{{ else }}{{ $off }}{{ end }}"{{ if $here }} aria-current="page"{{ end }}>{{ $p.LinkTitle }}</a>
+{{- end }}

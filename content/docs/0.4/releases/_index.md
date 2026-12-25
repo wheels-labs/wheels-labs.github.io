@@ -6,6 +6,7 @@ weight: 60
 
 | Version | |
 |---|---|
+| [v0.4.1](v0.4.1.md) | Fixes of `wheels net install` and `server.network` |
 | [v0.4.0](v0.4.0.md) | Networks: VPCs, subnets, exposed ports, connections between sessions, and the web UI |
 
 Releases are on the [releases page](https://github.com/wheels-labs/wheels/releases) of the

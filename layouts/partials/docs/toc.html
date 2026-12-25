@@ -1,0 +1,10 @@
+{{- /* "On this page": the page's h2 and h3. assets/js/docs.js marks the section in view. */ -}}
+{{- if findRE `<li>` .TableOfContents 1 }}
+<nav aria-labelledby="docs-toc-title" class="text-sm" data-docs-toc>
+  <p id="docs-toc-title" class="mb-3 text-xs font-semibold uppercase tracking-wider text-foreground">On this page</p>
+  <div class="border-l border-border [&_ul]:space-y-1 [&_ul_ul]:mt-1 [&_ul_ul_a]:pl-6 [&_a]:-ml-px [&_a]:block [&_a]:border-l [&_a]:border-transparent [&_a]:py-0.5 [&_a]:pl-3 [&_a]:leading-snug [&_a]:text-muted-foreground [&_a:hover]:text-foreground [&_a[aria-current]]:border-brand [&_a[aria-current]]:font-medium [&_a[aria-current]]:text-red-700 dark:[&_a[aria-current]]:text-red-300">
+    {{ replace .TableOfContents `<nav id="TableOfContents">` "<div>" | replaceRE `</nav>\s*$` "</div>" | safeHTML }}
+  </div>
+  <p class="mt-6 border-t border-border pt-4"><a href="#" class="text-xs text-muted-foreground hover:text-foreground">Back to top ↑</a></p>
+</nav>
+{{- end }}

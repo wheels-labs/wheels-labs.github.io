@@ -1,0 +1,2 @@
+{{- /* The first page of a docs page's version, such as /docs/0.4. */ -}}
+{{- return site.GetPage (printf "/docs/%s" (partial "docs/version.html" .)) -}}
