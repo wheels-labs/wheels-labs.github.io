@@ -1,7 +1,9 @@
 {{- /*
   The versions of the docs: one folder per release under content/docs/, such as 0.4.
-  Returns a dict: "all", newest first, each a dict of name, page and released; and "latest",
-  the name of the newest released one. A version is unreleased while it's listed in
+  Returns a dict: "all", newest first, each a dict of name, page and released; "latest", the
+  name of the newest released one; and "menu", the names that the version menu shows: the newest two
+  released lines and any unreleased one (D102). Only "latest" is maintained; the other lines keep
+  their pages, with a banner that says so. A version is unreleased while it's listed in
   params.docs.unreleased in hugo.toml; production builds also leave its pages out (see the
   cascade there), so it's only seen with hugo server.
 */ -}}
@@ -22,4 +24,14 @@
 {{- range $all -}}
   {{- if and .released (not $latest) -}}{{- $latest = .name -}}{{- end -}}
 {{- end -}}
-{{- return (dict "all" $all "latest" $latest) -}}
+{{- $menu := slice -}}
+{{- $shown := 0 -}}
+{{- range $all -}}
+  {{- if not .released -}}
+    {{- $menu = $menu | append .name -}}
+  {{- else if lt $shown 2 -}}
+    {{- $menu = $menu | append .name -}}
+    {{- $shown = add $shown 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "all" $all "latest" $latest "menu" $menu) -}}
