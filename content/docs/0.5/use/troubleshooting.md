@@ -60,6 +60,7 @@ The web UI's **Doctor** page shows the same.
 |---|---|
 | `~/.config/wheels/config.yaml: no such file; see config.example.yaml in the wheels repository` | write it; see [Install](../get-started/install.md#the-settings-file) |
 | `~/.config/wheels/config.yaml: others can read it; run chmod 600 ~/.config/wheels/config.yaml` | run that |
+| `~/.local/share/wheels/platform/openbao.json can be read by others, and it holds secrets: chmod 600 …` | run that; the same for `names/token`. Someone may have copied it: think of the box's secrets as seen |
 | `config.yaml:7: folders: replaced by hubs; …` | a file of v0.1.0: run `wheels hub add <name> <folder>` for each folder, then remove the line |
 
 **Your machine**
