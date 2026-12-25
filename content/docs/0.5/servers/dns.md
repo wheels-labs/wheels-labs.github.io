@@ -31,8 +31,8 @@ flowchart LR
 | `poweradmin` | a zone in your [Poweradmin](https://www.poweradmin.org) | exposed ports, sessions, the platform box | a DNS server of your own, at home or in a lab |
 | `cloudflare` | your own zone at Cloudflare | exposed ports, the platform box | a domain of yours at Cloudflare; one token does the names and the certificate |
 
-A third, `wheels`, is in the code for a name service that a group shares (`wheels-names`), but
-**release builds of `wheels` refuse it**: `the name service isn't open yet: this release of wheels
+A third, `wheels`, is a name service that a group shares (`wheels-names`). It works in a `wheels`
+built from source, with `wheels names register`, but **release builds refuse it**: `the name service isn't open yet: this release of wheels
 doesn't have it; use poweradmin`. See [The name service](name-service.md).
 
 ## The server's address

@@ -31,15 +31,50 @@ box. The service sees names and addresses, never keys or traffic.
 
 ## From wheels
 
+With the token that the service's admin gave you:
+
 ```bash
-wheels names register --service https://names.example.net    # asks for your token, unseen
+wheels names register --service https://names.example.net
 ```
 
-It checks the token with the service, keeps it with your secrets (never in the config file), and
-writes `dns: {provider: wheels, service: …}` and `domain` in your settings. Then your names are
-under `<you>.<domain>`, and nobody else may change them. Only exposed ports and the platform box get
-names; the machines of sessions don't yet. The platform box's certificate is then got through the
-service, so `certificates.cloudflare_token` isn't needed.
+- **It asks for the token** without showing it, or reads one line from standard input, checks it
+  with the service, and keeps it with your other secrets: in the platform's OpenBao when the
+  platform holds them, otherwise in `~/.local/share/wheels/names/token` (mode 600) until
+  `platform start` moves it in. When the platform holds your secrets but can't take the token now
+  (its box is off, sealed or broken), the token stays in that file, and counts over the platform's
+  copy. It's never in `config.yaml`, on a command line or in a log; `register` says where it went.
+- **It changes your settings**:
+
+  ```yaml
+  domain: ana.names.example.net     # the name that the token is for
+  dns:
+    provider: wheels
+    service: https://names.example.net
+    public: 1.1.1.1
+  ```
+
+  `url`, `server` and `token` don't go with it: the service's names are public.
+  `certificates.cloudflare_token` isn't needed any more, and `register` says you can delete it.
+- **A session or a platform box with names under another domain or provider is refused**:
+  `destroy` it first, or keep your settings.
+
+What it gives:
+
+- **The platform box** gets `git.<you>.<domain>` and `registry.<you>.<domain>`, and its certificate
+  from Let's Encrypt through the service, with the challenge at `_acme-challenge.<you>.<domain>`: no
+  Cloudflare token. The box reaches only public addresses, so the service must be at one.
+- **The machines of sessions get no names** with this provider; `start` says so.
+- **Names are kept alive.** The box refreshes them every day, and `wheels` itself when its last
+  refresh is a day old (`~/.local/state/wheels/names-refresh`). A box that's off and a `wheels`
+  unused for 30 days lose them; the next `platform start` writes them again.
+- **What's public**: your names and their addresses are in public DNS, but the service lists none
+  of them. The box's certificate is for `*.<you>.<domain>`, so Certificate Transparency shows only
+  that.
+
+`wheels doctor` checks the service (`name service`), that the token is good and is the one for
+`domain` (`name token`), and warns when your machine's DNS drops private answers that `dns.public`
+gives (`private answers`, DNS rebinding protection): allow `<you>.<domain>` in your router, or use
+another DNS server.
 
 ## Hosting it
 

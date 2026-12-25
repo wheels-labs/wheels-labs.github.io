@@ -17,6 +17,8 @@ weight: 90
 | `~/.local/share/wheels/builds/` | a folder for each image build that's running | no |
 | `~/.local/share/wheels/ssh/` | an SSH config file for each session, for `Include` | no: it's made again |
 | `~/.local/share/wheels/platform/` | the platform box: its SSH key, `openbao.json` that opens OpenBao, and the certificates saved by `destroy` | **yes**: without `openbao.json`, nobody can read the box's secrets |
+| `~/.local/share/wheels/names/token` | the name service's token, while the platform box doesn't hold it (source builds only) | yes |
+| `~/.local/state/wheels/names-refresh` | when `wheels` last refreshed your names at the name service | no |
 | `~/.local/share/wheels/lock` | the lock that commands take while they change what sessions share | no |
 | `~/.cache/wheels/hubs/` | what was read of each remote hub, for a day | no |
 | `~/.cache/wheels/github.com/` | the copies of spots and images fetched at a version | no |

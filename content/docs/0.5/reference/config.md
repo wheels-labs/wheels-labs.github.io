@@ -63,6 +63,7 @@ Hubs aren't in this file: see `wheels hub add` and [the hub files](hub-files.md)
 | `domain` | yes | a domain such as `wheels.example.com`, in lowercase. With `dns`, in the provider's zone |
 | `user` | yes | your name among the server's users: lowercase letters and digits, starting with a letter. Not `lab`, nor a name of the platform's services (`git`, `registry`, `argo`, `openbao`) |
 | `dns.provider` | with `dns` | `poweradmin` or `cloudflare`; see [DNS](../servers/dns.md). `wheels`, the name service, is refused by release builds |
+| `dns.service` | with `wheels` | the name service's `https://` address, without a path; written by `wheels names register`. Release builds refuse `wheels` |
 | `dns.url` | with `poweradmin` | the address of Poweradmin's API, `https://` only. Refused with `cloudflare` |
 | `dns.server` | with `poweradmin` | an IPv4 address that answers for names under `domain`; your sessions ask it. Refused with `cloudflare` |
 | `dns.public` | no | an IPv4 address that answers for all other names; `1.1.1.1` by default |
@@ -72,7 +73,7 @@ Hubs aren't in this file: see `wheels hub add` and [the hub files](hub-files.md)
 | `dns.tunnel.zone` | with `dns.tunnel` | a zone of yours at Cloudflare for the names on the internet, not `domain` |
 | `dns.tunnel.token` | no | a Cloudflare API token for the tunnel, Access and that zone; see [On the internet](../use/internet.md#your-own-tunnel). Can be moved into the platform box |
 | `certificates.email` | with `certificates` | an email address, for Let's Encrypt |
-| `certificates.cloudflare_token` | with `certificates` and `poweradmin` | a Cloudflare API token that may edit the DNS of the domain's zone, and nothing else. Can be moved into the platform box. Refused with `dns.provider: cloudflare` |
+| `certificates.cloudflare_token` | with `certificates` and `poweradmin`; not needed with `wheels` | a Cloudflare API token that may edit the DNS of the domain's zone, and nothing else. Can be moved into the platform box. Refused with `dns.provider: cloudflare` |
 | `capabilities.git.provider` | no | `builtin`, the platform box's Gitea, which needs `certificates`. Without `capabilities`, `git` is `builtin` when there's `certificates`; `capabilities: {}` gives none |
 | `platform.cpu` | no | the box's CPUs, a whole number; `2` |
 | `platform.memory` | no | the box's memory, such as `4Gi`; `4Gi` |
