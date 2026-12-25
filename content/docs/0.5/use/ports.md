@@ -122,7 +122,9 @@ flowchart LR
   a change, its URLs show the new one once it starts again.
 - **Without the platform box, `--web` and `web` are refused.** Run `wheels platform start`, or leave
   them out.
-- **It needs a name**: with no `dns` in your settings there's none, and so no HTTPS.
+- **It needs a name** that the box's certificate covers: with no `dns` in your settings there's
+  none, and so no HTTPS. A web port without one, or with a name that another web port is served by
+  already, is left out of Caddy's routes, and `wheels` says so; the others are served.
 - **Names stay private.** Only `*.<domain>` is in the public Certificate Transparency logs, never a
   session's name.
 - `expose list` shows the address in its `HTTPS` column.
