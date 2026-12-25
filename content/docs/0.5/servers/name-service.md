@@ -63,7 +63,10 @@ What it gives:
 - **The platform box** gets `git.<you>.<domain>` and `registry.<you>.<domain>`, and its certificate
   from Let's Encrypt through the service, with the challenge at `_acme-challenge.<you>.<domain>`: no
   Cloudflare token. The box reaches only public addresses, so the service must be at one.
-- **The machines of sessions get no names** with this provider; `start` says so.
+- **Exposed ports get their names** under `<you>.<domain>`, such as
+  `shop-demo.ana.names.example.net`; see [Exposing ports](../use/ports.md#their-names). The machines
+  of sessions get none with this provider, and `start` says so: `no names in the DNS for its
+  machines with dns.provider wheels, only for its exposed ports`.
 - **Names are kept alive.** The box refreshes them every day, and `wheels` itself when its last
   refresh is a day old (`~/.local/state/wheels/names-refresh`). A box that's off and a `wheels`
   unused for 30 days lose them; the next `platform start` writes them again.

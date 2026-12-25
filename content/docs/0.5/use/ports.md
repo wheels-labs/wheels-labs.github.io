@@ -72,8 +72,15 @@ flowchart LR
   nothing is exposed: give a shorter `--name`. Nothing is cut short, so two names can't meet.
 - **A name that's taken is refused**, with exit code 2, naming both: one that another port of
   yours has, or one that's in the DNS already.
-- **It's shown** by `spot expose`, `spot status`, `spot list`, `expose list` and the
-  [web UI](web-ui.md), where a web port's name is a link.
+- **It's shown** by `spot expose`, `spot status`, `spot list`, `expose list` (`NAME`, `-` when it
+  has none), `--json` and the API (`dns_name`), and the [web UI](web-ui.md), where a web port's
+  name is a link.
+- **`wheels doctor`** warns when it doesn't know the server's address for names (`server's
+  address`), and looks up one exposed port's name on your machine, to see that it leads to the
+  server (`names of exposed ports`). It writes no name.
+- **Whose names**: with Poweradmin or Cloudflare, the zone is one user's, and every name is under
+  `domain` itself. With the [name service](../servers/name-service.md), yours are under your own
+  `<you>.<domain>`, and nobody else may change them.
 
 ## Over HTTPS
 

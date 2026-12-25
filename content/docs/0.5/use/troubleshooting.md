@@ -44,7 +44,10 @@ the server it can't look at the rest of the server, so fix that first.
 | wheels-net | installed, and the same version as this `wheels` | `wheels net install` |
 | wheels-net unit | `wheels-net.service` has run | `wheels net install`, or `sudo systemctl start wheels-net.service` there |
 | wheels-net group | your user may call `wheels-net` | `sudo usermod -aG wheels-net <user>` there, and log in again |
-| DNS server, DNS token | only with `dns`: the DNS answers for the domain, and the token may change its zone | see [DNS](../servers/dns.md) |
+| DNS server, DNS token | only with `dns.provider: poweradmin`: the DNS answers for the domain, and the token may change its zone | see [DNS](../servers/dns.md) |
+| name service, name token, private answers | only with `dns.provider: wheels`: the service answers, the token is the one for `domain`, and your machine's DNS gives private answers (a warning) | see [The name service](../servers/name-service.md) |
+| server's address | with `dns`, a warning: where the names of exposed ports point | set `server.address`; see [DNS](../servers/dns.md#the-servers-address) |
+| names of exposed ports | with `dns`, a warning: one exposed port's name, looked up on your machine, leads to the server | allow your domain in the router's DNS rebinding protection, or check `server.address` |
 | SSH agent | a warning only | plain `ssh` to sessions may need one |
 
 The web UI's **Doctor** page shows the same.
