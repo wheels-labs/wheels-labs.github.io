@@ -91,8 +91,10 @@
     });
   });
 
-  // Up and down move between the results, from the box too.
+  // Up and down move between the results, from the box too. Esc always closes: in a search box
+  // with text the browser would only clear it.
   dialog.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     var links = Array.prototype.slice.call(results.querySelectorAll('a'));
     if (!links.length) return;
