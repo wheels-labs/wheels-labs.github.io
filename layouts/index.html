@@ -198,10 +198,10 @@
         <span class="inline-flex shrink-0 whitespace-nowrap items-center rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
           Built · {{ $release }}
         </span>
-        <h3 class="min-w-0 text-lg font-semibold text-foreground">Isolated sandboxes on your own server</h3>
+        <h3 class="min-w-0 text-lg font-semibold text-foreground">Isolated sandboxes on your own server, with names and HTTPS</h3>
       </div>
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-        Today Wheels starts sessions of a spot on a Linux server you own—VMs on KVM and containers on rootless Podman, each session in a network of its own.
+        Today Wheels starts sessions of a spot on a Linux server you own—VMs on KVM and containers on rootless Podman, each session in a network of its own, its web ports under a name with a real certificate.
       </p>
 
       <ul class="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -230,6 +230,18 @@
           <p class="mt-1 text-sm leading-relaxed text-muted-foreground">One optional VM with git and a container registry, a secret store, and a real certificate from Let's Encrypt.</p>
         </li>
         <li class="min-w-0">
+          <div class="text-sm font-medium text-foreground">Names and HTTPS</div>
+          <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Exposed ports get a name in your DNS, Poweradmin or Cloudflare, and web ports a certificate from Let's Encrypt, served by the platform box.</p>
+        </li>
+        <li class="min-w-0">
+          <div class="text-sm font-medium text-foreground">A page on the internet</div>
+          <p class="mt-1 text-sm leading-relaxed text-muted-foreground">A port marked for the internet goes out through a Cloudflare tunnel: a quick one with no account, or your own, with a login or open to anyone.</p>
+        </li>
+        <li class="min-w-0">
+          <div class="text-sm font-medium text-foreground">Git repositories per session</div>
+          <p class="mt-1 text-sm leading-relaxed text-muted-foreground">A spot that asks for <code class="{{ $code }}">git</code> gets its repositories in the platform box, from the spot's own files or another repository at a tag.</p>
+        </li>
+        <li class="min-w-0">
           <div class="text-sm font-medium text-foreground">Files into VMs and containers</div>
           <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Files and folders from the spot: copied once into VMs, mounted fresh into containers at every start.</p>
         </li>
@@ -244,20 +256,28 @@
         <span>planned, subject to change</span>
       </div>
 
-      <div class="mt-4 grid gap-4 sm:grid-cols-2">
-        <div class="rounded-xl border border-border bg-card/70 p-6">
-          <div class="font-mono text-xs text-brand">v0.5.0</div>
-          <h3 class="mt-2 font-semibold text-foreground">Names and HTTPS</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-            A name and a real certificate for a session's web ports, and a page on the internet through a tunnel of your own.
-          </p>
-        </div>
-
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div class="rounded-xl border border-border bg-card/70 p-6">
           <div class="font-mono text-xs text-brand">v0.6.0</div>
           <h3 class="mt-2 font-semibold text-foreground">Code in sessions</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Git repositories for each session in the platform box, and CI that tests a push and puts its image in the registry.
+            Personas in a session's repositories, CI that tests a push and puts its image in the registry, and both in the web UI.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-border bg-card/70 p-6">
+          <div class="font-mono text-xs text-brand">v0.7.0</div>
+          <h3 class="mt-2 font-semibold text-foreground">Machines, simpler</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Machines made straight through libvirt, a session's state kept on the server for all your machines, and sessions that grow.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-border bg-card/70 p-6">
+          <div class="font-mono text-xs text-brand">v0.8.0</div>
+          <h3 class="mt-2 font-semibold text-foreground">Delivery</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            A Kubernetes cluster made with k3s, kind or kubeadm, Argo CD, and a spot where you push as dev, approve as approver and see it in prod.
           </p>
         </div>
       </div>

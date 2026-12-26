@@ -81,7 +81,7 @@ and `openvswitch` and `nf_tables` load when Open vSwitch and nftables start.
 |---|---|---|
 | **SSH without a question**: a key, in your SSH agent; the host key known | everything; `wheels` runs `ssh` with `BatchMode=yes` | log in once by hand |
 | **The group `libvirt`** | VMs, with no `sudo` | `usermod -aG libvirt <user>` |
-| **The group `wheels-net`** | calling `wheels-net` through `sudo` | `usermod -aG wheels-net <user>`, after `wheels net install` made the group |
+| **The group `wheels-net`** | calling `wheels-net` through `sudo` | `wheels net install` adds you; by hand, `usermod -aG wheels-net <user>` |
 | **Subordinate IDs** in `/etc/subuid` and `/etc/subgid`, a range that nobody else has | `podman` | `usermod --add-subuids 100000-165535 --add-subgids 100000-165535 <user>` |
 | **Lingering** | `podman`: containers go on when you log out | `loginctl enable-linger <user>` |
 | **systemd delegating `cpu`, `memory` and `pids`** to the user | `podman`: limits on containers | usually there; else a file below |
@@ -194,18 +194,16 @@ terminal, and removes the file. `wheels-net install` then, as root:
 5. writes `/etc/sudoers.d/wheels-net` (the rule [above](#sudo)), checked with `visudo -c` first;
 6. writes `/etc/systemd/system/wheels-net.service`, a `oneshot` unit that runs
    `wheels-net setup` after the OVN and Open vSwitch services, then `systemctl daemon-reload`,
-   `enable` and `restart` it.
+   `enable` and `restart` it;
+7. adds the user who ran `sudo` to the group `wheels-net` (`usermod -aG`). If it can't, it says so,
+   with the command.
 
 `wheels-net setup`, at each start of the unit, connects Open vSwitch to OVN on the server itself
 (`geneve`, `127.0.0.1`), makes the edge router and the interface `wheels0` on `br-int`, sets
 `net.ipv4.ip_forward=1`, adds the routes to the edge ranges, and writes the nftables table
 `inet wheels`.
 
-It doesn't add your user to the group `wheels-net`: do it, and log in again,
-
-```bash
-sudo usermod -aG wheels-net <user>
-```
+By hand, the group is `sudo usermod -aG wheels-net <user>`; it counts from the next login.
 
 `wheels net install` is the only way to install `wheels-net`; run it again after updating `wheels`,
 and `wheels doctor` says when. `wheels net uninstall` takes away what `wheels-net` made in OVN
