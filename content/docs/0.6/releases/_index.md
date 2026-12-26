@@ -1,0 +1,16 @@
+---
+title: "Releases"
+description: "What changed in each version of Wheels."
+weight: 60
+---
+
+| Version | |
+|---|---|
+| [v0.6.0](v0.6.0.md) | Code in sessions: personas, CI in the platform box, and the repos in the web UI. Not released yet |
+| [v0.5.0](v0.5.0.md) | Names and HTTPS: names for exposed ports, web ports over HTTPS, your own zone at Cloudflare, ports on the internet; git for sessions |
+| [v0.4.1](v0.4.1.md) | Fixes of `wheels net install` and `server.network` |
+| [v0.4.0](v0.4.0.md) | Networks: VPCs, subnets, exposed ports, connections between sessions, and the web UI |
+
+Releases are on the [releases page](https://github.com/wheels-labs/wheels/releases) of the
+`wheels` repository. A fix (`v0.6.1`) changes no format. Going from one version to another is in
+[Upgrades](../servers/upgrades.md).
