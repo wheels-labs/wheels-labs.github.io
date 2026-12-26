@@ -82,8 +82,9 @@ another DNS server.
 
 ## Hosting it
 
-`wheels-names` is released as `wheels-names_<version>_linux_<arch>` and as the image
-`ghcr.io/wheels-labs/wheels-names:<version>`. It needs a machine that its members reach over HTTPS,
+`wheels-names` is released as `wheels-names_v0.5.0_linux_amd64` and `…_linux_arm64`, on the
+[releases page](https://github.com/wheels-labs/wheels/releases), and as the image
+`ghcr.io/wheels-labs/wheels-names:v0.5.0`. It needs a machine that its members reach over HTTPS,
 and a zone at Cloudflare with a token for **Zone > DNS > Edit** on it. The `wheels` repository has a
 Docker Compose file with Caddy in `deploy/wheels-names`, and the full guide in `docs/names.md`.
 

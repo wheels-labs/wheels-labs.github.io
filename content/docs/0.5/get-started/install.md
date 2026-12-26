@@ -39,7 +39,8 @@ On macOS, `shasum -a 256 --ignore-missing -c SHA256SUMS` does the check.
 
 A release's `wheels` carries the matching `wheels-net` for Linux (`amd64` and `arm64`), which
 [`wheels net install`](../servers/wheels-net.md) copies to the server. The release also has
-standalone `wheels-net_v<version>_linux_<arch>` binaries, for an operator who installs it by hand.
+standalone `wheels-net_v<version>_linux_<arch>` binaries, for an operator who installs it by hand,
+and `wheels-names_v<version>_linux_<arch>`, for whoever hosts a [name service](../servers/name-service.md).
 
 > **Note:** earlier releases have no archives: build them from source.
 
