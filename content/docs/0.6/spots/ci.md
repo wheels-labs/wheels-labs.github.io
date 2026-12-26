@@ -32,7 +32,9 @@ wheels platform start
 ```
 
 - **The box then has 4 CPUs and 8Gi of memory**, unless `platform.cpu` or `platform.memory` say
-  otherwise. `platform start` replaces its VM and keeps the data disk, also to turn CI off again.
+  otherwise. `platform start` replaces its VM when that changes its size, as it does with the
+  defaults, and keeps the data disk; with `cpu` and `memory` given and unchanged, it tells the box
+  in place. The same goes for turning CI off again.
 - **`wheels platform status`** says `CI on`, or `CI off, so sessions' workflows don't run`. With CI
   on, it checks the `CI runner`, which passes only while Gitea has it online.
 - **A session started before CI was on** gets it at its next `wheels spot start --name <session>`.

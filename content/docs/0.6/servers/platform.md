@@ -24,8 +24,8 @@ is on the server, and how to keep it.
 | What | Where |
 |---|---|
 | the VM `wheels-platform.box` | 2 CPUs and 4 GiB, or 4 and 8 GiB with CI, unless `platform` in the config file says otherwise |
-| its system disk, from the box's image | the pool `default` |
-| its data disk, `wheels-platform-data.qcow2`, with the repositories and images | the pool `default`, up to 40 GiB by default; it takes only the room that's used, which with CI on can be 9 GiB more: the disk that all jobs share |
+| its system disk, from the box's image | the pool `default`; it takes only the room that's used, which with CI on can be 9 GiB more: `/var/lib/wheels-ci.img`, the disk that all jobs share |
+| its data disk, `wheels-platform-data.qcow2`, with the repositories and images | the pool `default`, up to 40 GiB by default; it takes only the room that's used |
 | its port on the switch `wheels-services` | the services range (`172.31.253.0/24` by default); the box is always at `.10` |
 | an empty network filter, `wheels-platform-owner` | says which user's home folder the box belongs to |
 | `git.<domain>` and `registry.<domain>` | your DNS |
@@ -77,8 +77,11 @@ platform:
   ci: false      # true: 4 CPUs and 8Gi, where cpu and memory aren't given
 ```
 
-Changing `cpu`, `memory` or `ci` and running `platform start` replaces the VM, with the image it
-has, and keeps the data disk. `data` only counts when the data disk is first made.
+Changing `cpu` or `memory` and running `platform start` replaces the VM, with the image it has,
+and keeps the data disk. Turning `ci` on or off does too when it changes the box's size, as it does
+with the defaults (2 CPUs and 4Gi without CI, 4 and 8Gi with it). With `cpu` and `memory` given and
+unchanged, `platform start` tells the box in place, without replacing the VM. `data` only counts
+when the data disk is first made.
 
 ## Its image
 
