@@ -295,6 +295,7 @@
       "lg:col-span-7",
       "lg:gap-10",
       "lg:grid-cols-12",
+      "lg:grid-cols-3",
       "lg:grid-cols-4",
       "lg:hidden",
       "lg:items-start",
