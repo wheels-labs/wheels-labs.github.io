@@ -137,7 +137,7 @@ their ports, exposed ports, and the platform box's network. It's installed once 
 The **platform box** is one optional VM on your server with the services that spots can use: git
 and a container registry ([Gitea](https://about.gitea.com)), over HTTPS with a real certificate,
 and a secret store ([OpenBao](https://openbao.org)) that keeps your tokens and keys. Your sessions
-reach it on HTTPS and on nothing else. See [The platform box](../use/platform.md).
+that need `git` reach it on HTTPS and on nothing else. See [The platform box](../use/platform.md).
 
 ## Persona
 

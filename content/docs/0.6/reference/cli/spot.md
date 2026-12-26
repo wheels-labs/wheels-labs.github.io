@@ -1,0 +1,135 @@
+---
+title: "wheels spot"
+description: "wheels spot: start and manage sessions of spots."
+weight: 10
+---
+
+> **Note:** `scripts/docs-cli` in the `wheels` repository writes this page from `wheels` itself. Change the command's usage there, not this page.
+
+`wheels spot`: start and manage sessions of spots.
+How and when to use it: [this guide](../../use/sessions.md).
+Each option is explained in [Options](../options.md#wheels-spot).
+
+## wheels spot check
+
+```
+wheels spot check <spot> [--recipe <name>]
+```
+
+- `wheels spot check <spot> [--recipe <name>]`: Check a spot, such as wheels-labs/sandbox:v1.0.0 or ./folder.
+
+## wheels spot start
+
+```
+wheels spot start <spot or folder> [--recipe <name>] [--name <name>] [--vpc <name>] [--yes]
+wheels spot start --name <name>
+```
+
+- `wheels spot start <spot or folder> [--recipe <name>] [--name <name>] [--vpc <name>] [--yes]`: Start a session of a spot or folder, such as sandbox or ./folder.
+- `wheels spot start --name <name>`: Continue a session.
+
+## wheels spot list
+
+```
+wheels spot list
+```
+
+- `wheels spot list`: List your sessions.
+
+## wheels spot search
+
+```
+wheels spot search [<text>] [--runs-on <provider>] [--needs <name>] [--versions]
+```
+
+- `wheels spot search [<text>] [--runs-on <provider>] [--needs <name>] [--versions]`: Find spots in the hubs.
+
+## wheels spot status
+
+```
+wheels spot status <name>
+```
+
+- `wheels spot status <name>`: Show what's ready in a session.
+
+## wheels spot shell
+
+```
+wheels spot shell <name> [--vm <vm> | --container <container>] [--as <persona>]
+```
+
+- `wheels spot shell <name> [--vm <vm> | --container <container>] [--as <persona>]`: Open a shell in a session; --as makes git one of its personas.
+
+## wheels spot key
+
+```
+wheels spot key <name> [--new]
+```
+
+- `wheels spot key <name> [--new]`: Let a session's VMs log in to each other; --new changes the key.
+
+## wheels spot pause
+
+```
+wheels spot pause <name>
+```
+
+- `wheels spot pause <name>`: Shut a session down, to start it later.
+
+## wheels spot expose
+
+```
+wheels spot expose <name> <machine> <port> [--name <service>] [--web[=grpc]]
+wheels spot expose <name> <machine> <port> --internet --allow <e-mails> | --public [--yes]
+```
+
+- `wheels spot expose <name> <machine> <port> [--name <service>] [--web[=grpc]]`: Let the home network reach a port, at a port of the server; --web: by name over HTTPS.
+- `wheels spot expose <name> <machine> <port> --internet --allow <e-mails> | --public [--yes]`: Also from the internet, with a login for those e-mails, or for anyone.
+
+## wheels spot unexpose
+
+```
+wheels spot unexpose <name> <machine> <port>
+```
+
+- `wheels spot unexpose <name> <machine> <port>`: Take an exposed port back.
+
+## wheels spot ci
+
+```
+wheels spot ci <name> [<repo>]
+```
+
+- `wheels spot ci <name> [<repo>]`: List the last runs of the workflows of a session's repos.
+
+## wheels spot repos list
+
+```
+wheels spot repos list <name>
+```
+
+- `wheels spot repos list <name>`: List a session's repos, with their last commits.
+
+## wheels spot repos export
+
+```
+wheels spot repos export <name> <folder>
+```
+
+- `wheels spot repos export <name> <folder>`: Clone a session's repos into a folder, to keep them.
+
+## wheels spot personas
+
+```
+wheels spot personas <name> [--show-password <persona>]
+```
+
+- `wheels spot personas <name> [--show-password <persona>]`: List who you can act as in a session, or show one's password.
+
+## wheels spot destroy
+
+```
+wheels spot destroy <name> [--yes]
+```
+
+- `wheels spot destroy <name> [--yes]`: Delete a session.
