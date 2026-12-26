@@ -26,7 +26,8 @@ From v0.4.0 on, each release has an archive for each platform (`linux` or `darwi
 `arm64`) and a file `SHA256SUMS`, on the [releases page](https://github.com/wheels-labs/wheels/releases).
 The `wheels` repository is private for now, so only those with access to it can see that page.
 Download the
-archive for your machine and `SHA256SUMS`, check, unpack, and put `wheels` in your `PATH`:
+archive for your machine and `SHA256SUMS`, check, unpack, and put `wheels` in your `PATH`. The
+archive also holds `server-setup.sh`, for [setting up a server](../servers/setup.md#2-with-the-script):
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS

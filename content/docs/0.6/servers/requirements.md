@@ -149,7 +149,8 @@ without a password, and nothing else:
 
 ## What server-setup.sh does
 
-`docs/server-setup.sh` in the `wheels` repository, run as `sudo sh server-setup.sh` by the user
+`server-setup.sh` in the release's archive (`docs/server-setup.sh` in the `wheels` repository), run
+as `sudo sh server-setup.sh` by the user
 that `wheels` logs in as. It can be run again; what's there is left as it is. To do it by hand, run
 each step as root, with `<user>` for that user:
 

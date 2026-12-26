@@ -22,13 +22,23 @@ A name from your `~/.ssh/config`, such as `my-server`, works as well as `user@ad
 
 ## 2. With the script
 
-`server-setup.sh` is in the `wheels` repository, at `docs/server-setup.sh`. It does all the steps
+`server-setup.sh` is in the release's archive, beside `wheels`: the one you
+[installed `wheels`](../get-started/install.md) from. It's the same file as `docs/server-setup.sh`
+in the `wheels` repository at that release's tag; the release checks that. It does all the steps
 below, on Ubuntu and Debian. Read it, copy it to the server, and run it there with `sudo`, **as the
 user that `wheels` logs in as**:
 
 ```bash
-scp docs/server-setup.sh user@192.0.2.10:
+scp server-setup.sh user@192.0.2.10:
 ssh -t user@192.0.2.10 sudo sh server-setup.sh
+```
+
+Then, from your machine, with the server in your settings, install the network helper and check:
+[step 3](#3-wheels-net) and [step 4](#4-check).
+
+```bash
+wheels net install
+wheels doctor
 ```
 
 It can be run again: what's there is left as it is. It installs the packages, makes the storage
@@ -38,11 +48,8 @@ never runs it.
 
 Log out of the server and in again afterwards: the group `libvirt` counts from the next login.
 
-### TODO: server-setup.sh in the release
-
-> **Note:** TODO, to be written when the change `release-server-setup` is merged. It's in progress
-> for v0.6.0: the release's archive would hold `server-setup.sh` beside `wheels`. Until then, take it
-> from the `wheels` repository, at the tag of your version, as above.
+> **Note:** archives of v0.5.0 and earlier don't hold it: take `docs/server-setup.sh` from the
+> `wheels` repository at the tag of your version.
 
 ## 2. Or by hand, step by step
 
