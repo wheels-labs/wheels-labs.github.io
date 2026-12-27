@@ -26,6 +26,7 @@ there's no `as …` and the `NAME` column is `-`.
 | `wheels spot expose <session> <machine> <port> [--name <service>]` | gives the machine's TCP port a port of the server, and a name |
 | `wheels spot expose <session> <machine> <port> --web[=grpc]` | the same, and opens it by its name [over HTTPS](#over-https), through the platform box |
 | `wheels spot expose <session> <machine> <port> --internet --allow <e-mails>` or `--public` | the same, and puts it [on the internet](internet.md) |
+| `wheels spot expose <session> <machine> <port> --endpoint` | gives it an [endpoint](networks.md#endpoints) in place of a port of the server: an address of its own on your home network, at the same port, in a VPC made with `--public` |
 | `wheels spot unexpose <session> <machine> <port>` | takes it back |
 | `wheels expose list [--json]` | all your exposed ports; `--json` is for programs |
 

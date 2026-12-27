@@ -15,6 +15,7 @@ without its value prints the group's usage and ends with 2.
 | `spot start` | `--name <name>` | the session's name; alone, without a spot, continues that session |
 | `spot start` | `--recipe <name>`, `--on <name>` | the recipe to use; the first one otherwise. One of the two, not both |
 | `spot start` | `--vpc <name>` | start the new session in a VPC you made, in place of one of its own |
+| `spot start` | `--public-ip <machine>` | an [Elastic IP](../use/networks.md#public-subnets) for that machine of a public subnet; again for more; only for a new session |
 | `spot start` | `--yes` | don't ask before the recipe puts ports on the internet; without a terminal, needed for that |
 | `spot check` | `--recipe <name>`, `--on <name>` | check one recipe |
 | `spot search` | `--runs-on <provider>` | only spots with a recipe on `kvm` or `podman` |
@@ -30,6 +31,7 @@ without its value prints the group's usage and ends with 2.
 | `spot expose` | `--internet` | on the internet too, through the platform box; needs `--allow` or `--public` |
 | `spot expose` | `--allow <e-mails>` | with `--internet`: who may log in, split by commas; needs your own tunnel |
 | `spot expose` | `--public` | with `--internet`: anyone, with no login; a quick tunnel without your own |
+| `spot expose` | `--endpoint` | at an [endpoint](../use/networks.md#endpoints), an address of its own on the home network, in a public VPC; not with `--web` or `--internet` |
 | `spot expose` | `--yes` | don't ask before putting it on the internet; without a terminal, needed for that |
 | `spot destroy` | `--yes` | don't ask, also about repos with commits; needed without a terminal |
 
@@ -81,6 +83,9 @@ No options. `wheels --version` is the same.
 |---|---|---|
 | `net install` | `--group <name>` | the Unix group allowed to call `wheels-net`; `wheels-net` otherwise |
 | `net install` | `--edge-ranges <uplink>,<join>[,<services>]` | the edge's ranges; those in `/etc/wheels-net.conf`, or the defaults, otherwise |
+| `net install` | `--public-bridge <bridge> --public-range <first-last>` | switch [public subnets](../servers/wheels-net.md#public-subnets) on, on that bridge of the server with that pool of its addresses; the two go together |
+| `net install` | `--public-gateway <address>` | with them: the home network's router, when the server's default route isn't through the bridge |
+| `net install` | `--no-public` | switch public subnets off; refused while a VPC has them |
 | `net install` | `--force` | replace the server's `wheels-net` even when it's newer, or speaks another protocol; kept otherwise (since v0.4.1) |
 
 ## wheels vpc
@@ -88,6 +93,7 @@ No options. `wheels --version` is the same.
 | Command | Option | Does |
 |---|---|---|
 | `vpc create` | `--range <cidr>` | a private IPv4 range from `/16` to `/24`; `10.0.0.0/16` otherwise |
+| `vpc create` | `--public` | with [public subnets](../use/networks.md#public-subnets), on the server's network; refused when the server's admin hasn't switched them on |
 | `vpc connect`, `vpc disconnect` | `--port <port or range>` | required: `5432` or `8000-8100` |
 | `vpc connect`, `vpc disconnect` | `--protocol tcp\|udp` | `tcp` otherwise |
 

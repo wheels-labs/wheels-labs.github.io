@@ -45,8 +45,9 @@ grep -q "^$USER:" /etc/subuid || sudo usermod --add-subuids 100000-165535 --add-
 sudo loginctl enable-linger "$USER"
 ```
 
-These are the steps of `server-setup.sh`; [Requirements](../servers/requirements.md) says what
-each does. If `/etc/subuid` has another user's range from 100000 on, choose a range that's free.
+These are the steps of `server-setup.sh`, which the release's archive holds too
+([Setting up a server](../servers/setup.md#2-with-the-script)); [Requirements](../servers/requirements.md)
+says what each does. If `/etc/subuid` has another user's range from 100000 on, choose a range that's free.
 
 ### 3. Let your machine log in to itself
 

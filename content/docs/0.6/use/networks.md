@@ -1,6 +1,6 @@
 ---
 title: "Networks and VPCs"
-description: "What a session reaches, VPCs, starting sessions in one, subnets, and connecting sessions with vpc connect."
+description: "What a session reaches, VPCs, starting sessions in one, subnets, public subnets with Elastic IPs and endpoints, and connecting sessions with vpc connect."
 weight: 50
 ---
 
@@ -13,7 +13,7 @@ weight: 50
 | your DNS server, on port 53 | yes |
 | the [platform box](platform.md), on port 443 | yes, when it's yours and the spot needs `git` |
 | other sessions | no, until you [connect](#connecting-sessions) them |
-| the server, your home network | no |
+| the server, your home network | no, unless it has an [Elastic IP](#public-subnets) |
 
 Each session lives in a **VPC**, a private network made by `wheels-net` with OVN on the server.
 There's nothing to set up: `spot start` makes a VPC for each session, with the session's name, and
@@ -81,11 +81,107 @@ with or without the internet. A spot without subnets has one, called `main`. `sp
 the web UI show a session's subnets and rules. Authors find how in
 [Subnets and rules](../spots/subnets.md).
 
-## TODO: public subnets
+## Public subnets
 
-> **Note:** TODO, to be written when the change `public-subnets` is merged into `dev`. It's in
-> progress for v0.6.0: a subnet of a session on the server's home network, which the server's admin
-> switches on. Until it's merged, every session is kept apart from your home network, as above.
+A **public subnet** has the network of a bridge of the server, such as your home network, as its
+internet gateway, as on AWS. A machine of it with an **Elastic IP**, an address of that network
+from a pool that the server's admin chose, reaches the machines of that network and is reached by
+them, as if it were plugged into it. That's for what has to be found there: a CI runner that
+deploys to a test server on your network, or a test server that a runner reaches.
+
+```yaml
+recipes:
+  default:
+    network:
+      subnets:
+        main: {public: true}
+    vms:
+      - {name: runner, vm: wheels-labs/ubuntu-26.04:v1.0.0, subnet: main, public_ip: true}
+```
+
+```bash
+wheels vpc create live --public                          # a VPC with public subnets
+wheels spot start deploy --vpc live                      # runner has an Elastic IP
+wheels spot start deploy --vpc live --public-ip target   # and target too
+wheels spot public-ip add deploy target                  # later, to a session that runs or is paused
+wheels spot public-ip remove deploy target               # and back
+```
+
+- **The server's admin switches them on**, for all the server's users, with
+  `wheels net install --public-bridge <bridge> --public-range <first-last>`
+  ([wheels-net](../servers/wheels-net.md#public-subnets)). Until then, `vpc create --public` is
+  refused, and `wheels doctor` says they're off.
+- **Only with `--vpc`**, in a VPC made with `--public`. A session's own VPC never has public
+  subnets, and `default` is made without `--public`: a spot with `public: true` started without such a VPC is
+  refused before anything is made, with the hint
+  `--vpc with a VPC made with --public (wheels vpc create <name> --public)`. A VPC is made with
+  `--public` or without it, and stays so; `vpc list` then has a `PUBLIC` column.
+- **A VPC with `--public` mustn't overlap the server's network**: its range is refused when it does,
+  and so is a `vpc connect` to a VPC whose range overlaps that network.
+- **An Elastic IP** is for a VM or container of a public subnet that asks for it, with
+  `public_ip: true` in the recipe or `spot start --public-ip <machine>` (again for more machines;
+  only for a new session). It's taken at `spot start` and given back at `spot destroy`. Each VPC
+  made with `--public` takes one more, for its router. When the pool is full, `spot start` says so
+  before it makes anything. The machine's [name](ports.md#their-names) points at it.
+- **`spot public-ip add` and `remove`** give one to a machine of a public subnet of a session that
+  runs or is paused, or take it back; the machine's name follows. A machine outside a public
+  subnet is refused, and `add` refuses a full pool and a machine that has one already.
+- **A machine without an Elastic IP**, in a public subnet too, is as one of a private subnet: it
+  goes out to the internet through the server's edge, as through a NAT gateway, and your network
+  doesn't reach it, nor it your network.
+
+### What a machine with an Elastic IP reaches
+
+It keeps its private address in the subnet, and reaches its session with it, and nothing else of
+yours but what you [connect](#connecting-sessions). Everything else it sends out of the VPC leaves
+through the bridge with its Elastic IP:
+
+| It reaches | |
+|---|---|
+| the machines of the bridge's network, the server's address on it included | yes, on any port |
+| the internet | yes, through your network's router, not through the server's edge; not with `internet: false` |
+| the machines with an Elastic IP of other sessions | no, not through that network |
+| the platform box, exposed ports | as any machine, through the edge |
+
+Your network reaches it at its Elastic IP, on any port.
+
+> **Note:** a machine with an Elastic IP is a machine of your home network, with what that network
+> lets its machines do. Give one only to spots you trust.
+
+### Endpoints
+
+For one service only, an **endpoint** needs no Elastic IP: it's an address of the same pool that
+leads your network to ports of one machine, at the same port numbers, as an AWS load balancer. The
+machine may be in any subnet of the VPC, a private one too, and stays private: only those ports of
+it are reached.
+
+```console
+$ wheels spot expose shop web 8080 --endpoint --name shop
+192.168.50.152:8080 → web:8080 as shop-shop.wheels.example.com
+```
+
+In a recipe it's `endpoint: true` in an entry of `expose`; `spot start` then needs `--vpc` with a VPC
+made with `--public`. `spot unexpose` takes it back, and `expose list` shows it.
+
+- **It needs a public VPC.** `--endpoint` for a session of a VPC without public subnets is refused:
+  `an endpoint needs a public VPC`, and nothing is exposed.
+- **Ports of one machine share an endpoint** when they have the same `--name`. A name that
+  another machine's port has, or one of a port exposed at the server, is refused.
+- **Not with `--web` or `--internet`**: `--endpoint goes with neither --web nor --internet`.
+- **A port exposed at the server is refused as an endpoint**, and the other way round, until it's
+  unexposed; so is one on an endpoint of another name.
+- **Its address is from the pool**: refused when the pool is full, kept while the session is
+  paused, and given back when its last port is unexposed or the session destroyed. Its name in the
+  DNS points at it.
+- **The machine sees the endpoint's address as its client**, not the visitor's.
+- **Only your home network reaches it**: not the server's other sessions, nor other networks.
+
+| | An Elastic IP | An endpoint |
+|---|---|---|
+| **Given to** | a VM or container of a public subnet | ports of one VM or container, of any subnet of a public VPC |
+| **With** | `public_ip: true`, `spot start --public-ip`, `spot public-ip add` and `remove` | `endpoint: true` in `expose`, `spot expose --endpoint`, `spot unexpose` |
+| **Your network reaches** | every port of the machine | only the exposed ports |
+| **The machine reaches your network** | yes, and the internet with that address | no: it only answers |
 
 ## Connecting sessions
 

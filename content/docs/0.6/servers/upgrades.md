@@ -27,8 +27,9 @@ the platform box's image (`vm-platform:v0.6.1`) is used by new boxes; a box keep
 - **The platform box** has a new contract, 5: `platform status` says `old`, and `platform start`
   replaces the VM and keeps its data disk, with the repositories and images. The new box has the CI
   runner, used only with `platform.ci: true`.
-- **`wheels-net`** does nothing new in v0.6; `wheels net install`, as in the steps above, updates it
-  to the same version as `wheels`.
+- **`wheels-net`** has [public subnets](wheels-net.md#public-subnets) in v0.6, off until you switch
+  them on; `wheels net install`, as in the steps above, updates it to the same version as `wheels`
+  and keeps them off. VPCs of v0.5 stay as they are, without public subnets.
 - **Sessions made by v0.5** keep their repos. A session started before CI was on gets it at its next
   `wheels spot start --name <session>`, and the same start writes the VMs' registry login.
 - **Spots** can add `personas`; spots of v0.5 need no change.

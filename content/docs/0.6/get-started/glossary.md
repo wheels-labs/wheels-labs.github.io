@@ -17,6 +17,8 @@ weight: 40
 | **contract** | The number that says what `wheels` and the platform box's image expect of each other. |
 | **DNS provider** | Where `wheels` writes names: `poweradmin` or `cloudflare`, as `dns.provider` says. |
 | **edge** | The part of `wheels-net`'s network that joins VPCs to the server: the uplink, join and services ranges. |
+| **Elastic IP** | An address of the server's pool on its network, such as your home network, for a machine of a public subnet: it reaches that network and is reached there. |
+| **endpoint** | An address of the server's pool that leads your home network to exposed ports of one machine, at the same port numbers, in a public VPC. |
 | **exposed port** | A port of the server that leads to a port of a machine in a session, for the home network. |
 | **folder hub** | A hub that is a folder on your machine. |
 | **GitHub hub** | A hub that is a GitHub organization or user. |
@@ -36,6 +38,8 @@ weight: 40
 | **port name** | An exposed port's name in the DNS, `<service>-<session>.<domain>`, pointing at the server. |
 | **prebuilt** | An image whose versions are published ready in a registry, so they're downloaded and not built. |
 | **provider** | What runs machines: `kvm` for VMs, `podman` for containers. |
+| **public subnet** | A subnet with `public: true`, in a VPC made with `--public`, whose gateway is a bridge of the server, such as your home network. |
+| **public VPC** | A VPC made with `wheels vpc create <name> --public`, which can have public subnets and endpoints. |
 | **quick tunnel** | A tunnel with no account, at a `trycloudflare.com` address that changes at each start; for trying. |
 | **reader** | Who these pages are for: a user of spots, an operator of a server, or an author of spots. |
 | **recipe** | One way to run a spot: its machines, network and exposed ports. |
@@ -47,7 +51,7 @@ weight: 40
 | **spot** | Something to learn or try, described by a `spot.yaml`. |
 | **spot file** | `spot.yaml`. |
 | **storage pool** | libvirt's pool `default` on the server, where VM images and disks are kept. |
-| **subnet** | A part of a session's network, a `/24`, with or without the internet. |
+| **subnet** | A part of a session's network, a `/24`, with or without the internet, private or public. |
 | **tunnel** | Your own Cloudflare Tunnel, `wheels-<domain>`, run by the platform box, for ports on the internet. |
 | **VM** | A virtual machine on KVM, in a session. |
 | **VM image** | An image for a VM, from a `vm-*` folder with a `vm.yaml`. |

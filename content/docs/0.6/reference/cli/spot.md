@@ -21,11 +21,11 @@ wheels spot check <spot> [--recipe <name>]
 ## wheels spot start
 
 ```
-wheels spot start <spot or folder> [--recipe <name>] [--name <name>] [--vpc <name>] [--yes]
+wheels spot start <spot or folder> [--recipe <name>] [--name <name>] [--vpc <name>] [--public-ip <machine>]... [--yes]
 wheels spot start --name <name>
 ```
 
-- `wheels spot start <spot or folder> [--recipe <name>] [--name <name>] [--vpc <name>] [--yes]`: Start a session of a spot or folder, such as sandbox or ./folder.
+- `wheels spot start <spot or folder> [--recipe <name>] [--name <name>] [--vpc <name>] [--public-ip <machine>]... [--yes]`: Start a session of a spot or folder, such as sandbox or ./folder; --public-ip: an Elastic IP for a machine of a public subnet.
 - `wheels spot start --name <name>`: Continue a session.
 
 ## wheels spot list
@@ -81,10 +81,12 @@ wheels spot pause <name>
 ```
 wheels spot expose <name> <machine> <port> [--name <service>] [--web[=grpc]]
 wheels spot expose <name> <machine> <port> --internet --allow <e-mails> | --public [--yes]
+wheels spot expose <name> <machine> <port> --endpoint [--name <service>]
 ```
 
 - `wheels spot expose <name> <machine> <port> [--name <service>] [--web[=grpc]]`: Let the home network reach a port, at a port of the server; --web: by name over HTTPS.
 - `wheels spot expose <name> <machine> <port> --internet --allow <e-mails> | --public [--yes]`: Also from the internet, with a login for those e-mails, or for anyone.
+- `wheels spot expose <name> <machine> <port> --endpoint [--name <service>]`: At an address of its own on the home network, in a public VPC.
 
 ## wheels spot unexpose
 
@@ -93,6 +95,22 @@ wheels spot unexpose <name> <machine> <port>
 ```
 
 - `wheels spot unexpose <name> <machine> <port>`: Take an exposed port back.
+
+## wheels spot public-ip add
+
+```
+wheels spot public-ip add <name> <machine>
+```
+
+- `wheels spot public-ip add <name> <machine>`: Give a machine of a public subnet an Elastic IP, on the server's network.
+
+## wheels spot public-ip remove
+
+```
+wheels spot public-ip remove <name> <machine>
+```
+
+- `wheels spot public-ip remove <name> <machine>`: Take a machine's Elastic IP back.
 
 ## wheels spot ci
 

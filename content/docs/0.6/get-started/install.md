@@ -26,8 +26,9 @@ From v0.4.0 on, each release has an archive for each platform (`linux` or `darwi
 `arm64`) and a file `SHA256SUMS`, on the [releases page](https://github.com/wheels-labs/wheels/releases).
 The `wheels` repository is private for now, so only those with access to it can see that page.
 Download the
-archive for your machine and `SHA256SUMS`, check, unpack, and put `wheels` in your `PATH`. The
-archive also holds `server-setup.sh`, for [setting up a server](../servers/setup.md#2-with-the-script):
+archive for your machine and `SHA256SUMS`, check, unpack, and put `wheels` in your `PATH`. From
+v0.6.0 on, the archive also holds `server-setup.sh`, for
+[setting up a server](../servers/setup.md#2-with-the-script), and the `README.md` of the release:
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS
@@ -68,8 +69,8 @@ to build the UI.
 ```console
 $ wheels version
 wheels v0.6.0, a release
-commit 0123456789ab, 2026-12-24 20:34 UTC
-go1.27.5 linux/amd64
+commit 10441883398b, 2026-12-27 00:47 UTC
+go1.27.1 linux/amd64
 ```
 
 `wheels --version` is the same. A build that isn't a release says `a development build, not a
