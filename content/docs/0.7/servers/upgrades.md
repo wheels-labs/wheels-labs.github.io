@@ -19,8 +19,28 @@ Sessions keep running through all of it.
 
 ## Within a line
 
-Fixes (`v0.6.0` to `v0.6.1`) change no format and need nothing but the steps above. A new fix of
-the platform box's image (`vm-platform:v0.6.1`) is used by new boxes; a box keeps its image.
+Fixes (`v0.7.0` to `v0.7.1`) change no format and need nothing but the steps above. A new fix of
+the platform box's image (`vm-platform:v0.7.1`) is used by new boxes; a box keeps its image.
+
+## To v0.7 from v0.6
+
+- **OpenTofu isn't needed any more**: `wheels` makes the VMs itself, through libvirt over SSH. You
+  can uninstall `tofu`, and delete `~/.cache/wheels/providers/`.
+- **`wheels net install`** is needed: the new `wheels-net` gives each session an ID, so that two
+  machines starting one new name can't share its network. Until then, starts say `the wheels-net on
+  my-server is older than this wheels and has no session IDs; update it with wheels net install`.
+- **Sessions made by v0.6**, with OpenTofu, keep running, and v0.7.0 starts, pauses and destroys
+  them; nothing is converted. Their VMs get their labels at their next start.
+- **There's no way back for a session that v0.7.0 has changed**: an older `wheels` can only destroy
+  it, not start it. Keep the old `wheels` only to destroy.
+- **The [state on the server](../use/state.md)** is optional: `state.backend` is `local` unless you
+  run `wheels state move --to server`. A session made before v0.7.0 can be imported with
+  `wheels state import` only once v0.7.0 has started it.
+- **`default`** can't be deleted any more, and has public subnets on a server that has them on. A
+  user who deleted it has it again, the first time it's used.
+- **The platform box** keeps its contract, 5: nothing to do.
+- **Spots** of v0.6 need no change. A subnet with `public: true` is private where the VPC can't have
+  one, in place of being refused; a spot can add `min` to its machines.
 
 ## To v0.6 from v0.5
 

@@ -46,6 +46,7 @@ A recipe has `vms`, `containers` or both. Machine names are unique in a recipe, 
 | `vm` | text | required | `owner/name:vX.Y.Z`, or a relative folder `./…` or `../…` (not in a published spot) |
 | `cpu` | whole number, 1 or more | `2` | |
 | `memory` | size | `2Gi` | |
+| `min` | `{cpu, memory}` | none | the least that a user may give it, below `cpu` and `memory`; without it, those are the least. Since v0.7.0 |
 | `disk` | size | the image's `size` | |
 | `ssh_key` | `true` or `false` | `true` | whether it gets the session's key, to log in to the others |
 | `subnet` | name | | required with `network`, not allowed without |
@@ -62,6 +63,7 @@ A recipe has `vms`, `containers` or both. Machine names are unique in a recipe, 
 | `command` | list of text | the image's | at least one item |
 | `cpu` | whole number | `1` | |
 | `memory` | size | `512Mi` | |
+| `min` | `{cpu, memory}` | none | as for VMs |
 | `subnet` | name | | as for VMs |
 | `public_ip` | `true` or `false` | `false` | as for VMs |
 | `files` | list of files | none | mounted read-only, at every start |
@@ -86,8 +88,8 @@ All files of a spot together: at most 10Mi.
 | `rules` | list of rules | no | |
 
 A subnet is `{}` (or empty), or has `internet` (`true` by default) and `public` (`false` by
-default; `true` for a [public subnet](../use/networks.md#public-subnets), which needs `--vpc` with a
-VPC made with `--public`).
+default; `true` for a [public subnet](../use/networks.md#public-subnets), public in `default` or a
+VPC made with `--public`, and private anywhere else).
 
 ## A rule
 
@@ -126,7 +128,7 @@ Each repo has `files` or `app`, not both.
 | `internet` | boolean | `false` | on the internet too, through the platform box's tunnel; needs `allow` or `public` |
 | `allow` | list of e-mails | | with `internet`: who may log in |
 | `public` | boolean | `false` | with `internet`: anyone, with no login; not with `allow` |
-| `endpoint` | boolean | `false` | an [endpoint](../use/networks.md#endpoints) of its own; not with `web` or `internet`; needs `--vpc` with a VPC made with `--public`. Ports of one machine with the same `name` share it |
+| `endpoint` | boolean | `false` | an [endpoint](../use/networks.md#endpoints) of its own; not with `web` or `internet`; needs `--vpc default` or a VPC made with `--public`. Ports of one machine with the same `name` share it |
 
 ## A full example
 

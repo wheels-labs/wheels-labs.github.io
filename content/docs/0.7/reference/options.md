@@ -6,7 +6,8 @@ weight: 20
 
 Options can stand anywhere after the action. A value follows after a space or `=`:
 `--name demo` and `--name=demo` are the same. An option given twice, an unknown one, or one
-without its value prints the group's usage and ends with 2.
+without its value prints the group's usage and ends with 2. Only `--public-ip`, `--memory` and
+`--cpu` of `spot start` may be given more than once.
 
 ## wheels spot
 
@@ -16,6 +17,8 @@ without its value prints the group's usage and ends with 2.
 | `spot start` | `--recipe <name>`, `--on <name>` | the recipe to use; the first one otherwise. One of the two, not both |
 | `spot start` | `--vpc <name>` | start the new session in a VPC you made, in place of one of its own |
 | `spot start` | `--public-ip <machine>` | an [Elastic IP](../use/networks.md#public-subnets) for that machine of a public subnet; again for more; only for a new session |
+| `spot start` | `--memory [<machine>=]<size>` | that machine's memory, such as `db=12Gi`, in place of the spot's; once for each machine. The machine's name may be left out when the recipe has one machine. Not below the spot's size, or its `min`. For a session that's there already, only its size: [`spot resize`](../use/sessions.md#another-size) changes it |
+| `spot start` | `--cpu [<machine>=]<number>` | the same, for its CPUs |
 | `spot start` | `--yes` | don't ask before the recipe puts ports on the internet; without a terminal, needed for that |
 | `spot check` | `--recipe <name>`, `--on <name>` | check one recipe |
 | `spot search` | `--runs-on <provider>` | only spots with a recipe on `kvm` or `podman` |
@@ -25,6 +28,9 @@ without its value prints the group's usage and ends with 2.
 | `spot shell` | `--container <container>` | a container other than the main machine; not with `--vm` |
 | `spot shell` | `--as <persona>` | a shell where git is that [persona](../spots/personas.md) of the session; VMs only |
 | `spot personas` | `--show-password <persona>` | print that persona's password and nothing else, for Gitea's web page |
+| `spot resize` | `--memory <size>` | the machine's new memory, such as `12Gi` |
+| `spot resize` | `--cpu <number>` | its new CPUs. At least one of `--memory` and `--cpu` |
+| `spot resize` | `--restart` | restart a running machine now, without asking, so it gets the new size; it gets it at its next start otherwise |
 | `spot key` | `--new` | make another key; the old one then opens nothing |
 | `spot expose` | `--name <service>` | what the port serves, for the lists and its name in the DNS; `<machine>-<port>` otherwise |
 | `spot expose` | `--web`, `--web=grpc` | the platform box serves it by its name over HTTPS; `grpc` for a gRPC server without TLS |
@@ -96,6 +102,16 @@ No options. `wheels --version` is the same.
 | `vpc create` | `--public` | with [public subnets](../use/networks.md#public-subnets), on the server's network; refused when the server's admin hasn't switched them on |
 | `vpc connect`, `vpc disconnect` | `--port <port or range>` | required: `5432` or `8000-8100` |
 | `vpc connect`, `vpc disconnect` | `--protocol tcp\|udp` | `tcp` otherwise |
+
+## wheels state
+
+| Command | Option | Does |
+|---|---|---|
+| `state move` | `--to local\|server` | required: move the state of all sessions to this machine or to the server, then change `state.backend` |
+| `state move` | `--yes` | don't ask, when another machine of yours would lose its sessions |
+| `state unlock` | `--yes` | don't ask before taking the lock away |
+| `state import` | `--yes` | with a session: don't ask before making its state again |
+| `state clients` | `--remove <client>` | shut that machine out of the session's VMs |
 
 ## wheels expose
 

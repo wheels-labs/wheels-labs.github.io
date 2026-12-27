@@ -22,10 +22,12 @@ wheels spot check <spot> [--recipe <name>]
 
 ```
 wheels spot start <spot or folder> [--recipe <name>] [--name <name>] [--vpc <name>] [--public-ip <machine>]... [--yes]
+wheels spot start <spot or folder> [--memory [<machine>=]<size>] [--cpu [<machine>=]<number>]
 wheels spot start --name <name>
 ```
 
 - `wheels spot start <spot or folder> [--recipe <name>] [--name <name>] [--vpc <name>] [--public-ip <machine>]... [--yes]`: Start a session of a spot or folder, such as sandbox or ./folder; --public-ip: an Elastic IP for a machine of a public subnet.
+- `wheels spot start <spot or folder> [--memory [<machine>=]<size>] [--cpu [<machine>=]<number>]`: Start it with other sizes, once for each machine.
 - `wheels spot start --name <name>`: Continue a session.
 
 ## wheels spot list
@@ -75,6 +77,14 @@ wheels spot pause <name>
 ```
 
 - `wheels spot pause <name>`: Shut a session down, to start it later.
+
+## wheels spot resize
+
+```
+wheels spot resize <name> [<machine>] [--memory <size>] [--cpu <number>] [--restart]
+```
+
+- `wheels spot resize <name> [<machine>] [--memory <size>] [--cpu <number>] [--restart]`: Change a machine's memory and CPUs, from its next start or now.
 
 ## wheels spot expose
 

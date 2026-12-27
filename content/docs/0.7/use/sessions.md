@@ -103,15 +103,17 @@ web: my-server:20001 → web:80
 ```console
 $ wheels spot status demo
 demo  wheels-labs/sandbox:v0.0.3  kvm  running
-VM    STATE    SSH    ADDRESS    NAME
-main  running  ready  10.0.0.10  demo.alice.wheels.example.com
+VM    STATE    CPU  MEMORY  SSH    ADDRESS    NAME
+main  running  2    2Gi     ready  10.0.0.10  demo.alice.wheels.example.com
 To get in: wheels spot shell demo
        or: ssh demo
 ```
 
 `status` looks at every part of the session once: each machine on the server, whether a VM
 answers over SSH and has finished its first boot, and its name in the DNS. A session of
-containers shows `CONTAINER STATE EXEC`, and one with both shows `MACHINE KIND STATE READY`. Under
+containers shows `CONTAINER STATE CPU MEMORY EXEC`, and one with both shows `MACHINE KIND STATE CPU
+MEMORY READY`. `CPU` and `MEMORY` are what a machine runs with; one that gets
+[another size](#another-size) at its next start has a line that says so. Under
 the table come its [exposed ports](ports.md), its [repos](../spots/repos.md) and its
 [personas](../spots/personas.md), a line for each:
 
@@ -124,6 +126,47 @@ the table come its [exposed ports](ports.md), its [repos](../spots/repos.md) and
 It ends with **0 only when all of it is ready**. Otherwise it ends with 1 and says the one command
 that helps: `wheels spot start --name demo`, or that the session is paused. A machine whose name
 is missing in the DNS shows `(not in the DNS)`.
+
+## Another size
+
+A machine can get more or less memory, more or fewer CPUs, or both, and keeps its disk, files and
+address (since v0.7.0):
+
+```bash
+wheels spot resize demo --memory 12Gi --cpu 6          # asks whether to restart it now
+wheels spot resize shop db --memory 4Gi --restart      # db of the session shop, restarted without asking
+```
+
+```console
+$ wheels spot resize demo --memory 4Gi
+main of demo runs. Restart it now, to give it 2 CPUs and 4Gi? [y/N] n
+main of demo gets 2 CPUs and 4Gi at its next start. To restart it now: wheels spot resize demo main --cpu 2 --memory 4Gi --restart
+```
+
+A session can also be started with other sizes than its spot's, for each machine by its name:
+
+```bash
+wheels spot start sandbox --memory 4Gi --cpu 3                         # the only machine needs no name
+wheels spot start shop --memory db=12Gi --cpu db=6 --memory web=1Gi
+```
+
+- **The machine's name** may be left out when the session has one machine. With several,
+  `shop has 2 VMs; say which one: db, web`.
+- **What the spot's author set is the least it gets**, at start and in a resize, unless the spot
+  allows less with [`min`](../spots/machines.md#sizes): `db needs at least 4Gi of memory; 2Gi was
+  asked`. What the author left out has no minimum.
+- **A resized machine has its new size from its next start.** Without a restart it goes on with the
+  old one, and `spot status` says which size it gets and how to restart it. A restart shuts down
+  that machine alone, as a pause does.
+- **More memory is refused when it doesn't fit** on the server, and so are more CPUs than the server
+  has.
+- **The session keeps the size**, whatever its spot says; a later `start` keeps it. Starting a
+  session that's there with another size is refused, with the `spot resize` command that does it.
+- **A container** gets its limits the same way, at its next start, and isn't made again for them.
+
+> **Note:** in a session that has only containers, a new size that still waits for the next start
+> is lost if the session's state has to be [made again](state.md#when-the-state-is-lost): it's
+> kept only in the state.
 
 ## Pause
 

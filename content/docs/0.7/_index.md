@@ -19,10 +19,10 @@ Everything runs on your own Linux server with KVM. `wheels` itself is one progra
 which reaches the server over SSH. There's no cloud account, no agent to install on the server
 beyond a small network helper, and no service of ours that it calls.
 
-> **Note:** These pages describe Wheels v0.7, which isn't released yet: they follow what's merged
-> for it, and until then they're those of v0.6. Wheels is under construction: the file formats are
-> `wheels/draft`, with no promise of compatibility until `wheels/v1`. What's new in v0.6 is in the
-> [release notes](releases/v0.6.0.md).
+> **Note:** These pages describe Wheels v0.7, which isn't released yet: they follow its release
+> candidate. Wheels is under construction: the file formats are `wheels/draft`, with no promise of
+> compatibility until `wheels/v1`. What's new since v0.6 is in the
+> [release notes](releases/v0.7.0.md).
 
 ## Who these pages are for
 
@@ -50,7 +50,7 @@ on one Linux machine. Or step by step:
 
 - [Get started](get-started/_index.md): install, a first session, the concepts and a glossary.
 - [Use spots](use/_index.md): sessions, getting in, files, ports and their names, the internet,
-  networks and VPCs, the web UI,
+  networks and VPCs, the web UI, the state of sessions,
   the platform box, messages about room on the server, and troubleshooting.
 - [Run a server](servers/_index.md): requirements, setup, providers, `wheels-net`, capacity, DNS
   (Poweradmin or Cloudflare), the name service, certificates, the platform box's operations, upgrades, and the security model.

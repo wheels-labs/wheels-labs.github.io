@@ -201,8 +201,7 @@ server is still Linux: do the path above, with these changes on the Mac.
 
 ## Then a VM
 
-VMs need [OpenTofu](https://opentofu.org/docs/intro/install/) on your machine, as `tofu` in the
-`PATH`, and a server with virtualization switched on (`wheels doctor` said `libvirt ok`; the server
+VMs need a server with virtualization switched on (`wheels doctor` said `libvirt ok`; the server
 has `/dev/kvm`). Then:
 
 ```bash

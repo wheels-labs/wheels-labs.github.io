@@ -69,6 +69,10 @@ Its machines are:
 The first machine of a recipe is its **main machine**: the first VM, or the first container when
 there are no VMs. `wheels spot shell demo` opens it.
 
+What `wheels` remembers of a session, its **state**, is on your machine, or on the server for all
+your machines; a session's machines can also change size. See
+[The state of sessions](../use/state.md) and [Another size](../use/sessions.md#another-size).
+
 ## Server
 
 The **server** is your Linux machine with KVM, where sessions run. `wheels` reaches it over SSH,
@@ -81,7 +85,7 @@ A **provider** is what runs machines on the server:
 
 | Provider | Runs | With |
 |---|---|---|
-| `kvm` | VMs | libvirt and QEMU, made with OpenTofu from your machine |
+| `kvm` | VMs | libvirt and QEMU, made by `wheels` through libvirt over SSH |
 | `podman` | containers | rootless Podman, as your user on the server |
 
 A recipe with both `vms` and `containers` uses both: one session, one network. `wheels spot list`
@@ -112,9 +116,10 @@ On a fresh install, Wheels knows the official hub. `wheels hub add` registers mo
 
 ## Catalogue
 
-The **catalogue** is the page of the [web UI](../use/web-ui.md) that shows the spots of all your
-hubs as cards: what each one is, its machines and recipes, and your sessions of it, with a button
-to start one. On the command line, `wheels spot search` does the same.
+The **catalogue** is the spots of all your hubs, as the [web UI](../use/web-ui.md)'s **Spots**
+page shows them: a card for each, with its name, title and providers, and a search. A card opens
+the spot's page, with its details and the form that starts a session. On the command line,
+`wheels spot search` does the same.
 
 ## VPC
 

@@ -61,8 +61,9 @@ wheels vpc delete dev                        # refused while a session uses it
 - **A range you give** to `vpc create` may be that of another VPC of yours. You get a warning,
   because two such VPCs can't be connected. Ranges that aren't private, and the server's own
   [edge ranges](../servers/wheels-net.md#the-edge-ranges), are refused.
-- **`default`** is a VPC that every user has from the beginning, and can delete. It's used only
-  with `--vpc default`.
+- **`default`** is a VPC that every user has from the beginning, and can't be deleted (since
+  v0.7.0): `default: can't be deleted; every user has it`. It's used only with `--vpc default`, and
+  has [public subnets](#public-subnets) when the server has them on.
 - **`spot destroy` is refused** while another session is in the session's own VPC.
 - **Your VPCs are yours.** Other users of the server don't see them, and you can't start a session
   in theirs.
@@ -70,7 +71,8 @@ wheels vpc delete dev                        # refused while a session uses it
   each takes an address of the edge's join range, a `/24`. When none is left, `spot start` fails
   with `no free join addresses left`. Sessions that share a VPC take one together.
 
-`~/.config/wheels/vpcs.yaml` (mode `600`) remembers your VPCs and the server each was made on.
+`~/.config/wheels/vpcs.yaml` (mode `600`) remembers your VPCs and the server each was made on; with
+the [state on the server](state.md), it's there instead.
 `vpc list` compares it with the server: it takes in VPCs it finds on the server, and notes those
 missing there; `vpc create <name>` makes a missing one again with the same range.
 
@@ -103,6 +105,7 @@ recipes:
 wheels vpc create live --public                          # a VPC with public subnets
 wheels spot start deploy --vpc live                      # runner has an Elastic IP
 wheels spot start deploy --vpc live --public-ip target   # and target too
+wheels spot start sandbox --vpc default                  # default can have public subnets too
 wheels spot public-ip add deploy target                  # later, to a session that runs or is paused
 wheels spot public-ip remove deploy target               # and back
 ```
@@ -111,17 +114,26 @@ wheels spot public-ip remove deploy target               # and back
   `wheels net install --public-bridge <bridge> --public-range <first-last>`
   ([wheels-net](../servers/wheels-net.md#public-subnets)). Until then, `vpc create --public` is
   refused, and `wheels doctor` says they're off.
-- **Only with `--vpc`**, in a VPC made with `--public`. A session's own VPC never has public
-  subnets, and `default` is made without `--public`: a spot with `public: true` started without such a VPC is
-  refused before anything is made, with the hint
-  `--vpc with a VPC made with --public (wheels vpc create <name> --public)`. A VPC is made with
-  `--public` or without it, and stays so; `vpc list` then has a `PUBLIC` column.
+- **Only with `--vpc`**: `default`, or a VPC made with `--public`. A VPC of your own is made with
+  `--public` or without it, and stays so; `vpc list` says which, in a `PUBLIC` column. `default`
+  takes its address of the pool with its first public subnet or [endpoint](#endpoints), and gives
+  it back with the last. It has no public subnets while its range overlaps the server's network.
+- **Anywhere else a public subnet is private** (since v0.7.0): in a session's own VPC, in one made
+  without `--public`, or on a server with public subnets off. `spot start` says so in one line,
+  and gives no Elastic IP that the recipe asks for:
+
+  ```text
+  demo: main is private, without an Elastic IP for runner: the VPC has no public subnets; use --vpc default or a VPC made with --public
+  ```
+
+  So a spot can have a public subnet and still run anywhere. With `--public-ip`, which asks for
+  one by name, `start` refuses before anything is made.
 - **A VPC with `--public` mustn't overlap the server's network**: its range is refused when it does,
   and so is a `vpc connect` to a VPC whose range overlaps that network.
 - **An Elastic IP** is for a VM or container of a public subnet that asks for it, with
   `public_ip: true` in the recipe or `spot start --public-ip <machine>` (again for more machines;
   only for a new session). It's taken at `spot start` and given back at `spot destroy`. Each VPC
-  made with `--public` takes one more, for its router. When the pool is full, `spot start` says so
+  with public subnets takes one more, for its router. When the pool is full, `spot start` says so
   before it makes anything. The machine's [name](ports.md#their-names) points at it.
 - **`spot public-ip add` and `remove`** give one to a machine of a public subnet of a session that
   runs or is paused, or take it back; the machine's name follows. A machine outside a public
@@ -160,11 +172,11 @@ $ wheels spot expose shop web 8080 --endpoint --name shop
 192.168.50.152:8080 → web:8080 as shop-shop.wheels.example.com
 ```
 
-In a recipe it's `endpoint: true` in an entry of `expose`; `spot start` then needs `--vpc` with a VPC
-made with `--public`. `spot unexpose` takes it back, and `expose list` shows it.
+In a recipe it's `endpoint: true` in an entry of `expose`; `spot start` then needs `--vpc default` or
+a VPC made with `--public`. `spot unexpose` takes it back, and `expose list` shows it.
 
-- **It needs a public VPC.** `--endpoint` for a session of a VPC without public subnets is refused:
-  `an endpoint needs a public VPC`, and nothing is exposed.
+- **It needs a public VPC**, `default` or one made with `--public`. `--endpoint` for a session of
+  another VPC is refused: `an endpoint needs a public VPC`, and nothing is exposed.
 - **Ports of one machine share an endpoint** when they have the same `--name`. A name that
   another machine's port has, or one of a port exposed at the server, is refused.
 - **Not with `--web` or `--internet`**: `--endpoint goes with neither --web nor --internet`.

@@ -14,10 +14,10 @@ except `wheels serve` while you use the [web UI](../use/web-ui.md).
 |---|---|
 | Linux or macOS, on `amd64` or `arm64` | `wheels` itself; releases are built for all four |
 | `ssh` and `ssh-keygen` (OpenSSH) | everything: `wheels` reaches the server and the VMs with them |
-| [OpenTofu](https://opentofu.org/docs/intro/install/), as `tofu` in the `PATH` | sessions with VMs, on `kvm`; `wheels` says so when it's missing |
 | an SSH agent with your key | recommended: `wheels doctor` warns without one |
 
-Spots on `podman` alone don't use OpenTofu. Go and Node are only needed to build `wheels` from source.
+Nothing else: `wheels` makes VMs itself, through libvirt on the server (since v0.7.0; before, it
+needed OpenTofu). Go and Node are only needed to build `wheels` from source.
 What the server needs is in [Requirements](../servers/requirements.md).
 
 ## From a release

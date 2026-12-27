@@ -7,9 +7,11 @@ weight: 40
 | Word | Means |
 |---|---|
 | **add-on** | Something a spot `requires` inside its session, such as `argo-cd`; none is provided yet, so `start` refuses a spot that requires one. |
+| **backend** | Where the state of your sessions is: `local`, this machine, or `server`, your folder on the server; `state.backend`. |
 | **builder** | The VM image `wheels-labs/builder`, in which Ansible builds and container builds run. |
 | **capability** | A service a spot `needs` over the network, such as `git` or `registry`. Only `git` is provided, by the platform box; `start` refuses the others. |
-| **catalogue** | The web UI's page of spot cards, from all your hubs. |
+| **catalogue** | The spots of all your hubs, as cards on the web UI's Spots page. |
+| **client** | One of your machines that uses your sessions, with its own SSH key, known by its short host name. |
 | **cloudflared** | Cloudflare's tunnel program, in the platform box: your own tunnel, and quick tunnels. |
 | **config file** | `~/.config/wheels/config.yaml`: your server, domain, user, and optional DNS, certificates and platform size. |
 | **container** | A machine on Podman, in a session. |
@@ -24,9 +26,11 @@ weight: 40
 | **GitHub hub** | A hub that is a GitHub organization or user. |
 | **hub** | Where spots and images come from: an index, a GitHub organization, or a folder. |
 | **index hub** | A hub served as an `index.yaml` over HTTPS. |
+| **lock** | What one command holds on a session while it changes it; another is refused until it's given back. |
 | **login** | On the internet, Cloudflare Access in front of a port: only the e-mails of `--allow` get in. |
 | **machine** | A VM or a container of a session. |
 | **main machine** | A session's first VM, or its first container when it has no VMs. |
+| **min** | In a spot, the least `cpu` and `memory` that a user may give a machine, below the size the author wrote. |
 | **name service** | `wheels-names`, one domain that a group shares; not used by release builds of `wheels` yet. |
 | **official hub** | `official`, `https://wheels-labs.github.io/hub`, registered on a fresh install. |
 | **OpenBao** | The secret store in the platform box. |
@@ -38,8 +42,8 @@ weight: 40
 | **port name** | An exposed port's name in the DNS, `<service>-<session>.<domain>`, pointing at the server. |
 | **prebuilt** | An image whose versions are published ready in a registry, so they're downloaded and not built. |
 | **provider** | What runs machines: `kvm` for VMs, `podman` for containers. |
-| **public subnet** | A subnet with `public: true`, in a VPC made with `--public`, whose gateway is a bridge of the server, such as your home network. |
-| **public VPC** | A VPC made with `wheels vpc create <name> --public`, which can have public subnets and endpoints. |
+| **public subnet** | A subnet with `public: true`, in `default` or a VPC made with `--public`, whose gateway is a bridge of the server, such as your home network; private anywhere else. |
+| **public VPC** | `default`, on a server with public subnets on, or a VPC made with `wheels vpc create <name> --public`: one that can have public subnets and endpoints. |
 | **quick tunnel** | A tunnel with no account, at a `trycloudflare.com` address that changes at each start; for trying. |
 | **reader** | Who these pages are for: a user of spots, an operator of a server, or an author of spots. |
 | **recipe** | One way to run a spot: its machines, network and exposed ports. |
@@ -50,6 +54,7 @@ weight: 40
 | **session** | A running copy of a spot's recipe, with a name. |
 | **spot** | Something to learn or try, described by a `spot.yaml`. |
 | **spot file** | `spot.yaml`. |
+| **state** | What `wheels` remembers of a session: its spot, recipe, VPC, machines and sizes, ports; no secrets. |
 | **storage pool** | libvirt's pool `default` on the server, where VM images and disks are kept. |
 | **subnet** | A part of a session's network, a `/24`, with or without the internet, private or public. |
 | **tunnel** | Your own Cloudflare Tunnel, `wheels-<domain>`, run by the platform box, for ports on the internet. |

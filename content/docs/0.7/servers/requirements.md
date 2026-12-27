@@ -48,7 +48,7 @@ same parts.
 | sudo, systemd, iproute2 | `sudo`, `systemd`, `iproute2`, usually there | yes | yes |
 
 `wheels` calls no cloud-image tools on the server (no `cloud-localds`, `genisoimage` or
-`virt-customize`): OpenTofu on your machine makes each VM's cloud-init disk, through libvirt.
+`virt-customize`): it makes each VM's cloud-init disk itself, and sends it through libvirt.
 
 Check Podman's version after installing it, `podman version`: some releases of a distribution have
 an older one. `server-setup.sh` warns, and `wheels doctor` says so. Spots on `kvm` don't need it.
@@ -140,12 +140,11 @@ without a password, and nothing else:
 |---|---|
 | `wheels`, a [release](../get-started/install.md) for `linux` or `darwin`, `amd64` or `arm64` | everything |
 | `ssh` and `ssh-keygen` (OpenSSH), with your key in the SSH agent | reaching the server and the VMs |
-| [OpenTofu](https://opentofu.org/docs/intro/install/) as `tofu` in the `PATH`; tried with 1.13 | sessions on `kvm` only |
-| Internet access | VM images are downloaded by your machine and sent to the server; OpenTofu downloads the libvirt provider (`dmacvicar/libvirt` 0.9.8) the first time |
+| Internet access | VM images are downloaded by your machine and sent to the server |
 | `sshuttle`, optional | reaching the platform box's network; `wheels platform status` prints the command |
 | Go 1.27 and Node, only to build `wheels` from source | |
 
-`wheels` checks only that `tofu` is in the `PATH`, not its version.
+Since v0.7.0, OpenTofu isn't needed: `wheels` makes the VMs itself.
 
 ## What server-setup.sh does
 

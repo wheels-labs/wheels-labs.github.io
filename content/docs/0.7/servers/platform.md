@@ -114,6 +114,13 @@ its data.
 The box is off. `wheels platform start` brings it back, and opens OpenBao again: until then,
 commands that need a secret say `the platform holds your secrets: run wheels platform start`.
 
+## One machine's box
+
+**It belongs to one machine of yours**, the one that made it, also when your sessions'
+[state](../use/state.md) is on the server: what opens its OpenBao is only there. Your other machines can't
+start, pause or destroy it, can't use the secrets in it, can't start or destroy a session whose
+spot needs `git`, and can't change a port that the box serves (one with `--web` or `--internet`).
+
 ## Backups
 
 On the machine that manages the box, back up `~/.local/share/wheels/platform/`:

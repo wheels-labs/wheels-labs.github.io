@@ -49,6 +49,11 @@ wheels platform secrets move --to local|platform   # move them all
 The first `start` takes about 6 minutes: it downloads the box's image (about 1.2 GB), or builds it
 on the server when none fits, in 10 to 15 minutes.
 
+**It belongs to one machine of yours**, the one that made it, also when your sessions'
+[state](state.md) is on the server: what opens its OpenBao is only there. Your other machines can't
+start, pause or destroy it, can't use the secrets in it, can't start or destroy a session whose
+spot needs `git`, and can't change a port that the box serves (one with `--web` or `--internet`).
+
 ## Reaching it
 
 **From a session** whose spot has `needs: [git]`, use its names:
