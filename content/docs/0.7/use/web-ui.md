@@ -53,9 +53,9 @@ browser only. Nothing is stored or run on the server for them, and closing the p
 
 A spot's page has the **start form**: the name, with a suggested one filled in; the recipe, when
 the spot has more than one; the version; the VPC, its own or one of yours, with the public ones
-marked, and in a public VPC which machines get an [Elastic IP](networks.md#public-subnets); and a
-memory and a CPU field for each machine of the recipe, empty, with the spot's size as the hint
-and its `min` where the author wrote one. Only what you fill in is sent.
+marked, and in a public VPC which machines get an [Elastic IP](networks.md#public-subnets); and, folded
+under **Sizes**, a memory and a CPU field for each machine of the recipe, empty, with the spot's
+size as the hint and its `min` where the author wrote one. Only what you fill in is sent.
 
 Before **Start**, a summary says what will be made, machines, subnets, exposed ports and endpoints,
 with the memory entered, next to what the server has free, and marks what's short. What's refused

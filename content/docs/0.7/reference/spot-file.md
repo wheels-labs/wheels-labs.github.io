@@ -46,7 +46,7 @@ A recipe has `vms`, `containers` or both. Machine names are unique in a recipe, 
 | `vm` | text | required | `owner/name:vX.Y.Z`, or a relative folder `./…` or `../…` (not in a published spot) |
 | `cpu` | whole number, 1 or more | `2` | |
 | `memory` | size | `2Gi` | |
-| `min` | `{cpu, memory}` | none | the least that a user may give it, below `cpu` and `memory`; without it, those are the least. Since v0.7.0 |
+| `min` | `{cpu, memory}` | none | the least that a user may give it, below `cpu` and `memory`; without `min`, the `cpu` and `memory` written are the least, and one not written has none. Since v0.7.0 |
 | `disk` | size | the image's `size` | |
 | `ssh_key` | `true` or `false` | `true` | whether it gets the session's key, to log in to the others |
 | `subnet` | name | | required with `network`, not allowed without |

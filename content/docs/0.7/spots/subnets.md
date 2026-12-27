@@ -37,7 +37,8 @@ recipes:
   the server's network, such as the user's home network, when the session is in `default` or a VPC
   made with `--public`, on a server whose admin switched public subnets on. Anywhere else the
   subnet is private, and its machines get no Elastic IP: `start` says so in one line, and the spot
-  still runs (since v0.7.0; v0.6 refused it). `spot check` lists it as `subnet main (public)`.
+  still runs (since v0.7.0; v0.6 refused it). `spot check` lists it as
+  `subnet main (public only in a public VPC)`.
 - **`public_ip: true`** on a VM or container of a public subnet gives it an Elastic IP, an address
   of that network that it reaches and is reached at. On a machine of any other subnet, `spot check`
   says `only for a machine of a public subnet (public: true)`.
