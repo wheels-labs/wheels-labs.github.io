@@ -49,6 +49,7 @@ A recipe has `vms`, `containers` or both. Machine names are unique in a recipe, 
 | `disk` | size | the image's `size` | |
 | `ssh_key` | `true` or `false` | `true` | whether it gets the session's key, to log in to the others |
 | `subnet` | name | | required with `network`, not allowed without |
+| `public_ip` | `true` or `false` | `false` | an [Elastic IP](../use/networks.md#public-subnets); only in a subnet with `public: true` |
 | `files` | list of files | none | copied once, at the first start |
 
 ## A container
@@ -62,6 +63,7 @@ A recipe has `vms`, `containers` or both. Machine names are unique in a recipe, 
 | `cpu` | whole number | `1` | |
 | `memory` | size | `512Mi` | |
 | `subnet` | name | | as for VMs |
+| `public_ip` | `true` or `false` | `false` | as for VMs |
 | `files` | list of files | none | mounted read-only, at every start |
 
 Exactly one of `image` and `ctr`.
@@ -80,10 +82,12 @@ All files of a spot together: at most 10Mi.
 | Field | Type | Required | |
 |---|---|---|---|
 | `range` | text | no | a private IPv4 range from `/16` to `/24` (`10.`, `172.16-31.`, `192.168.`), with room for a `/24` per subnet. `10.0.0.0/16` otherwise |
-| `subnets` | map of subnets | yes | at least one, by name. A single subnet with the internet is refused: leave out `network` |
+| `subnets` | map of subnets | yes | at least one, by name. A single subnet with the internet, not public, is refused: leave out `network` |
 | `rules` | list of rules | no | |
 
-A subnet is `{}` (or empty), or `{internet: false}`. `internet` is `true` by default.
+A subnet is `{}` (or empty), or has `internet` (`true` by default) and `public` (`false` by
+default; `true` for a [public subnet](../use/networks.md#public-subnets), which needs `--vpc` with a
+VPC made with `--public`).
 
 ## A rule
 
@@ -122,6 +126,7 @@ Each repo has `files` or `app`, not both.
 | `internet` | boolean | `false` | on the internet too, through the platform box's tunnel; needs `allow` or `public` |
 | `allow` | list of e-mails | | with `internet`: who may log in |
 | `public` | boolean | `false` | with `internet`: anyone, with no login; not with `allow` |
+| `endpoint` | boolean | `false` | an [endpoint](../use/networks.md#endpoints) of its own; not with `web` or `internet`; needs `--vpc` with a VPC made with `--public`. Ports of one machine with the same `name` share it |
 
 ## A full example
 

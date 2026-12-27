@@ -1,6 +1,6 @@
 ---
 title: "wheels-net"
-description: "The network helper on the server: installing and updating it, what it installs and changes, its edge ranges, and removing it."
+description: "The network helper on the server: installing and updating it, what it installs and changes, its edge ranges, public subnets, and removing it."
 weight: 40
 ---
 
@@ -133,6 +133,64 @@ of web ports open with no port: `https://shop-demo.wheels.example.com`. The port
 - **`wheels net install` keeps** what's there. After a change, run it again; the URLs of a running
   session show the new port once it starts again.
 - A firewall on the server must let it through, as the exposed ports.
+
+## Public subnets
+
+Off by default. With them on, a subnet with `public: true`, in a VPC made with
+`wheels vpc create <name> --public`, has the network of a bridge of the server, such as `br0` on
+your home network, as its internet gateway. A VM or container of it with an Elastic IP has an
+address there, from a pool that you choose, and reaches that network and is reached from it, as if
+it were plugged into it; an endpoint leads that network to ports of one machine. Users find how in
+[Networks and VPCs](../use/networks.md#public-subnets). It's the admin's switch, for all the
+server's users:
+
+```bash
+wheels net install --public-bridge br0 --public-range 192.168.50.150-192.168.50.199
+wheels net install --public-bridge br0 --public-range 192.168.50.150-192.168.50.199 --public-gateway 192.168.50.1
+wheels net install --no-public      # off again
+```
+
+It's written as `public.bridge`, `public.range` and `public.gateway` in `/etc/wheels-net.conf`,
+and a later `wheels net install` keeps it. `--public-bridge` and `--public-range` go together,
+`--public-gateway` only with them, and none with `--no-public`. `wheels doctor` says whether
+they're on, with the bridge, the pool and how much of it is in use.
+
+- **The bridge** must be a bridge of the server, a Linux bridge or an Open vSwitch one, with an IPv4
+  address, whose network holds the pool and is private (`10.0.0.0/8`, `172.16.0.0/12` or
+  `192.168.0.0/16`), as a home network is. A bridge that isn't there, or a pool outside its network,
+  is refused before anything changes. `wheels-net` changes nothing of the bridge but for one port:
+  - on a **Linux bridge**, a pair of virtual interfaces, `wheels-pub1` on the bridge and `wheels-pub0`
+    on the Open vSwitch bridge `wheels-pub`, which OVN reaches through its `ovn-bridge-mappings` as
+    the network `wheels-public`;
+  - on an **Open vSwitch bridge**, the bridge itself is in `ovn-bridge-mappings` as
+    `wheels-public`, and `ovn-controller` adds its patch port to it while a VPC has public subnets.
+    Nothing else of the bridge changes, so it must forward as a switch (`fail_mode` standalone, or a
+    `NORMAL` flow). OVN's and `wheels`' own bridges (`br-int`, `wheels-pub`) aren't taken.
+
+  `--no-public`, another bridge and `wheels net uninstall` take away only that.
+- **The pool** is addresses of that network that nothing else uses: leave them out of your router's
+  DHCP. At most 1024. Each machine with an Elastic IP takes one while it has it, each endpoint one,
+  and each VPC made with `--public` one more, for its router, of all users together. When it's used
+  up, `spot start`, `spot public-ip add` and `spot expose --endpoint` say so before they change
+  anything.
+- **The gateway** is the home network's router, where a machine with an Elastic IP sends what isn't
+  on that network: the `via` of the server's default route through the bridge, or else
+  `--public-gateway`. Without either, `wheels net install` refuses, and says to give
+  `--public-gateway`.
+- **While a VPC has public subnets**, `--no-public`, another bridge and another pool are refused,
+  and nothing changes: delete those VPCs first.
+- **Over a newer `wheels-net`** on the server, which `wheels net install` keeps, these options are
+  refused: use the newer `wheels`, or `--force`.
+- **What goes through the bridge**: what a machine with an Elastic IP sends out of its VPC, with that
+  address, to the bridge's network, the server's address on it included, and to the internet and
+  the session's DNS server through the gateway, not through the edge; and what the bridge's network
+  sends to its Elastic IP, on any port, or to an endpoint's ports. The platform box, exposed ports
+  and `wheels`' own way in still go through the edge, and so does all else of the VPC.
+- **With Docker on the server**, its `br_netfilter` may filter what crosses the bridge: let the pool
+  through.
+
+> **Note:** a machine with an Elastic IP is a machine of your home network, with what that network
+> lets its machines do. Say so to the server's users.
 
 ## Removing it
 

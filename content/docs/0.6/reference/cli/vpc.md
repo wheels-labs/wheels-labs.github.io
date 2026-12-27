@@ -13,10 +13,10 @@ Each option is explained in [Options](../options.md#wheels-vpc).
 ## wheels vpc create
 
 ```
-wheels vpc create <name> [--range <cidr>]
+wheels vpc create <name> [--range <cidr>] [--public]
 ```
 
-- `wheels vpc create <name> [--range <cidr>]`: Create a VPC with a private range (default 10.0.0.0/16).
+- `wheels vpc create <name> [--range <cidr>] [--public]`: Create a VPC with a private range (default 10.0.0.0/16); --public: with public subnets, on the server's network.
 
 ## wheels vpc list
 

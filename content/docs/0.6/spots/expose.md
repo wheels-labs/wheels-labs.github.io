@@ -27,6 +27,7 @@ recipes:
 | `internet` | optional: `true` puts it [on the internet](../use/internet.md) too; it then needs `allow` or `public` |
 | `allow` | with `internet`: a list of e-mails that may log in |
 | `public` | with `internet`: `true` for anyone, with no login; not with `allow` |
+| `endpoint` | optional: `true` gives it an [endpoint](../use/networks.md#endpoints), an address of its own on the user's home network, at the same port; not with `web` or `internet`. `false` by default |
 
 The server chooses its own port for each, from its range (`20000-29999` by default), and `start`
 prints them:
@@ -49,7 +50,13 @@ expose:
 `wheels spot check` says what's wrong: `allow` or `public` without `internet` is
 `only allowed with internet: true`; `internet` without either is `needs allow, the e-mails that may
 log in, or public: true for anyone`; both is `must have allow or public: true, not both`; `web`
-other than `true`, `false` or `grpc` is `must be true, false or grpc`.
+other than `true`, `false` or `grpc` is `must be true, false or grpc`; `endpoint` with `web` or
+`internet` is `not together with web or internet`.
+
+A recipe with `endpoint: true` starts only with `--vpc` and a VPC made with `--public`; without one,
+`start` says `an endpoint needs a public VPC` before it makes anything. Ports of one machine with
+`endpoint: true` and the same `name` share their endpoint; `spot check` lists each as
+`shop: web:80, on an endpoint`.
 
 ## Think before you expose
 

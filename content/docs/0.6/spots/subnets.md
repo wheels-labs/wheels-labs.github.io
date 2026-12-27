@@ -1,6 +1,6 @@
 ---
 title: "Subnets and rules"
-description: "Dividing a session's network into subnets with or without the internet, rules between them, and the VPC's range."
+description: "Dividing a session's network into subnets with or without the internet, public subnets and Elastic IPs, rules between them, and the VPC's range."
 weight: 60
 ---
 
@@ -32,7 +32,25 @@ recipes:
   internet. They still reach your DNS server, and the [platform box](../use/platform.md).
 - **Every machine says its `subnet`** when the recipe has `network`, and none may say it without.
 - **One subnet with the internet** is the default: a `network` with only that is refused, with
-  `a single subnet with internet is the default; leave out network`.
+  `a single subnet with internet is the default; leave out network`. One public subnet is fine.
+- **`public: true`** makes a [public subnet](../use/networks.md#public-subnets), whose gateway is
+  the server's network, such as the user's home network. Such a recipe starts only with `--vpc` and a
+  VPC made with `--public`, on a server whose admin switched public subnets on. `spot check` lists
+  it as `subnet main (public)`.
+- **`public_ip: true`** on a VM or container of a public subnet gives it an Elastic IP, an address
+  of that network that it reaches and is reached at. On a machine of any other subnet, `spot check`
+  says `only for a machine of a public subnet (public: true)`.
+
+```yaml
+network:
+  subnets:
+    main: {public: true}
+vms:
+  - {name: runner, vm: wheels-labs/ubuntu-26.04:v1.0.0, subnet: main, public_ip: true}
+```
+
+A machine with an Elastic IP is a machine of the user's home network: say so in the spot's
+description.
 
 ## Rules
 

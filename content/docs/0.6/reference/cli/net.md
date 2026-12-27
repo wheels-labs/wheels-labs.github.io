@@ -14,9 +14,11 @@ Each option is explained in [Options](../options.md#wheels-net).
 
 ```
 wheels net install [--group <name>] [--edge-ranges <uplink,join[,services]>] [--force]
+wheels net install --public-bridge <bridge> --public-range <first-last> [--public-gateway <address>] | --no-public
 ```
 
 - `wheels net install [--group <name>] [--edge-ranges <uplink,join[,services]>] [--force]`: Install or update wheels-net on the server; --force: also over a newer one.
+- `wheels net install --public-bridge <bridge> --public-range <first-last> [--public-gateway <address>] | --no-public`: Switch public subnets on, on the server's bridge with a pool of its addresses and its gateway, or off.
 
 ## wheels net uninstall
 

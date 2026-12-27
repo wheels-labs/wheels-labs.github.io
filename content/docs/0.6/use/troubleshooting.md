@@ -103,6 +103,17 @@ The web UI's **Doctor** page shows the same.
 | `… doesn't resolve here (…); if the DNS has it, your router may refuse private addresses in public answers (DNS rebinding protection): …` | `wheels doctor` says it: allow your domain in the router's DNS rebinding protection, or use another DNS server |
 | `the name service isn't open yet: this release of wheels doesn't have it; use poweradmin` | `dns.provider: wheels` isn't in release builds; use [`poweradmin` or `cloudflare`](../servers/dns.md) |
 
+**Public subnets and endpoints**
+
+| Message | Do |
+|---|---|
+| `public subnets are off on this server; its admin switches them on with wheels net install --public-bridge <bridge> --public-range <first-last>` | ask the server's admin; see [wheels-net](../servers/wheels-net.md#public-subnets) |
+| `…, and the session needs --vpc with a VPC made with --public (wheels vpc create <name> --public)` | the spot has a public subnet or an endpoint: make such a VPC and start the session in it; see [Public subnets](networks.md#public-subnets) |
+| `…: an endpoint needs a public VPC …` | `--endpoint` is only for a session of a VPC made with `--public` |
+| `--public-ip …: an Elastic IP is only for a machine of a public subnet` | name a machine of a subnet with `public: true` |
+| `…: the server's pool of public addresses is full …` | free some: `spot public-ip remove`, `spot unexpose` of an endpoint, or `spot destroy` |
+| `…: overlaps …, the server's network for public subnets; give it another --range` | a VPC made with `--public` mustn't overlap the home network: give `vpc create` another `--range` |
+
 **After a failure**, the message ends with the command that continues, such as
 `To continue: wheels spot start --name demo`. Run it: every command can be repeated.
 
