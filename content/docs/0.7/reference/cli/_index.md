@@ -24,6 +24,7 @@ anywhere after the action, and a value follows after a space or `=` (`--name dem
 | [`net`](net.md) | install and manage the server's network helper |
 | [`vpc`](vpc.md) | create and manage virtual networks (VPCs) |
 | [`expose`](expose.md) | list the ports of the server that lead to sessions |
+| [`state`](state.md) | see and move the state of your sessions |
 | [`names`](names.md) | get names and certificates from a name service |
 | [`dns`](dns.md) | give wheels the token of your own DNS zone |
 

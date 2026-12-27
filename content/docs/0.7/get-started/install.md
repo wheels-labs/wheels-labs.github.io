@@ -14,10 +14,10 @@ except `wheels serve` while you use the [web UI](../use/web-ui.md).
 |---|---|
 | Linux or macOS, on `amd64` or `arm64` | `wheels` itself; releases are built for all four |
 | `ssh` and `ssh-keygen` (OpenSSH) | everything: `wheels` reaches the server and the VMs with them |
-| [OpenTofu](https://opentofu.org/docs/intro/install/), as `tofu` in the `PATH` | sessions with VMs, on `kvm`; `wheels` says so when it's missing |
 | an SSH agent with your key | recommended: `wheels doctor` warns without one |
 
-Spots on `podman` alone don't use OpenTofu. Go and Node are only needed to build `wheels` from source.
+Nothing else: `wheels` makes VMs itself, through libvirt on the server (since v0.7.0; before, it
+needed OpenTofu). Go and Node are only needed to build `wheels` from source.
 What the server needs is in [Requirements](../servers/requirements.md).
 
 ## From a release
@@ -32,7 +32,7 @@ v0.6.0 on, the archive also holds `server-setup.sh`, for
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS
-tar -xzf wheels_v0.6.0_linux_amd64.tar.gz
+tar -xzf wheels_v0.7.0_linux_amd64.tar.gz
 install -m 0755 wheels ~/.local/bin/wheels
 wheels version
 ```
@@ -68,8 +68,8 @@ to build the UI.
 
 ```console
 $ wheels version
-wheels v0.6.0, a release
-commit 10441883398b, 2026-12-27 00:47 UTC
+wheels v0.7.0, a release
+commit 82f6a7861bdd, 2026-12-27 14:30 UTC
 go1.27.1 linux/amd64
 ```
 

@@ -68,6 +68,13 @@ see. The machine sees the server's address, not the visitor's, so it can't filte
 - **Secrets** stay on your machine (`~/.config/wheels/config.yaml`, mode `600`, and
   `~/.local/share/wheels/`), or in the platform box's OpenBao. Never in a spot, an image or a
   session. Agent forwarding into sessions is off.
+- **The state of sessions**, with `state.backend: server`, is in your own folder on the server,
+  mode `700`, with no secrets: the users of the server can't read it. Each of your machines has
+  its own SSH key into the sessions' VMs, and `wheels state clients <session> --remove <client>`
+  shuts one out; its key to the server itself is yours to take off. See
+  [The state of sessions](../use/state.md).
+- **What a command acts on** carries the session's name, owner and ID as labels, and `wheels`
+  refuses a machine of that name that isn't the session's own.
 
 ## Containers are kept apart less than VMs
 

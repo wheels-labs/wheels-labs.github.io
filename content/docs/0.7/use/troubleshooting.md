@@ -50,7 +50,7 @@ the server it can't look at the rest of the server, so fix that first.
 | names of exposed ports | with `dns`, a warning: one exposed port's name, looked up on your machine, leads to the server | allow your domain in the router's DNS rebinding protection, or check `server.address` |
 | SSH agent | a warning only | plain `ssh` to sessions may need one |
 
-The web UI's **Doctor** page shows the same.
+The web UI's **Server** page, in its Admin view, shows the same.
 
 ## Messages, and what to do
 
@@ -67,7 +67,7 @@ The web UI's **Doctor** page shows the same.
 
 | Message | Do |
 |---|---|
-| `OpenTofu isn't installed: there's no tofu in the PATH; …` | [install OpenTofu](https://opentofu.org/docs/intro/install/); VMs need it |
+| `the server … has no virt-ssh-helper, which comes with libvirt; install libvirt there` | VMs are made through libvirt over SSH: install libvirt on the server; see [Requirements](../servers/requirements.md) |
 | `this wheels carries no wheels-net; build it with go generate ./... first` | a `wheels` built from source without `go generate ./...`; build it again |
 | `nothing is deleted, because there's nobody to ask; add --yes` | `destroy` ran without a terminal; add `--yes` if you mean it |
 
@@ -87,6 +87,13 @@ The web UI's **Doctor** page shows the same.
 | `web is a container, and only VMs have the credentials of personas` | `spot shell --as` is for VMs: give `--vm` |
 | `CI is off, so no workflow runs` | `platform: {ci: true}` in your settings, then `wheels platform start`; see [Workflows](../spots/ci.md) |
 | `CI runner … hasn't registered with Gitea yet`, or `isn't online` | in `platform status`: `wheels platform start` again |
+| `… shop has 2 VMs; say which one: db, web` | give the machine's name: `--memory db=4Gi`; see [Another size](sessions.md#another-size) |
+| `db needs at least 4Gi of memory; 2Gi was asked` | the spot's size is the least; ask for that or more |
+| `demo: is there already, and its main has …. To change that: wheels spot resize …` | a session that's there keeps its size: run the `spot resize` it names |
+| `demo: another wheels command is working on it (laptop, since …)` | wait for it, or `wheels state unlock demo`; see [The state of sessions](state.md) |
+| `demo: its VMs don't know this machine, desktop, yet …` | run the command it names on the machine it names |
+| `demo: its spot is a folder on laptop, and its files are needed; …` | run that start on the machine that has the folder |
+| `the wheels-net on my-server is older than this wheels and has no session IDs; …` | `wheels net install`; see [Upgrades](../servers/upgrades.md#to-v07-from-v06) |
 | `made before v0.4.0: destroy it and start it again` | an old session; see [Upgrades](../servers/upgrades.md) |
 | `wheels-net isn't installed on the server; run wheels net install` | the server has no VPCs yet; see [wheels-net](../servers/wheels-net.md) |
 
@@ -108,8 +115,11 @@ The web UI's **Doctor** page shows the same.
 | Message | Do |
 |---|---|
 | `public subnets are off on this server; its admin switches them on with wheels net install --public-bridge <bridge> --public-range <first-last>` | ask the server's admin; see [wheels-net](../servers/wheels-net.md#public-subnets) |
-| `…, and the session needs --vpc with a VPC made with --public (wheels vpc create <name> --public)` | the spot has a public subnet or an endpoint: make such a VPC and start the session in it; see [Public subnets](networks.md#public-subnets) |
-| `…: an endpoint needs a public VPC …` | `--endpoint` is only for a session of a VPC made with `--public` |
+| `demo: main is private, without an Elastic IP for runner: the VPC has no public subnets; use --vpc default or a VPC made with --public` | not an error: the session runs, with that subnet private. For it public, start it with `--vpc default` or a VPC made with `--public`; see [Public subnets](networks.md#public-subnets) |
+| `--public-ip …: an Elastic IP needs a public VPC: …` | `--public-ip` is only for a session of `default` or a VPC made with `--public` |
+| `… the range … of default overlaps …, the server's network; use a VPC made with --public and another --range` | your `default` can't be public on this server: make a VPC with `--public` and another `--range` |
+| `default: can't be deleted; every user has it` | since v0.7.0, `default` stays |
+| `…: an endpoint needs a public VPC …` | `--endpoint` is only for a session of `default` or a VPC made with `--public` |
 | `--public-ip …: an Elastic IP is only for a machine of a public subnet` | name a machine of a subnet with `public: true` |
 | `…: the server's pool of public addresses is full …` | free some: `spot public-ip remove`, `spot unexpose` of an endpoint, or `spot destroy` |
 | `…: overlaps …, the server's network for public subnets; give it another --range` | a VPC made with `--public` mustn't overlap the home network: give `vpc create` another `--range` |

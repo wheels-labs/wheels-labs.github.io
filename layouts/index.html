@@ -207,7 +207,15 @@
       <ul class="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
         <li class="min-w-0">
           <div class="text-sm font-medium text-foreground">Sessions on KVM and Podman</div>
-          <p class="mt-1 text-sm leading-relaxed text-muted-foreground">VMs and containers from one spot, in one session; pause to free memory, start again, destroy when done.</p>
+          <p class="mt-1 text-sm leading-relaxed text-muted-foreground">VMs and containers from one spot, in one session, made by Wheels itself through libvirt and Podman; pause to free memory, start again, destroy when done.</p>
+        </li>
+        <li class="min-w-0">
+          <div class="text-sm font-medium text-foreground">Machines that change size</div>
+          <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Start a session with more memory or CPUs than its spot, or resize a machine later; it keeps its disk, files and address.</p>
+        </li>
+        <li class="min-w-0">
+          <div class="text-sm font-medium text-foreground">Your sessions on all your machines</div>
+          <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Keep the sessions' state on the server, with a key for each of your machines and one command at a time on a session.</p>
         </li>
         <li class="min-w-0">
           <div class="text-sm font-medium text-foreground">Spots and recipes</div>
@@ -223,7 +231,7 @@
         </li>
         <li class="min-w-0">
           <div class="text-sm font-medium text-foreground">A web UI, alpha</div>
-          <p class="mt-1 text-sm leading-relaxed text-muted-foreground"><code class="{{ $code }}">wheels serve</code>: sessions with a terminal, the catalogue, VPCs, images, hubs and the platform box, on your machine.</p>
+          <p class="mt-1 text-sm leading-relaxed text-muted-foreground"><code class="{{ $code }}">wheels serve</code>: sessions in tabs with a terminal and live graphs, spots with a start form, VPCs, and an admin view of the server, images, hubs and the platform box, on your machine.</p>
         </li>
         <li class="min-w-0">
           <div class="text-sm font-medium text-foreground">The platform box</div>
@@ -265,14 +273,6 @@
       </div>
 
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
-        <div class="rounded-xl border border-border bg-card/70 p-6">
-          <div class="font-mono text-xs text-brand">v0.7.0</div>
-          <h3 class="mt-2 font-semibold text-foreground">Machines, simpler</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Machines made straight through libvirt, a session's state kept on the server for all your machines, and sessions that grow.
-          </p>
-        </div>
-
         <div class="rounded-xl border border-border bg-card/70 p-6">
           <div class="font-mono text-xs text-brand">v0.8.0</div>
           <h3 class="mt-2 font-semibold text-foreground">Delivery</h3>

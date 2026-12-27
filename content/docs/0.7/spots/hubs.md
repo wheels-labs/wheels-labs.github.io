@@ -78,9 +78,11 @@ wheels-labs/sandbox   v0.0.3   kvm, podman  A plain Linux machine, as a VM or a 
 
 ## The catalogue
 
-The web UI's **Catalogue** shows the same spots as cards: the title and description, its machines
-and recipes, whether it needs the platform, and the user's running sessions of it. It searches by
-text or hub, and **Start** opens the start form with the spot's first recipe chosen.
+The web UI's **Spots** page shows the same spots as cards, with their name, title and providers,
+a search and a hub filter (since v0.7.0 it's the catalogue too: `/catalogue` leads there). **Run**
+opens the spot's page, with its title and description, machines and recipes, and the start form
+with the first recipe chosen. A reference typed in the search, `owner/repo` or
+`owner/repo:version`, opens that spot's page even when no index lists it.
 
 So that a spot looks good there: a title that says what it is in one line, a description that says
 what to do with it, tags, and recipes with names that say what they are.

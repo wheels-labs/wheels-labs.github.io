@@ -1,7 +1,7 @@
 ---
 title: "wheels dns"
 description: "wheels dns: give wheels the token of your own DNS zone."
-weight: 130
+weight: 140
 ---
 
 > **Note:** `scripts/docs-cli` in the `wheels` repository writes this page from `wheels` itself. Change the command's usage there, not this page.

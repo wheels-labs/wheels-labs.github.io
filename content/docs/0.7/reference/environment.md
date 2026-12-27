@@ -12,7 +12,7 @@ a few variables that belong to other tools, and two of its own.
 | Variable | Used for |
 |---|---|
 | `HOME` | where the config file, caches and session data are (`~/.config/wheels`, `~/.cache/wheels`, `~/.local/share/wheels`). `XDG_CONFIG_HOME` and the like aren't used |
-| `PATH` | finding `ssh`, `ssh-keygen`, `ssh-add` and `tofu` |
+| `PATH` | finding `ssh`, `ssh-keygen` and `ssh-add` |
 | `SSH_AUTH_SOCK` | your SSH agent: `doctor` checks it, and `spot start` and `spot shell` lend a session's key to it when the platform box holds the key |
 | `XDG_RUNTIME_DIR` | where a temporary agent's socket is made; and `containers/auth.json` in it, for `--push` |
 | `REGISTRY_AUTH_FILE` | the registry login for `vm build --push` and `ctr build --push`, before the usual files |

@@ -136,8 +136,8 @@ of web ports open with no port: `https://shop-demo.wheels.example.com`. The port
 
 ## Public subnets
 
-Off by default. With them on, a subnet with `public: true`, in a VPC made with
-`wheels vpc create <name> --public`, has the network of a bridge of the server, such as `br0` on
+Off by default. With them on, a subnet with `public: true`, in a user's VPC `default` or one made
+with `wheels vpc create <name> --public`, has the network of a bridge of the server, such as `br0` on
 your home network, as its internet gateway. A VM or container of it with an Elastic IP has an
 address there, from a pool that you choose, and reaches that network and is reached from it, as if
 it were plugged into it; an endpoint leads that network to ports of one machine. Users find how in
@@ -170,7 +170,8 @@ they're on, with the bridge, the pool and how much of it is in use.
   `--no-public`, another bridge and `wheels net uninstall` take away only that.
 - **The pool** is addresses of that network that nothing else uses: leave them out of your router's
   DHCP. At most 1024. Each machine with an Elastic IP takes one while it has it, each endpoint one,
-  and each VPC made with `--public` one more, for its router, of all users together. When it's used
+  and each VPC made with `--public` one more, for its router, of all users together. A user's
+  `default` has one only while it has a public subnet or an endpoint. When it's used
   up, `spot start`, `spot public-ip add` and `spot expose --endpoint` say so before they change
   anything.
 - **The gateway** is the home network's router, where a machine with an Elastic IP sends what isn't
@@ -178,7 +179,8 @@ they're on, with the bridge, the pool and how much of it is in use.
   `--public-gateway`. Without either, `wheels net install` refuses, and says to give
   `--public-gateway`.
 - **While a VPC has public subnets**, `--no-public`, another bridge and another pool are refused,
-  and nothing changes: delete those VPCs first.
+  and nothing changes: delete those VPCs first, or in `default` the sessions with public subnets
+  or endpoints.
 - **Over a newer `wheels-net`** on the server, which `wheels net install` keeps, these options are
   refused: use the newer `wheels`, or `--force`.
 - **What goes through the bridge**: what a machine with an Elastic IP sends out of its VPC, with that

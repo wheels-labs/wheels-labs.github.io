@@ -53,7 +53,7 @@ log in, or public: true for anyone`; both is `must have allow or public: true, n
 other than `true`, `false` or `grpc` is `must be true, false or grpc`; `endpoint` with `web` or
 `internet` is `not together with web or internet`.
 
-A recipe with `endpoint: true` starts only with `--vpc` and a VPC made with `--public`; without one,
+A recipe with `endpoint: true` starts only with `--vpc default` or a VPC made with `--public`; without one,
 `start` says `an endpoint needs a public VPC` before it makes anything. Ports of one machine with
 `endpoint: true` and the same `name` share their endpoint; `spot check` lists each as
 `shop: web:80, on an endpoint`.

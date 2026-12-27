@@ -11,7 +11,7 @@ A provider runs a session's machines on the server. A recipe's `vms` run on `kvm
 |---|---|---|
 | Runs | VMs, with a kernel of their own | containers, sharing the server's kernel |
 | With | libvirt and QEMU | rootless Podman 5.7 or later, as your user |
-| Made by | OpenTofu on your machine, talking to libvirt over SSH | `podman` on the server, over SSH |
+| Made by | `wheels` itself, through libvirt's API over SSH | `podman` on the server, over SSH |
 | Start | about 20 seconds | about a second |
 | Defaults | 2 CPUs, 2 GiB, the image's disk size | 1 CPU, 512 MiB |
 | Getting in | `spot shell`, plain `ssh`, `scp` | `spot shell` only |
@@ -20,9 +20,10 @@ A provider runs a session's machines on the server. A recipe's `vms` run on `kvm
 
 ## kvm
 
-`wheels` runs OpenTofu on your machine. OpenTofu's libvirt provider reaches `qemu:///system` on the
-server through `ssh` and `virt-ssh-helper`, which comes with libvirt. That's why your user needs
-the group `libvirt`, and no `sudo`.
+`wheels` makes the VMs itself, through libvirt's API (since v0.7.0; OpenTofu made them before). It
+reaches `qemu:///system` on the server through `ssh` and `virt-ssh-helper`, which comes with
+libvirt. That's why your user needs the group `libvirt`, and no `sudo`. Nothing else is installed
+on your machine for it.
 
 For each session, it makes in libvirt:
 
@@ -36,8 +37,19 @@ The VMs are attached to Open vSwitch's `br-int`, where `wheels-net` gives each i
 session's VPC. VM images are kept in the same pool as `wheels-<image>_<owner>-<id>.qcow2`;
 `wheels vm list` shows them and `wheels vm remove` deletes an unused one.
 
-OpenTofu's plugins are downloaded once to `~/.cache/wheels/providers` on your machine. Each
-session's state is in its folder under `~/.local/share/wheels/sessions/`.
+- **What's on the server, by name, is the state.** A VM is defined after its disks, so one that's
+  there has them complete. A start makes what's missing and never changes a VM that's there, but
+  for a [new size](../use/sessions.md#another-size).
+- **Everything carries labels**: the session's name, its owner and its ID, in each VM's libvirt
+  metadata, as Podman labels on containers (`org.wheels.session`, `org.wheels.owner`,
+  `org.wheels.session-id`), and on the session's network in OVN. A command acts only on what's its
+  own: a start that finds a VM of that name made for another session refuses it. A VM made before
+  v0.7.0 is told by its network port, and gets its labels at its next start.
+- **What sessions share isn't theirs**: images and the network are put on the server once, and
+  destroying a session doesn't take them away.
+
+What each session is made from is in its [state](../use/state.md): on your machine, or on the
+server.
 
 ## podman
 

@@ -8,6 +8,11 @@ With CI on, **a push to a session's [repo](repos.md) runs its workflows**, `.git
 written as for GitHub Actions. The platform box's Gitea runs them, with one runner of its own; the
 logs are on Gitea's pages.
 
+> **Note:** to see it work first, start the official spot `go`, `wheels-labs/go`: a small Go web
+> app in a repo of the session, with tests, a `Dockerfile` and `.gitea/workflows/ci.yaml`, and a
+> persona `dev` who may push. Its README is a short tutorial: change the app, push, see CI with
+> `wheels spot ci <session> go`, and run the image it built.
+
 ```mermaid
 flowchart LR
   vm["A VM of the session"] -- "git push" --> gitea

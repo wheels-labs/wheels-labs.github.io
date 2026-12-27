@@ -1,6 +1,6 @@
 ---
 title: "The web UI"
-description: "wheels serve: sessions, the catalogue, VPCs, images, hubs, the platform and the doctor in a browser, with a terminal."
+description: "wheels serve: sessions in tabs with live graphs, spots and the start form, VPCs, and an admin view of the server, images, hubs and the platform, in a browser, with a terminal."
 weight: 60
 ---
 
@@ -14,24 +14,66 @@ http://127.0.0.1:7240/?token=3q2-…
 
 Open the address it prints. `--listen 127.0.0.1:8080` takes another port. Ctrl-C stops it.
 
-> **Note:** the web UI is an **alpha**: every page says so, with the version of `wheels`. Its
-> pages and their look will change.
+> **Note:** the web UI is an **alpha**: every page's footer says so, with the version of `wheels`.
+> Its pages and their look will change.
 
 ## Pages
 
-| Page | What you do there |
-|---|---|
-| **Sessions** | your sessions with their state; a session's page has its machines, a terminal into each, its subnets and rules, its connections to and from other sessions, and its exposed ports. Pause, start again, destroy |
-| **Catalogue** | the spots of your hubs as cards: what each is, its machines and recipes, whether it needs the platform, and your sessions of it. Search by text or hub; **Start** opens the start form with the first recipe chosen |
-| **Spots** | the same spots as a table, with a spot's details; **Start** offers the recipe when a spot has several |
-| **VPCs** | each VPC with its range, sessions and connections; create one, delete one; whether `wheels-net` is on the server |
-| **Images** | VM and container images on the server, and who uses them; check, build, push |
-| **Hubs** | add, update, check and remove hubs; write a hub's `index.yaml` |
-| **Platform** | the platform box: status, start, pause, destroy, its credentials, and where your secrets are, with moving them |
-| **Jobs** | what's running and what ran, with its output |
-| **Doctor** | what `wheels doctor` says, with the checks of names together: your DNS or the name service, and the tunnel |
+The header has a **User | Admin** switch at its right, which the browser remembers. Anyone can
+switch: `wheels serve` has no users yet.
 
-On a session's page you can connect one of its subnets to another session's (one way, a port or a
+| View | Page | What you do there |
+|---|---|---|
+| User | **Sessions** | your sessions, with their spot, provider and state; a session's page in tabs |
+| User | **Spots** | the [catalogue](../spots/hubs.md#the-catalogue): the spots of your hubs as cards, with a search and a hub filter. **Run** opens a spot's page, with its details and the start form. `/catalogue` leads here |
+| User | **VPCs** | each VPC with its range and whether it's public; create one, delete one; a VPC's page in tabs |
+| both | **Jobs** | what's running and what ran, with its output |
+| Admin | **Server** | the server's live graphs, and what `wheels doctor` says, with the checks of names together; `/doctor` leads here |
+| Admin | **Images** | VM and container images on the server, and who uses them; check, build, push |
+| Admin | **Hubs** | add, update and remove hubs; write a hub's `index.yaml`; **Check a spot**, by reference |
+| Admin | **Platform** | the platform box: status, start, pause, destroy, its credentials, and where your secrets are, with moving them |
+
+### A session's page
+
+Its tabs each have an address of their own, such as `/sessions/demo/network`, so a link opens one:
+
+| Tab | |
+|---|---|
+| **Summary** | the default: its status, and a terminal into each machine. Pause, start again, destroy |
+| **Machines** | each machine with its CPUs and memory, and those it gets at its next start when they differ; a form for each that [resizes](sessions.md#another-size) it, with a box to restart a running one now |
+| **Network** | its subnets and rules, its VPC, its connections to and from other sessions, its exposed ports, endpoints and Elastic IPs |
+| **Code** | only for a session whose spot needs `git`: [its repos](#a-sessions-repos), their CI runs, and its personas |
+| **Resources** | live graphs of each machine's CPU, memory, disk and network |
+
+**The graphs** read every 5 seconds over SSH while the page is open (libvirt for VMs, Podman for
+containers, the server's own counters for the server), and keep the last 15 minutes in the
+browser only. Nothing is stored or run on the server for them, and closing the page stops them.
+
+### Starting a session
+
+A spot's page has the **start form**: the name, with a suggested one filled in; the recipe, when
+the spot has more than one; the version; the VPC, its own or one of yours, with the public ones
+marked, and in a public VPC which machines get an [Elastic IP](networks.md#public-subnets); and, folded
+under **Sizes**, a memory and a CPU field for each machine of the recipe, empty, with the spot's
+size as the hint and its `min` where the author wrote one. Only what you fill in is sent.
+
+Before **Start**, a summary says what will be made, machines, subnets, exposed ports and endpoints,
+with the memory entered, next to what the server has free, and marks what's short. What's refused
+is said in the CLI's words.
+
+To start a spot that no index lists, type its reference, `owner/repo` or `owner/repo:version`, in
+the Spots search and press Enter: its page opens with the form. Folders are for authors, on the
+command line: `wheels spot start ./my-spot`, `wheels spot check ./my-spot`.
+
+### A VPC's page
+
+`/vpcs/<name>` has the tabs **Summary** (its range, whether it's public, its note, and its
+actions), **Subnets** (each with its range, public or private, and its sessions), **Sessions**
+(with their machines' private addresses and Elastic IPs), **Connections** (from, to and ports, to
+add and remove) and, for a public VPC, **Public** (its router's address of the pool, the Elastic
+IPs and the endpoints of its machines).
+
+On a session's Network tab you can connect one of its subnets to another session's (one way, a port or a
 range, TCP or UDP), disconnect, expose a machine's port and unexpose it. An exposed web port (80,
 443, 3000, 5000, 8000, 8080, 8443, 8888) is a link.
 
@@ -63,7 +105,7 @@ nothing of where they came from (`noreferrer`).
 
 ### A session's repos
 
-When its spot needs `git`, a session's page shows **its [repos](../spots/repos.md)**, each with:
+When its spot needs `git`, a session's **Code** tab shows **its [repos](../spots/repos.md)**, each with:
 
 - its address, to copy, and a link to it in Gitea;
 - its last commit;
@@ -78,8 +120,7 @@ named, as deleted too, with the command that keeps them: `wheels spot repos expo
 <folder>`. When Gitea can't be asked, the dialog says so.
 
 Destroying a session or deleting a VPC asks you to type its name. What's refused is said in the
-same words as on the command line. A hub whose `index.yaml` is older than this `wheels` lists no
-recipes: the start form then has a field for the recipe's name.
+same words as on the command line.
 
 ## How it's kept safe
 

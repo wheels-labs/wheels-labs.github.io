@@ -1,7 +1,7 @@
 ---
 title: "wheels names"
 description: "wheels names: get names and certificates from a name service."
-weight: 120
+weight: 130
 ---
 
 > **Note:** `scripts/docs-cli` in the `wheels` repository writes this page from `wheels` itself. Change the command's usage there, not this page.

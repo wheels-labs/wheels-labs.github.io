@@ -35,6 +35,11 @@ dns:
     zone: apps.example.net
     token: "..."
 
+# Optional. Where wheels remembers your sessions: local, this machine, is the default; server is
+# your folder on the server, for all your machines.
+state:
+  backend: local
+
 # Optional. Only the platform box uses it.
 certificates:
   email: you@example.com
@@ -74,6 +79,7 @@ Hubs aren't in this file: see `wheels hub add` and [the hub files](hub-files.md)
 | `dns.tunnel.account` | with `dns.tunnel` | the ID of your Cloudflare account: 32 letters `a` to `f` and digits |
 | `dns.tunnel.zone` | with `dns.tunnel` | a zone of yours at Cloudflare for the names on the internet, not `domain` |
 | `dns.tunnel.token` | no | a Cloudflare API token for the tunnel, Access and that zone; see [On the internet](../use/internet.md#your-own-tunnel). Can be moved into the platform box |
+| `state.backend` | no | where the [state of your sessions](../use/state.md) is: `local`, this machine, by default, or `server`, your folder on the server, for all your machines. Anything else is refused with `state.backend: must be local or server`. `wheels state move` changes it, with the sessions |
 | `certificates.email` | with `certificates` | an email address, for Let's Encrypt |
 | `certificates.cloudflare_token` | with `certificates` and `poweradmin`; not needed with `wheels` | a Cloudflare API token that may edit the DNS of the domain's zone, and nothing else. Can be moved into the platform box. Refused with `dns.provider: cloudflare` |
 | `capabilities.git.provider` | no | `builtin`, the platform box's Gitea, which needs `certificates`. Without `capabilities`, `git` is `builtin` when there's `certificates`; `capabilities: {}` gives none |
