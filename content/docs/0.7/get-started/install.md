@@ -32,7 +32,7 @@ v0.6.0 on, the archive also holds `server-setup.sh`, for
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS
-tar -xzf wheels_v0.6.0_linux_amd64.tar.gz
+tar -xzf wheels_v0.7.0_linux_amd64.tar.gz
 install -m 0755 wheels ~/.local/bin/wheels
 wheels version
 ```
@@ -68,9 +68,9 @@ to build the UI.
 
 ```console
 $ wheels version
-wheels v0.6.0, a release
-commit 10441883398b, 2026-12-27 00:47 UTC
-go1.27.1 linux/amd64
+wheels v0.7.0, a release
+commit 0123456789ab, 2026-12-27 12:00 UTC
+go1.27.5 linux/amd64
 ```
 
 `wheels --version` is the same. A build that isn't a release says `a development build, not a
