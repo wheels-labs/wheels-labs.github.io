@@ -6,7 +6,7 @@ weight: 60
 
 | Version | |
 |---|---|
-| [v0.7.0](v0.7.0.md) | Machines, simpler: VMs through libvirt without OpenTofu, the state of sessions on the server, machines that change size, a public `default`, and a new web UI. Not released yet |
+| [v0.7.0](v0.7.0.md) | Machines, simpler: VMs through libvirt without OpenTofu, the state of sessions on the server, machines that change size, a public `default`, and a new web UI |
 | [v0.6.0](v0.6.0.md) | Code in sessions: personas, CI in the platform box, the repos in the web UI; public subnets, Elastic IPs and endpoints |
 | [v0.5.0](v0.5.0.md) | Names and HTTPS: names for exposed ports, web ports over HTTPS, your own zone at Cloudflare, ports on the internet; git for sessions |
 | [v0.4.1](v0.4.1.md) | Fixes of `wheels net install` and `server.network` |
