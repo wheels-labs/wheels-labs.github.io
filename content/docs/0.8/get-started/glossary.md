@@ -13,6 +13,8 @@ weight: 40
 | **catalogue** | The spots of all your hubs, as cards on the web UI's Spots page. |
 | **client** | One of your machines that uses your sessions, with its own SSH key, known by its short host name. |
 | **cloudflared** | Cloudflare's tunnel program, in the platform box: your own tunnel, and quick tunnels. |
+| **cluster** | A session's own Kubernetes cluster, made on its VMs by a strategy, from the spot's `kubernetes:`. See [Kubernetes](../use/kubernetes.md). |
+| **CNI** | A cluster's pod network. kubeadm's is the spot's choice, `flannel`, `calico` or `cilium`; k3s and kind bring their own. |
 | **config file** | `~/.config/wheels/config.yaml`: your server, domain, user, and optional DNS, certificates and platform size. |
 | **container** | A machine on Podman, in a session. |
 | **container image** | An image for a container: an outside image pinned by digest (`image`), or a Wheels one from a `ctr-*` folder (`ctr`). |
@@ -26,6 +28,8 @@ weight: 40
 | **GitHub hub** | A hub that is a GitHub organization or user. |
 | **hub** | Where spots and images come from: an index, a GitHub organization, or a folder. |
 | **index hub** | A hub served as an `index.yaml` over HTTPS. |
+| **kubeconfig** | The file that `kubectl` reads to reach a cluster, with its admin's key: `wheels spot kubeconfig <session>` prints one for your machine. |
+| **load balancer** | An address that a cluster's Service of type `LoadBalancer` gets from the session: `.200` to `.249` of its subnet, or one of the server's pool in a public subnet. |
 | **lock** | What one command holds on a session while it changes it; another is refused until it's given back. |
 | **login** | On the internet, Cloudflare Access in front of a port: only the e-mails of `--allow` get in. |
 | **machine** | A VM or a container of a session. |
@@ -56,6 +60,7 @@ weight: 40
 | **spot file** | `spot.yaml`. |
 | **state** | What `wheels` remembers of a session: its spot, recipe, VPC, machines and sizes, ports; no secrets. |
 | **storage pool** | libvirt's pool `default` on the server, where VM images and disks are kept. |
+| **strategy** | How a cluster is made: `k3s`, `kind` or `kubeadm`. A spot lists those it allows, the first is the default, and `spot start --k8s` takes another. |
 | **subnet** | A part of a session's network, a `/24`, with or without the internet, private or public. |
 | **tunnel** | Your own Cloudflare Tunnel, `wheels-<domain>`, run by the platform box, for ports on the internet. |
 | **VM** | A virtual machine on KVM, in a session. |

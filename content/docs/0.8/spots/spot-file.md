@@ -46,6 +46,7 @@ flowchart TD
 | `spec.description` | optional, any length |
 | `spec.tags` | optional words to search by: lowercase letters, digits and dashes |
 | `spec.recipes` | one or more [recipes](recipes.md), each with its [machines](machines.md) |
+| `spec.kubernetes` | optional: a [Kubernetes cluster](../use/kubernetes.md#in-your-own-spot) on the recipe's VMs, and the strategies that can make it |
 | `spec.needs`, `spec.requires` | optional: services and add-ons the spot needs; see below |
 
 A spot names its images and nothing about where it runs: no addresses, no server, no secrets, no

@@ -19,6 +19,8 @@ without its value prints the group's usage and ends with 2. Only `--public-ip`, 
 | `spot start` | `--public-ip <machine>` | an [Elastic IP](../use/networks.md#public-subnets) for that machine of a public subnet; again for more; only for a new session |
 | `spot start` | `--memory [<machine>=]<size>` | that machine's memory, such as `db=12Gi`, in place of the spot's; once for each machine. The machine's name may be left out when the recipe has one machine. Not below the spot's size, or its `min`. For a session that's there already, only its size: [`spot resize`](../use/sessions.md#another-size) changes it |
 | `spot start` | `--cpu [<machine>=]<number>` | the same, for its CPUs |
+| `spot start` | `--k8s <strategy>` | another of the spot's [strategies](../use/kubernetes.md#start-a-cluster) for its cluster, such as `kind`; only for a new session, or the one it has |
+| `spot start` | `--public-addresses <number>` | how many addresses of the server's pool the cluster's Services of type LoadBalancer get, from 1 to 10, in a [public subnet](../use/kubernetes.md#private-or-public); only for a new session |
 | `spot start` | `--yes` | don't ask before the recipe puts ports on the internet; without a terminal, needed for that |
 | `spot check` | `--recipe <name>`, `--on <name>` | check one recipe |
 | `spot search` | `--runs-on <provider>` | only spots with a recipe on `kvm` or `podman` |

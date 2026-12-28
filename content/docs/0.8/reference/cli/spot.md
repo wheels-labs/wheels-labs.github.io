@@ -21,12 +21,12 @@ wheels spot check <spot> [--recipe <name>]
 ## wheels spot start
 
 ```
-wheels spot start <spot or folder> [--recipe <name>] [--name <name>] [--vpc <name>] [--public-ip <machine>]... [--yes]
+wheels spot start <spot or folder> [--recipe <name>] [--name <name>] [--vpc <name>] [--public-ip <machine>]... [--k8s <strategy>] [--public-addresses <number>] [--yes]
 wheels spot start <spot or folder> [--memory [<machine>=]<size>] [--cpu [<machine>=]<number>]
 wheels spot start --name <name>
 ```
 
-- `wheels spot start <spot or folder> [--recipe <name>] [--name <name>] [--vpc <name>] [--public-ip <machine>]... [--yes]`: Start a session of a spot or folder, such as sandbox or ./folder; --public-ip: an Elastic IP for a machine of a public subnet.
+- `wheels spot start <spot or folder> [--recipe <name>] [--name <name>] [--vpc <name>] [--public-ip <machine>]... [--k8s <strategy>] [--public-addresses <number>] [--yes]`: Start a session of a spot or folder, such as sandbox or ./folder; --public-ip: an Elastic IP for a machine of a public subnet; --k8s: another of the spot's ways to make its cluster, such as kind; --public-addresses: how many addresses on the server's network the cluster's Services get, in a public subnet.
 - `wheels spot start <spot or folder> [--memory [<machine>=]<size>] [--cpu [<machine>=]<number>]`: Start it with other sizes, once for each machine.
 - `wheels spot start --name <name>`: Continue a session.
 
@@ -61,6 +61,14 @@ wheels spot shell <name> [--vm <vm> | --container <container>] [--as <persona>]
 ```
 
 - `wheels spot shell <name> [--vm <vm> | --container <container>] [--as <persona>]`: Open a shell in a session; --as makes git one of its personas.
+
+## wheels spot kubeconfig
+
+```
+wheels spot kubeconfig <name>
+```
+
+- `wheels spot kubeconfig <name>`: Print the kubeconfig of a session's cluster, for kubectl on your machine.
 
 ## wheels spot key
 

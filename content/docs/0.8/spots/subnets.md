@@ -39,6 +39,9 @@ recipes:
   subnet is private, and its machines get no Elastic IP: `start` says so in one line, and the spot
   still runs (since v0.7.0; v0.6 refused it). `spot check` lists it as
   `subnet main (public only in a public VPC)`.
+- **The subnet of a cluster's control plane VM** keeps `.200` to `.250` for the
+  [cluster's](../use/kubernetes.md#give-a-service-an-address) load balancers and API, so it has room
+  for 190 machines (since v0.8.0).
 - **`public_ip: true`** on a VM or container of a public subnet gives it an Elastic IP, an address
   of that network that it reaches and is reached at. On a machine of any other subnet, `spot check`
   says `only for a machine of a public subnet (public: true)`.

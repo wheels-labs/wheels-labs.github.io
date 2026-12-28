@@ -24,8 +24,34 @@ digit. **Sizes** are `<number>Mi` or `<number>Gi`. **Versions** are `vMAJOR.MINO
 | `spec.needs` | list | no | services: `git`, `registry`, `s3`, `email`, `database`, `secrets`. Only `git` is provided: the platform box's Gitea, for VMs |
 | `spec.repos` | list of repos | no | repos made in the session's organization at its first start; needs `git` in `needs`. See [Repos](../spots/repos.md) |
 | `spec.personas` | list of personas | no | users of the session in Gitea, to act as; needs `git` in `needs`. See [Personas](../spots/personas.md) |
+| `spec.kubernetes` | kubernetes | no | a Kubernetes cluster on the recipe's VMs; see [below](#kubernetes). Since v0.8.0 |
 | `spec.requires` | map | no | add-ons by where they go: `kubernetes: [argo-cd, argo-rollouts, cloudnative-pg, observability]`. None is provided yet |
 | `spec.recipes` | map of recipes | yes | at least one, by name; the first is the default |
+
+## kubernetes
+
+See [Kubernetes](../use/kubernetes.md) for what a cluster is and does.
+
+| Field | Type | Required | |
+|---|---|---|---|
+| `strategies` | map | yes | at least one of `k3s`, `kind` and `kubeadm`, each with the VMs it uses; the first is the default, and `spot start --k8s` takes another |
+| `strategies.k3s.nodes` | list of names | yes | VMs: the first runs the k3s server, the others join it as agents |
+| `strategies.kind.nodes` | list of names | yes | exactly one VM, which runs Docker and the cluster |
+| `strategies.kubeadm.control` | list of names | yes | exactly one VM, the control plane |
+| `strategies.kubeadm.workers` | list of names | yes | at least one VM; they run the pods |
+| `strategies.kubeadm.cni` | text | yes | `flannel`, `calico` or `cilium` |
+| `version` | text | no | a Kubernetes minor such as `1.35`; by default the one of the `wheels` release, 1.37 in v0.8.0. `start` refuses one the chosen strategy doesn't have |
+| `public_addresses` | whole number, 1 to 10 | no | how many addresses of the server's pool the cluster's Services of type LoadBalancer get in a public subnet; 1 by default. The API takes one more. `spot start --public-addresses` overrides it |
+
+Each node is a VM of **every** recipe, as any recipe can be started with any strategy, and a strategy
+names each VM once. A VM that the chosen strategy doesn't name isn't made, nor its
+exposed ports. With a cluster, no recipe may have a VM called `api`. `spot check` says, for example:
+
+```text
+spot.yaml:8: spec.kubernetes.strategies.kubeadm.cni: is required
+spot.yaml:9: spec.kubernetes.strategies.kind.nodes[0]: db is a container in the recipe kvm, and a cluster's nodes are VMs
+spot.yaml:15: spec.kubernetes.strategies.k3d: unknown; known: k3s, kind, kubeadm
+```
 
 ## A recipe
 

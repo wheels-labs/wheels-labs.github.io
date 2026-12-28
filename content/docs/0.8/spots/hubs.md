@@ -79,7 +79,8 @@ wheels-labs/sandbox   v0.0.3   kvm, podman  A plain Linux machine, as a VM or a 
 ## The catalogue
 
 The web UI's **Spots** page shows the same spots as cards, with their name, title and providers,
-a search and a hub filter (since v0.7.0 it's the catalogue too: `/catalogue` leads there). **Run**
+and their tags at the bottom, with a search and filters by hub and by kind, VM or container (since
+v0.7.0 it's the catalogue too: `/catalogue` leads there). **Run**
 opens the spot's page, with its title and description, machines and recipes, and the start form
 with the first recipe chosen. A reference typed in the search, `owner/repo` or
 `owner/repo:version`, opens that spot's page even when no index lists it.
@@ -101,6 +102,7 @@ It reads the organization's tagged `spot-*`, `vm-*` and `ctr-*` repositories, an
 titles, descriptions, tags, providers, recipes and versions, keyed by `owner/name`, with no
 addresses. Serve the file over HTTPS, such as with GitHub Pages, and users add its folder's
 address: `wheels hub add acme https://acme.github.io/hub`. The official hub is made this way. The
-web UI's **Hubs** page can write one too.
+web UI's **Tools** page can write one too, and its Admin view's **Hubs** page checks the hubs'
+spots, in its **Check** tab.
 
 The file's format is in [the hub files](../reference/hub-files.md).

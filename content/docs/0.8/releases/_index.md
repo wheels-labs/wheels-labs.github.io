@@ -6,6 +6,7 @@ weight: 60
 
 | Version | |
 |---|---|
+| [v0.8.0](v0.8.0.md) | Kubernetes: a session's own cluster by k3s, kind or kubeadm, Services with addresses and names, `kubectl` from your machine, one SSH connection, and a Cluster tab in the web UI. Not released yet |
 | [v0.7.0](v0.7.0.md) | Machines, simpler: VMs through libvirt without OpenTofu, the state of sessions on the server, machines that change size, a public `default`, and a new web UI |
 | [v0.6.0](v0.6.0.md) | Code in sessions: personas, CI in the platform box, the repos in the web UI; public subnets, Elastic IPs and endpoints |
 | [v0.5.0](v0.5.0.md) | Names and HTTPS: names for exposed ports, web ports over HTTPS, your own zone at Cloudflare, ports on the internet; git for sessions |
@@ -13,5 +14,5 @@ weight: 60
 | [v0.4.0](v0.4.0.md) | Networks: VPCs, subnets, exposed ports, connections between sessions, and the web UI |
 
 Releases are on the [releases page](https://github.com/wheels-labs/wheels/releases) of the
-`wheels` repository. A fix (`v0.7.1`) changes no format. Going from one version to another is in
+`wheels` repository. A fix (`v0.8.1`) changes no format. Going from one version to another is in
 [Upgrades](../servers/upgrades.md).
