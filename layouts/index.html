@@ -198,16 +198,20 @@
         <span class="inline-flex shrink-0 whitespace-nowrap items-center rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
           Built · {{ $release }}
         </span>
-        <h3 class="min-w-0 text-lg font-semibold text-foreground">Isolated sandboxes on your own server, with code, CI and names</h3>
+        <h3 class="min-w-0 text-lg font-semibold text-foreground">Isolated sandboxes on your own server, with code, CI, names and Kubernetes</h3>
       </div>
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-        Today Wheels starts sessions of a spot on a Linux server you own—VMs on KVM and containers on rootless Podman, each session in a network of its own, its code in git with CI, its web ports under a name with a real certificate.
+        Today Wheels starts sessions of a spot on a Linux server you own—VMs on KVM and containers on rootless Podman, each session in a network of its own, its code in git with CI, its web ports under a name with a real certificate, and a Kubernetes cluster when its spot has one.
       </p>
 
       <ul class="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
         <li class="min-w-0">
           <div class="text-sm font-medium text-foreground">Sessions on KVM and Podman</div>
           <p class="mt-1 text-sm leading-relaxed text-muted-foreground">VMs and containers from one spot, in one session, made by Wheels itself through libvirt and Podman; pause to free memory, start again, destroy when done.</p>
+        </li>
+        <li class="min-w-0">
+          <div class="text-sm font-medium text-foreground">A Kubernetes cluster in a session</div>
+          <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Made on the session's VMs by k3s, kind or kubeadm, with <code class="{{ $code }}">kubectl</code> from your machine, and Services of type LoadBalancer that get addresses and names.</p>
         </li>
         <li class="min-w-0">
           <div class="text-sm font-medium text-foreground">Machines that change size</div>
@@ -231,7 +235,7 @@
         </li>
         <li class="min-w-0">
           <div class="text-sm font-medium text-foreground">A web UI, alpha</div>
-          <p class="mt-1 text-sm leading-relaxed text-muted-foreground"><code class="{{ $code }}">wheels serve</code>: sessions in tabs with a terminal and live graphs, spots with a start form, VPCs, and an admin view of the server, images, hubs and the platform box, on your machine.</p>
+          <p class="mt-1 text-sm leading-relaxed text-muted-foreground"><code class="{{ $code }}">wheels serve</code>: sessions in tabs with a terminal, live graphs and their cluster, spots with a start form, VPCs, tools for spot authors, and an admin view of the server, images, hubs and the platform box, on your machine.</p>
         </li>
         <li class="min-w-0">
           <div class="text-sm font-medium text-foreground">The platform box</div>
@@ -274,10 +278,10 @@
 
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
         <div class="rounded-xl border border-border bg-card/70 p-6">
-          <div class="font-mono text-xs text-brand">v0.8.0</div>
+          <div class="font-mono text-xs text-brand">v0.9.0</div>
           <h3 class="mt-2 font-semibold text-foreground">Delivery</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-            A Kubernetes cluster made with k3s, kind or kubeadm, Argo CD, and a spot where you push as dev, approve as approver and see it in prod.
+            Add-ons in a session's cluster, Argo CD and Traefik among them, and a spot where you push as dev, approve as approver and see it in prod.
           </p>
         </div>
       </div>
