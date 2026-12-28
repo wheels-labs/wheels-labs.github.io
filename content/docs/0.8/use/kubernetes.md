@@ -11,7 +11,7 @@ uses it. To give your own spot a cluster, see [In your own spot](#in-your-own-sp
 ```bash
 wheels spot start kubernetes --name demo
 wheels spot expose demo main 6443          # in a private subnet, so that your machine reaches the API
-wheels spot kubeconfig demo > demo.yaml
+(umask 077; wheels spot kubeconfig demo > demo.yaml)
 kubectl --kubeconfig demo.yaml get nodes
 ```
 
@@ -129,7 +129,7 @@ Its server is where your machine reaches the API:
   ```console
   $ wheels spot expose demo main 6443
   my-server:20002 → main:6443 as main-6443-demo.wheels.example.com
-  $ wheels spot kubeconfig demo > demo.yaml
+  $ (umask 077; wheels spot kubeconfig demo > demo.yaml)
   ```
 
   Until then the kubeconfig has the API's private address, which only the session's VPC reaches, and

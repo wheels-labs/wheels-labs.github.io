@@ -70,7 +70,7 @@ to build the UI.
 $ wheels version
 wheels v0.8.0, a release
 commit 0123456789ab, 2026-12-28 12:00 UTC
-go1.27.1 linux/amd64
+go1.27.5 linux/amd64
 ```
 
 `wheels --version` is the same. A build that isn't a release says `a development build, not a
