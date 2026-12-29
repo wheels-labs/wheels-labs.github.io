@@ -140,7 +140,8 @@ Its server is where your machine reaches the API:
   ```
 
   The exposed port has no login of its own, and anyone on your home network reaches it, but the API
-  still asks for the kubeconfig's key. `wheels spot unexpose demo main 6443` takes it back.
+  still asks for the kubeconfig's key. `wheels spot unexpose demo main 6443` takes it back. When the server is the machine you're on, the
+  kubeconfig has its address in your home network, not `localhost`.
 
 The kubeconfig checks the API's certificate, which has the API's addresses and, with
 [names](ports.md#their-names), `api.<session>.<user>.<domain>`. `spot kubeconfig` needs the

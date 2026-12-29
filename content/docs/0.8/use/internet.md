@@ -102,11 +102,12 @@ Without `dns.tunnel`, `--public` gives a **quick tunnel**, for trying:
 ```console
 $ wheels spot expose demo web 80 --name shop --internet --public
 Put web:80 of demo on the internet, for anyone, with no login? [y/N] y
-my-server:20001 → web:80 as shop-demo.wheels.example.com, internet: https://<random>.trycloudflare.com, public, a quick tunnel, for trying only: it changes at each start
+my-server:20001 → web:80 as shop-demo.wheels.example.com, internet: https://<random>.trycloudflare.com, public, a quick tunnel, for trying only: it changes at each start, and a new one can take some minutes to answer
 ```
 
 - **No account, no login**: anyone with the address reaches the port.
-- **The address changes at each start**, and pausing the session or the platform box ends it.
+- **The address changes at each start**, and pausing the session or the platform box ends it. A
+  new address can take some minutes to answer.
 - **Cloudflare limits quick tunnels** to 200 requests in flight; they aren't meant for anything that
   stays.
 
