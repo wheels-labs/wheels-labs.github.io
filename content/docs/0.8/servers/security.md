@@ -54,6 +54,10 @@ Each of these is opened by someone, for one thing, and is listed by a command:
 | the platform box | `wheels platform start` | your sessions that need `git`, and your home network, to its port 443 | `wheels platform status` |
 | DNS | always | sessions, to your DNS servers on port 53 | your config file |
 
+A cluster's API exposed with `wheels spot expose <session> <vm> 6443` is such a port, but the API
+still asks for the kubeconfig's key. In a public subnet, a cluster's API and its Services of type
+LoadBalancer have addresses of the home network, as Elastic IPs do, without any `expose`.
+
 An exposed port is the one that matters most: expose only what everybody in your home network may
 see. The machine sees the server's address, not the visitor's, so it can't filter by address.
 
@@ -73,6 +77,10 @@ see. The machine sees the server's address, not the visitor's, so it can't filte
   its own SSH key into the sessions' VMs, and `wheels state clients <session> --remove <client>`
   shuts one out; its key to the server itself is yours to take off. See
   [The state of sessions](../use/state.md).
+- **A cluster's kubeconfig** from `wheels spot kubeconfig` holds its admin's key: keep the file to
+  yourself. wheels doesn't keep it on your machine, and never writes `~/.kube/config`; inside the
+  session, each node has it for your user. The tokens that join the nodes are kept with your
+  secrets, and never on a command line or in a log. See [Kubernetes](../use/kubernetes.md).
 - **What a command acts on** carries the session's name, owner and ID as labels, and `wheels`
   refuses a machine of that name that isn't the session's own.
 

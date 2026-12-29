@@ -15,6 +15,7 @@ These pages are for whoever starts sessions and works in them. They assume `whee
 | [Exposing ports](ports.md) | opening a web app of a session from your browser: by a port, by its name, over HTTPS |
 | [On the internet](internet.md) | an exposed web port on the internet, with a login or for anyone |
 | [Networks and VPCs](networks.md) | VPCs, subnets, and connecting sessions |
+| [Kubernetes](kubernetes.md) | a session's own cluster: k3s, kind or kubeadm, `kubectl` from your machine, Services with addresses and names |
 | [The state of sessions](state.md) | where `wheels` remembers your sessions, and using them from several machines |
 | [The web UI](web-ui.md) | `wheels serve`: the same, in a browser, with a terminal |
 | [The platform box](platform.md) | git, a container registry, CI and your secrets |

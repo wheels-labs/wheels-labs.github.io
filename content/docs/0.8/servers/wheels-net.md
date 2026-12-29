@@ -170,7 +170,9 @@ they're on, with the bridge, the pool and how much of it is in use.
   `--no-public`, another bridge and `wheels net uninstall` take away only that.
 - **The pool** is addresses of that network that nothing else uses: leave them out of your router's
   DHCP. At most 1024. Each machine with an Elastic IP takes one while it has it, each endpoint one,
-  and each VPC made with `--public` one more, for its router, of all users together. A user's
+  each VPC made with `--public` one more, for its router, and each session with a
+  [cluster](../use/kubernetes.md#private-or-public) in a public subnet one for its API and 1 to 10
+  for its Services, of all users together. A user's
   `default` has one only while it has a public subnet or an endpoint. When it's used
   up, `spot start`, `spot public-ip add` and `spot expose --endpoint` say so before they change
   anything.

@@ -135,6 +135,9 @@ wheels spot public-ip remove deploy target               # and back
   only for a new session). It's taken at `spot start` and given back at `spot destroy`. Each VPC
   with public subnets takes one more, for its router. When the pool is full, `spot start` says so
   before it makes anything. The machine's [name](ports.md#their-names) points at it.
+- **A [Kubernetes cluster](kubernetes.md#private-or-public)** in a public subnet takes addresses
+  of the pool too, from `spot start` to `spot destroy`: one for its API, and 1 to 10 for its
+  Services of type LoadBalancer (`--public-addresses`, since v0.8.0).
 - **`spot public-ip add` and `remove`** give one to a machine of a public subnet of a session that
   runs or is paused, or take it back; the machine's name follows. A machine outside a public
   subnet is refused, and `add` refuses a full pool and a machine that has one already.

@@ -29,6 +29,9 @@ VM disks and images are in libvirt's storage pool `default`.
   takes about 2 GB.
 - **A VM's disk** is a copy-on-write layer on its image: it starts small and grows as it's used,
   up to its full size (the image's `size`, or the spot's `disk`).
+- **A cluster's files**, the pinned programs and images of k3s, kind and kubeadm, are kept once
+  too, from the first session that needs them (since v0.8.0): those of k3s take about 280 MB.
+  They're volumes `wheels-file-<sha256>`, which `wheels vm list` doesn't show, and they stay.
 - **While a fifth of the pool is free**, `start` doesn't count.
 - **Below that**, it counts the worst case: new disks at full size, existing disks as if they
   grew to full, and a downloaded image twice.

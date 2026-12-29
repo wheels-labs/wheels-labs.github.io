@@ -1,6 +1,6 @@
 ---
 title: "Concepts"
-description: "Spots, recipes, sessions, servers, providers, hubs, the catalogue, VPCs, the platform box, and who does what."
+description: "Spots, recipes, clusters, sessions, servers, providers, hubs, the catalogue, VPCs, the platform box, and who does what."
 weight: 30
 ---
 
@@ -51,6 +51,10 @@ A **recipe** is one way to run a spot. Each spot has at least one, with a name o
 as `kvm` and `podman`, or `default` and `light`. A recipe lists the machines: `vms`, `containers`,
 or both. The first recipe is the one `wheels spot start` uses; `--recipe <name>` (or `--on <name>`)
 chooses another.
+
+A spot can also have a **Kubernetes cluster**, made on its VMs when a session starts, by one of the
+**strategies** it allows: `k3s`, `kind` or `kubeadm`. The first is the default; `--k8s <strategy>`
+chooses another. See [Kubernetes](../use/kubernetes.md).
 
 ## Session
 

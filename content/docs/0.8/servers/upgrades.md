@@ -19,8 +19,25 @@ Sessions keep running through all of it.
 
 ## Within a line
 
-Fixes (`v0.7.0` to `v0.7.1`) change no format and need nothing but the steps above. A new fix of
-the platform box's image (`vm-platform:v0.7.1`) is used by new boxes; a box keeps its image.
+Fixes (`v0.8.0` to `v0.8.1`) change no format and need nothing but the steps above. A new fix of
+the platform box's image (`vm-platform:v0.8.1`) is used by new boxes; a box keeps its image.
+
+## To v0.8 from v0.7
+
+- **`wheels net install`** is needed: the new `wheels-net` gives a session with a
+  [Kubernetes cluster](../use/kubernetes.md) the addresses of its load balancers and API. `wheels
+  doctor` says the server's `wheels-net` is older until you do. Sessions without a cluster don't
+  need it, but each user's `wheels` should be the same version.
+- **Sessions of v0.7** keep running, and v0.8.0 starts, pauses and destroys them: their format
+  hasn't changed, and there's nothing to convert.
+- **Each command uses one SSH connection** to the server, shared by all it asks there, and
+  `wheels serve` one for all its pages, closed after 2 minutes without use. Nothing changes on the
+  server, and your SSH settings and agent are used as before. `spot shell` and `ssh` keep their own.
+- **The platform box** keeps its contract: nothing to do.
+- **Spots** of v0.7 need no change. A spot can now have `kubernetes:`, which an older `wheels`
+  refuses: `spot check` of v0.7.0 says `spec.kubernetes: unknown field`.
+- **The server keeps a cluster's files** (the programs and images of k3s, kind and kubeadm) in its
+  storage pool, beside its images, as `wheels-file-<sha256>`, from the first cluster on.
 
 ## To v0.7 from v0.6
 

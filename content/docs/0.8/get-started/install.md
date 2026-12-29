@@ -32,7 +32,7 @@ v0.6.0 on, the archive also holds `server-setup.sh`, for
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS
-tar -xzf wheels_v0.7.0_linux_amd64.tar.gz
+tar -xzf wheels_v0.8.0_linux_amd64.tar.gz
 install -m 0755 wheels ~/.local/bin/wheels
 wheels version
 ```
@@ -68,8 +68,8 @@ to build the UI.
 
 ```console
 $ wheels version
-wheels v0.7.0, a release
-commit 82f6a7861bdd, 2026-12-27 14:30 UTC
+wheels v0.8.0, a release
+commit dbdf55ced28d, 2026-12-28 21:26 UTC
 go1.27.1 linux/amd64
 ```
 

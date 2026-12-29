@@ -1,6 +1,6 @@
 ---
 title: "The web UI"
-description: "wheels serve: sessions in tabs with live graphs, spots and the start form, VPCs, and an admin view of the server, images, hubs and the platform, in a browser, with a terminal."
+description: "wheels serve: sessions in tabs with live graphs and their clusters, spots and the start form, VPCs, tools for authors, and an admin view of the server, images, hubs and the platform, in a browser, with a terminal."
 weight: 60
 ---
 
@@ -24,14 +24,23 @@ switch: `wheels serve` has no users yet.
 
 | View | Page | What you do there |
 |---|---|---|
-| User | **Sessions** | your sessions, with their spot, provider and state; a session's page in tabs |
-| User | **Spots** | the [catalogue](../spots/hubs.md#the-catalogue): the spots of your hubs as cards, with a search and a hub filter. **Run** opens a spot's page, with its details and the start form. `/catalogue` leads here |
+| User | **Sessions** | your sessions, with their spot, provider and state, and a mark on those with a [cluster](kubernetes.md); a session's page in tabs |
+| User | **Spots** | the [catalogue](../spots/hubs.md#the-catalogue): the spots of your hubs as cards, with their tags at the bottom, a search, and filters by hub and by kind (VM or container). **Run** opens a spot's page, with its details and the start form. `/catalogue` leads here |
 | User | **VPCs** | each VPC with its range and whether it's public; create one, delete one; a VPC's page in tabs |
+| User | **Tools** | for who writes spots and hubs: check a spot from a folder, check a VM image, build a hub's `index.yaml` |
 | both | **Jobs** | what's running and what ran, with its output |
-| Admin | **Server** | the server's live graphs, and what `wheels doctor` says, with the checks of names together; `/doctor` leads here |
-| Admin | **Images** | VM and container images on the server, and who uses them; check, build, push |
-| Admin | **Hubs** | add, update and remove hubs; write a hub's `index.yaml`; **Check a spot**, by reference |
-| Admin | **Platform** | the platform box: status, start, pause, destroy, its credentials, and where your secrets are, with moving them |
+| Admin | **Server** | **Summary**: the server's live graphs, and what `wheels doctor` says, with the checks of names together; **Network**: whether `wheels-net` is installed, and the command that installs it. `/doctor` leads here |
+| Admin | **Images** | the server's images, each with its version, when it was built or downloaded, and what uses it (a spot, the platform, or nothing), in the tabs **VMs** and **Containers**; **Get**, the hubs' images, to download, or to build for those built on the server; **Check**, the hubs' VM images, each to check, and a box for a reference |
+| Admin | **Hubs** | add, update and remove hubs; **Check**: the hubs' spots, each to check, and a box for a reference |
+| Admin | **Platform** | the platform box, in the tabs **Summary** (status, start, pause, destroy), **Git**, **Registry**, **Secrets** (where they are, and moving them), **CI**, **Names & certificates** and **Access** (where the box is, or the command that reaches it) |
+
+**The server's checks run when you ask**: the Server page runs them only when you press **Check**,
+and shows the last result with when it ran, such as `checked 12 min ago`, also after `wheels
+serve` starts again (it's kept in `~/.cache/wheels/doctor.json`), or `never checked`.
+
+**Pages show their last data at once**, refresh it in the background, and again every 30 seconds
+while they're open. `wheels serve` keeps what it asked the server for 30 seconds, for all pages and
+tabs, and an action, such as a start or an expose, clears what it changes.
 
 ### A session's page
 
@@ -39,11 +48,26 @@ Its tabs each have an address of their own, such as `/sessions/demo/network`, so
 
 | Tab | |
 |---|---|
-| **Summary** | the default: its status, and a terminal into each machine. Pause, start again, destroy |
-| **Machines** | each machine with its CPUs and memory, and those it gets at its next start when they differ; a form for each that [resizes](sessions.md#another-size) it, with a box to restart a running one now |
+| **Summary** | the default: its status, and a terminal into each machine |
+| **Machines** | each machine with its CPUs and memory, and those it gets at its next start when they differ, and **Resize** at the end of its row, which [resizes](sessions.md#another-size) it, with a box to restart a running one now |
+| **Cluster** | only for a session with a [cluster](kubernetes.md): its strategy, Kubernetes version, CNI, the API's address and name, each node with its role, VM and whether it's ready, and its Services of type LoadBalancer with their addresses and names, and why one waits. **Download kubeconfig** gives the file `<session>-kubeconfig.yaml`, asked for at each click and kept by no cache. In a private subnet it says how your machine reaches the API, with **Expose the API**, which asks first and then exposes port 6443 of the control plane VM |
 | **Network** | its subnets and rules, its VPC, its connections to and from other sessions, its exposed ports, endpoints and Elastic IPs |
 | **Code** | only for a session whose spot needs `git`: [its repos](#a-sessions-repos), their CI runs, and its personas |
-| **Resources** | live graphs of each machine's CPU, memory, disk and network |
+| **Resources** | live graphs of each machine's CPU, memory, disk and network, as **Cards** or a **Table**, which the browser remembers |
+| **Jobs** | only this session's jobs, the newest first, each with a link to its page |
+
+At the top of the page, **Connect** lists the session's VMs, the main one first: each copies its
+`wheels spot shell` command, such as `wheels spot shell demo --vm node1`. The SSH actions (put the
+session's key into its VMs, make a new key) are in one menu. They, **Pause** and **Destroy** ask
+first. An action started there opens the **Jobs** tab, with its progress as it comes; the page
+stays on the session.
+
+**Addresses and names**, on the Machines, Network and Cluster tabs, are each in a column of their
+own, and a click copies one. The Network tab says that the main VM's name is the session's own,
+`<session>.<user>.<domain>`.
+
+**The terminal** fills the page under the header, and **Full screen** fills the window, until
+Esc. Its shells are tabs: **+** opens another, **×** closes one, and closing it ends its shell.
 
 **The graphs** read every 5 seconds over SSH while the page is open (libvirt for VMs, Podman for
 containers, the server's own counters for the server), and keep the last 15 minutes in the
@@ -51,27 +75,47 @@ browser only. Nothing is stored or run on the server for them, and closing the p
 
 ### Starting a session
 
-A spot's page has the **start form**: the name, with a suggested one filled in; the recipe, when
-the spot has more than one; the version; the VPC, its own or one of yours, with the public ones
-marked, and in a public VPC which machines get an [Elastic IP](networks.md#public-subnets); and, folded
-under **Sizes**, a memory and a CPU field for each machine of the recipe, empty, with the spot's
-size as the hint and its `min` where the author wrote one. Only what you fill in is sent.
+A spot's page has its details: its recipes, their machines and sizes, its images in a section of
+their own, and, for a spot with a cluster, its [strategies](kubernetes.md#start-a-cluster) with the
+VMs and sizes of each and the CNI it gives kubeadm. **Get its images ready** downloads, as a job,
+the images of the chosen recipe that the server doesn't have, so that the first start is quick,
+and then says the images are ready.
 
-Before **Start**, a summary says what will be made, machines, subnets, exposed ports and endpoints,
-with the memory entered, next to what the server has free, and marks what's short. What's refused
-is said in the CLI's words.
+Below them is the **start form**: the name, with a suggested one filled in; the recipe, when the
+spot has more than one; the version; for a spot with a cluster, **Kubernetes**, the strategy,
+the default first; the VPC, its own or one of yours, with the public ones marked, and in a public
+VPC which machines get an [Elastic IP](networks.md#public-subnets) and, for a cluster in a public
+subnet, its **Public addresses**, 1 to 10; and a memory and a CPU field for each machine, empty,
+with the spot's size as the hint and its `min` where the author wrote one. Only what you fill in
+is sent.
 
-To start a spot that no index lists, type its reference, `owner/repo` or `owner/repo:version`, in
-the Spots search and press Enter: its page opens with the form. Folders are for authors, on the
-command line: `wheels spot start ./my-spot`, `wheels spot check ./my-spot`.
+The fields are checked as you type, against the machine's least size and the server's free memory:
+while one is short, **Start** stays off and says why, such as `main needs at least 2Gi of memory;
+1Gi was asked`. The images listed are those of the strategy chosen.
+
+Before **Start**, a summary says what will be made, machines, subnets and their rules, exposed
+ports and endpoints, with the memory entered, next to what the server has free, and marks what's
+short. The subnets come with the session and go with it. What's refused is said in the CLI's
+words.
+
+**Start**, wherever a spot is listed, such as on a hub's page, opens the spot's page at its start
+form: nothing starts until you send it. To start a spot that no index lists, type its reference,
+`owner/repo` or `owner/repo:version`, in the Spots search and press Enter: its page opens with the
+form. Folders are on the command line, `wheels spot start ./my-spot`; **Tools** checks one, by its
+path on the machine that runs `wheels serve`.
 
 ### A VPC's page
 
 `/vpcs/<name>` has the tabs **Summary** (its range, whether it's public, its note, and its
-actions), **Subnets** (each with its range, public or private, and its sessions), **Sessions**
+actions), **Subnets** (each with its range, public or private, and its session), **Sessions**
 (with their machines' private addresses and Elastic IPs), **Connections** (from, to and ports, to
 add and remove) and, for a public VPC, **Public** (its router's address of the pool, the Elastic
 IPs and the endpoints of its machines).
+
+**Subnets** come from the spots of its sessions: each is listed as `<session>/<subnet>`, with its
+range and a link to its session, and a VPC without sessions has none until one starts in it. No
+subnet is made from the UI. The form that creates a VPC says so: a VPC holds sessions, and their
+spots bring the subnets.
 
 On a session's Network tab you can connect one of its subnets to another session's (one way, a port or a
 range, TCP or UDP), disconnect, expose a machine's port and unexpose it. An exposed web port (80,

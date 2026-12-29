@@ -50,7 +50,8 @@ the server it can't look at the rest of the server, so fix that first.
 | names of exposed ports | with `dns`, a warning: one exposed port's name, looked up on your machine, leads to the server | allow your domain in the router's DNS rebinding protection, or check `server.address` |
 | SSH agent | a warning only | plain `ssh` to sessions may need one |
 
-The web UI's **Server** page, in its Admin view, shows the same.
+The web UI's **Server** page, in its Admin view, shows the same when you press **Check**, and
+keeps the last result.
 
 ## Messages, and what to do
 
@@ -94,6 +95,14 @@ The web UI's **Server** page, in its Admin view, shows the same.
 | `demo: its VMs don't know this machine, desktop, yet …` | run the command it names on the machine it names |
 | `demo: its spot is a folder on laptop, and its files are needed; …` | run that start on the machine that has the folder |
 | `the wheels-net on my-server is older than this wheels and has no session IDs; …` | `wheels net install`; see [Upgrades](../servers/upgrades.md#to-v07-from-v06) |
+| `… doesn't allow kubeadm for its cluster; it allows k3s and kind` | give `--k8s` one of those, or leave it out for the first; see [Kubernetes](kubernetes.md#start-a-cluster) |
+| `demo: is there already, with a cluster made with k3s` | a session keeps its strategy: leave out `--k8s`, or start another session |
+| `… asks for Kubernetes 1.20, which k3s doesn't have in this wheels; without a version it gets 1.37` | the spot's `kubernetes.version` isn't one that strategy has: change it, or take another strategy |
+| `demo: its API is only reached from its VPC; to reach it from here: wheels spot expose demo main 6443, …` | the cluster is in a private subnet: run that expose, then `spot kubeconfig` again; see [kubectl](kubernetes.md#kubectl) |
+| `no address yet: the session's … addresses for load balancers are used up` | in `spot status`: delete a Service of type LoadBalancer. In a public subnet the number is fixed at start: start another session with more `--public-addresses` |
+| `--public-addresses: they need a public VPC: …` or `--public-addresses: the cluster of … isn't in a public subnet` | public addresses are for a cluster in a public subnet of `default` or a VPC made with `--public` |
+| `…: subnet main has 191 machines, and 190 are possible next to a cluster, …` | the cluster's load balancers have `.200` up: put fewer machines in that subnet |
+| `its load balancer controller doesn't start; to see why, run on main: kubectl -n wheels-system describe pods` | run what it says, in `wheels spot shell`; a node that can't pull the controller's image from `ghcr.io` is often a subnet with `internet: false` |
 | `made before v0.4.0: destroy it and start it again` | an old session; see [Upgrades](../servers/upgrades.md) |
 | `wheels-net isn't installed on the server; run wheels net install` | the server has no VPCs yet; see [wheels-net](../servers/wheels-net.md) |
 

@@ -25,6 +25,7 @@ weight: 90
 | `~/.local/share/wheels/lock` | the lock that commands take while they change what sessions share | no |
 | `~/.cache/wheels/hubs/` | what was read of each remote hub, for a day | no |
 | `~/.cache/wheels/github.com/` | the copies of spots and images fetched at a version | no |
+| `~/.cache/wheels/doctor.json` | the last result of the web UI's server checks, with when they ran (since v0.8.0) | no |
 
 ## On the server
 
