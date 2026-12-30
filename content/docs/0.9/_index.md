@@ -20,7 +20,7 @@ which reaches the server over SSH. There's no cloud account, no agent to install
 beyond a small network helper, and no service of ours that it calls.
 
 > **Note:** These pages describe Wheels v0.9. Wheels is under construction: the file formats are
-> `wheels/draft`, with no promise of compatibility until `wheels/v1`. What's new since v0.7 is in
+> `wheels/draft`, with no promise of compatibility until `wheels/v1`. What's new since v0.8 is in
 > the [release notes](releases/v0.9.0.md).
 
 ## Who these pages are for

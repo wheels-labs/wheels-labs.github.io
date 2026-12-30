@@ -6,7 +6,7 @@ enableGitInfo = true
 
 [params]
   # The release the landing page describes, everywhere it names one. A release changes this line.
-  release = "v0.8.0"
+  release = "v0.9.0"
   description = "A place to learn, test, and run anything around platform engineering—on infrastructure you own. No setup rituals, no fragile homelabs to babysit."
   repoURL = "https://github.com/wheels-labs"
   # The site's own repository: a docs page's "Edit this page on GitHub" leads to its file on main.
@@ -18,7 +18,7 @@ enableGitInfo = true
 # below). /docs/ and /docs/latest/ lead to the newest version that isn't listed. README.md says
 # how a release freezes its docs.
 [params.docs]
-  unreleased = ["0.9"]
+  unreleased = []
 
 # /docs/ only leads on, and writes /docs/latest/ (layouts/docs/redirect.html).
 [[cascade]]
@@ -35,16 +35,8 @@ enableGitInfo = true
 #       list = "never"
 #       render = "never"
 #     [cascade.target]
-#       path = "{/docs/0.9,/docs/0.9/**}"
+#       path = "{/docs/0.10,/docs/0.10/**}"
 #       environment = "production"
-
-[[cascade]]
-  [cascade.build]
-    list = "never"
-    render = "never"
-  [cascade.target]
-    path = "{/docs/0.9,/docs/0.9/**}"
-    environment = "production"
 
 [caches.getresource]
   maxAge = "10m"
