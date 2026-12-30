@@ -107,7 +107,7 @@ my-server:20001 → web:80 as shop-demo.wheels.example.com, internet: https://<r
 
 - **No account, no login**: anyone with the address reaches the port.
 - **The address changes at each start**, and pausing the session or the platform box ends it. A
-  new address can take some minutes to answer.
+  new address of Cloudflare's can take many minutes to work, so give it time.
 - **Cloudflare limits quick tunnels** to 200 requests in flight; they aren't meant for anything that
   stays.
 

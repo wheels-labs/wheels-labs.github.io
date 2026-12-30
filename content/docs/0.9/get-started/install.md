@@ -69,7 +69,7 @@ to build the UI.
 ```console
 $ wheels version
 wheels v0.9.0, a release
-commit 0123456789ab, 2026-12-30 12:00 UTC
+commit be9f28e38172, 2026-12-30 11:10 UTC
 go1.27.1 linux/amd64
 ```
 
