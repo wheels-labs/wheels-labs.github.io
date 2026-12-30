@@ -86,7 +86,7 @@ wheels spot kubeconfig <name>
 wheels spot outputs <name> [--show] [-o json] [--env [--prefix <prefix>]]
 ```
 
-- `wheels spot outputs <name> [--show] [-o json] [--env [--prefix <prefix>]]`: List what a session gives you; --show has the secret ones too; --env: lines for a shell, named WHEELS_OUTPUT_<NAME>.
+- `wheels spot outputs <name> [--show] [-o json] [--env [--prefix <prefix>]]`: List what a session gives you; --show has the secret ones too; --env: lines for a shell, named `WHEELS_OUTPUT_<NAME>`.
 
 ## wheels spot output
 
