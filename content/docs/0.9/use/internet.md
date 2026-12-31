@@ -123,7 +123,7 @@ my-server:20001 → web:80 as shop-demo.wheels.example.com, internet: https://<r
 
 ## Known limits
 
-- Cloudflare can keep copies of files such as pdf, jpg and js for up to two hours. For a short time after a port gets a login (7 seconds in our test), a copy made while the port was public could still be given out without it.
+- Cloudflare can keep copies of files such as pdf, jpg and js for up to two hours. For a short time after a port gets a login (7 seconds in our test), a copy made while the port was public could still be given out without it. The same may happen, in the port's first minute, to a file that somebody opened after logging in; we couldn't test that.
 - A WebSocket that was opened while a port was public can go on after the port gets a login.
 - After `wheels net uninstall` with sessions still there, two sessions can get the same port of the server. Destroy your sessions first.
 - When `dns.tunnel` moves to another Cloudflare account and the command to add a login fails twice, a port can be listed with a login while it's still public. Close the port with `unexpose` before you change the account.
